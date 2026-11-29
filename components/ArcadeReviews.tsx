@@ -88,11 +88,19 @@ export default function ArcadeReviews({ arcade, onArcadeChanged }: Props) {
     setSummary({ kind: 'loading' });
     void (async () => {
       try {
-        const res = await fetch(`/api/arcades/${arcade.id}/reviews/summary`, { cache: 'no-store' });
-        const data = (await res.json().catch(() => ({}))) as {
+        const url = `/api/arcades/${arcade.id}/reviews/summary`;
+        let res = await fetch(url, { cache: 'no-store' });
+        let data = (await res.json().catch(() => ({}))) as {
           summary?: ReviewSummaryView | null;
+          reason?: string;
           error?: string;
         };
+        // GET 은 저장된 요약만 읽습니다. 없거나 낡았으면 만들어 달라고 POST 를 보냅니다 (2026-11-29 —
+        // 만들기는 모델 비용이 드는 쓰기라 GET 에서 뺐습니다. 미리 불러오기 · 로봇이 비용을 쓰지 않게)
+        if (alive && res.ok && !data.summary && (data.reason === 'missing' || data.reason === 'stale')) {
+          res = await fetch(url, { method: 'POST' });
+          data = (await res.json().catch(() => ({}))) as typeof data;
+        }
         if (!alive) return;
         if (!res.ok || !data.summary) {
           setSummary({
@@ -192,7 +200,7 @@ export default function ArcadeReviews({ arcade, onArcadeChanged }: Props) {
     setBusy(true);
     setError(null);
     try {
-      const res = await fetch(`/api/arcades/${arcade.id}/reviews?reviewId=${review.id}`, {
+      const res = await fetch(`/api/arcades/${arcade.id}/reviews/${review.id}`, {
         method: 'DELETE',
       });
       const data = await res.json().catch(() => ({}));

@@ -1,6 +1,7 @@
 # 오락실 파인더 — API 명세
 
-> 작성일: 2026-08-25 · 라우트 28개 / 핸들러 40개 (기획서 집계와 일치)
+> 작성일: 2026-08-25 · **2026-11-29 갱신 — 라우트 68개 / 핸들러 101개 전부**(RESTful 점검 · 빠졌던 21개 채움 · 경로 바꿈 반영)
+> 라우트를 더하면 이 문서에도 적으세요 — `tests/api-spec-coverage.test.ts` 가 빠진 경로를 잡습니다.
 > 출처: `app/api/` 전 라우트 전수 조사, [오락실파인더_기획서.html](../../오락실파인더_기획서.html)
 
 ## 에러 응답 계약 (2026-09-11 정규화)
@@ -55,15 +56,10 @@ if (!res.ok) setError(data.error ?? '기본 문구');
 8~64자)가 실려 오면 새로 만들지 않고 그대로 이어 씁니다 — 앞단 프록시의 로그와 같은 열쇠가 됩니다.
 만드는 곳은 `handle()` 입니다(`lib/api-errors.ts`).
 
-### ⚠ 아직 다 적용되지 않았습니다
+### ✅ 모든 라우트가 `handle()` 을 거칩니다 (2026-10-08 · 테스트가 지킴)
 
-`handle()` 과 공용 헬퍼는 **라우트 7개**(`arcades` · `arcades/:id` ·
-`arcades/:id/reports` · `posts` · `posts/:id` · `reports` · `tier`)에만 적용했습니다.
-나머지는 `mfa-jwt-token-status` 브랜치가 같은 파일들을 수정 중이라, 지금 손대면
-충돌만 납니다. **그 병합 뒤에 한 번에** 하세요. 기계적인 작업입니다.
-
-감싸지 않은 라우트는 예외가 났을 때 **본문 없는 500** 을 내고, 그러면 클라이언트의
-`res.json()` 이 거기서 던져 화면이 이유를 못 보여 줍니다(실측으로 확인한 동작입니다).
+예전에는 7개만 감싸 나머지가 예외 때 **본문 없는 500** 을 냈습니다. 10-08 Prisma 2차 병합으로 전부 감쌌고,
+`tests/architecture.test.ts` 가 `export function GET` 꼴(감싸지 않은 핸들러)을 막습니다.
 
 ---
 
@@ -76,6 +72,15 @@ if (!res.ok) setError(data.error ?? '기본 문구');
 - 경로 id 불량 → `400 {error: '찾는 대상을 알 수 없어요. 주소를 다시 확인해 주세요'}`
 - **관리자 게이트**: `requireAdmin(request)` — 세션 쿠키를 읽고 DB에서 `is_admin`을 **재조회**(권한 회수 즉시 반영). 관리자-또는-소유자 판정은 `isAdminRequest(request)`.
 - 인증: 서명된 세션 쿠키 `arcade_session` (scrypt 해시, `sealPayload` 서명 토큰).
+- **대상은 경로에, 고르는 값은 쿼리에** (2026-11-29 RESTful 점검): 다루는 자원 · 하위 자원의 id 는 경로 칸입니다 —
+  `DELETE /api/posts/:id/comments/:commentId` · `PUT /api/favorites/:arcadeId` · `PATCH /api/admin/reports/:targetType/:targetId`.
+  쿼리는 **보는 방식**(쪽 · 거르기 · 돌려받을 화면 `commentOffset`)에만 씁니다. 예전의 `?commentId=` · `?reviewId=` ·
+  `?arcadeId=` · `?playerId=` · 본문의 id 는 모두 경로로 옮겼습니다. 한 사람에 하나뿐인 것(내 리뷰 · 내 채보 평가 ·
+  내 투표)은 세션이 대상을 정하므로 id 없이 `DELETE /api/arcades/:id/reviews` 그대로입니다.
+- **GET 은 아무것도 바꾸지 않습니다**: 미리 불러오기 · 메일 보안 검사 · 로봇이 마음대로 보내는 요청이라, 쓰기나 비용(모델 호출)은 POST 로만.
+  2026-11-29 에 메일 인증(`GET` 이 토큰을 쓰던 것)과 리뷰 AI 요약(`GET` 이 모델을 부르던 것)을 나눴습니다.
+- **관리자 처리는 `PATCH {action}`** 을 그 항목 경로에 — 신고 묶음 · 정보 고침 제보 · AI 추정. 버리기만 하는 것은 `DELETE`.
+- **DELETE 의 응답**: 지운 뒤 화면이 다시 그릴 것이 있으면 `200` + 그 상태(`{post}` · `{reviews, arcade}` · `{arcadeIds}`), 없으면 `204`.
 - **신원은 오직 세션**: 쓰기는 `requirePlayer(request)`(비로그인 `401 {error: '로그인한 뒤 다시 시도해 주세요'}`), 개인 표시가 섞인 읽기는 `sessionPlayerId(request)`(비로그인 = `null`). **본문·쿼리의 `playerId` 는 어디서도 읽지 않습니다** — 스키마에 없어 zod 가 버립니다(`lib/validation.ts` 머리말). 제보만 로그인 없이 받고 그때 `playerId = null` 입니다.
 
 ---
@@ -117,6 +122,20 @@ if (!res.ok) setError(data.error ?? '기본 문구');
 ### `POST /api/arcades/[id]/reviews`
 `{rating: 1~5, body?}` (로그인 필요 `401`) — **1인 1리뷰 UPSERT**(평점 물타기 차단). `201 {review, reviews, arcade}`(평점 캐시 변경으로 arcade 동봉) | `404`.
 ### `DELETE /api/arcades/[id]/reviews` → `200 {reviews, arcade}` | `401` | `404` — 세션 주인의 리뷰
+### `DELETE /api/arcades/[id]/reviews/[reviewId]` — 관리자 전용 → `200 {reviews, arcade}` | `403` | `404`
+남의 리뷰를 번호로 지웁니다. 2026-11-29 에 `?reviewId=` 에서 경로로 옮김.
+
+### `GET /api/arcades/[id]/reviews/summary` — 저장된 리뷰 AI 요약만 (모델을 부르지 않음)
+`200 {summary}` · `200 {summary: null, reason: 'not-enough', reviewCount, min}` · `200 {summary: null, reason: 'missing' | 'stale', reviewCount}`(만들 수 있음 → 화면이 이어서 POST) · `404`. 로그인 불요.
+### `POST /api/arcades/[id]/reviews/summary` — 요약을 (다시) 만들어 저장
+이미 최신이면 모델을 부르지 않고 그것을 `200 {summary}`. 하루 전체 상한(`REVIEW_SUMMARY_LIMIT_GLOBAL`, 기본 200) → `503 {reason: 'limit'}` + `Retry-After` · 키 없음 `503 {reason: 'unavailable'}` · 모델 실패 `502 {reason: 'failed'}`. 2026-11-29 에 GET 에서 나눔.
+
+### `GET /api/arcades/[id]/guesses` → `200 {guesses}` — AI 보유 기종 추정(검수 전). 로그인 불요
+### `POST /api/arcades/[id]/guesses` — 이 한 곳을 지금 검색해 추정을 만듦
+누구나 하루 1회(`guess:<ip>`) · 전체 하루 상한. 이미 추정한 곳이면 다시 검색하지 않고 그대로(관리자는 다시 돌림). `200 {guesses}` · `429` · `502`(모델 실패).
+
+### `POST /api/arcades/[id]/info-reports` — "정보가 달라요" (로그인 필요 · migrate-087)
+`{kind: closed|moved|hours|other, hoursText?, detail?}` → `201` | `404` | `429`(계정당 시간 상한 · lib/write-limits.ts).
 
 ---
 
@@ -154,6 +173,20 @@ if (!res.ok) setError(data.error ?? '기본 문구');
 제공자·자격증명 검증 실패 시 `/login?error=unconfigured`로 복귀(제공자 에러 페이지로 안 보냄). `newStateSecrets(pkce)` 생성 후 서명된 state 쿠키(`httpOnly` · `sameSite: lax` — strict는 복귀 내비게이션에서 쿠키 소실 · TTL 600초) 설정, 제공자 인가 URL로 `302`.
 - Google·카카오는 **PKCE(S256)**, 셋 다 OAuth 2.0 인가 코드 흐름 — 차이는 주소와 프로필 JSON 모양뿐이라 라우트 한 벌이 처리(기획서).
 
+### `GET /api/auth/password-reset` → `200 {available, contactEmail}` — 지금 메일로 찾을 수 있는지
+### `POST /api/auth/password-reset` — `{identifier}`(아이디나 이메일) → 늘 `200 {ok: true}`
+있는 계정인지 알려 주지 않습니다(계정 존재 탐색 방지). 사람 · 주소별 시간 상한(`429`).
+### `POST /api/auth/password-reset/check` — `{token}` → `200 {status}`(ok · invalid · expired · used · changed). 아무것도 바꾸지 않음
+### `POST /api/auth/password-reset/confirm` — `{token, password, passwordConfirm}` → `200` | `400` | `409`(이미 쓴 · 만료된 링크)
+토큰을 GET 쿼리로 받지 않는 이유: 서버 · 프록시 접근 로그에 주소째 남습니다.
+
+### `GET /api/auth/verify?token=…` — 옛 인증 메일 링크 → `/verify-email?token=…` 로 `307` (**아무것도 바꾸지 않음**)
+### `POST /api/auth/verify` — `{token}` → 확인 도장
+`200 {status: 'ok' | 'used'}` · `400 {status: 'invalid'}` · `410 {status: 'expired'}` · `409 {status: 'changed'}`(보낸 뒤 주소가 바뀜). 로그인 불요(링크가 증명).
+2026-11-29 까지는 메일 링크가 GET 이고 열자마자 확인했습니다 — 메일 보안 검사가 링크를 미리 열면 사용자가 누르기 전에 확인이 써졌습니다. 지금 메일 링크는 화면(`/verify-email?token=`)이고 버튼이 POST 를 보냅니다.
+### `GET /api/auth/verify/resend` → `200 {email, verified, mailConfigured, masked}` | `401` — 지금 상태
+### `POST /api/auth/verify/resend` — 확인 메일 한 통 더 → `200 {sent: true, email}` | `401` | `409`(이메일 없음 · 이미 확인함) | `429` | `502`(발송 실패)
+
 ### `GET /api/auth/oauth/[provider]/callback`
 3중 검증: state 쿠키 존재 · `state.n === ?state` · `state.p === provider`(세 번째가 없으면 카카오 시작 흐름을 네이버 콜백으로 밀어 넣을 수 있음). `next`는 **오직 봉인된 쿠키에서만**(콜백 쿼리 불신). `exchangeCode → fetchProfile → linkOAuthAccount`. 첫 로그인이면 `/welcome?next=…`, 아니면 `next`로 리다이렉트 + 세션 쿠키. 모든 실패는 `/login?error=<code>`로 수렴, 상세는 `console.error`에만(공격자에게 진행 단계 비노출).
 
@@ -165,6 +198,9 @@ if (!res.ok) setError(data.error ?? '기본 문구');
 ### `PUT /api/account`
 `{currentPassword?, nickname?, newPassword?, newPasswordConfirm?}` (닉네임/새 비밀번호 중 하나 필수).
 비밀번호 있는 계정: 계정별 레이트리밋 키(`account:{playerId}`, `429`) → `currentPassword` 필수(`400`) → 검증 실패 `403`. OAuth 전용 계정: 검증 생략하되 첫 비밀번호 설정 필수. 닉네임 먼저, 비밀번호 나중(409면 무변경). 성공 시 쿠키 재서명 → `200 {user}`.
+
+### `DELETE /api/account/sessions` — 다른 기기에서 모두 로그아웃 → `200 {user}` | `401`
+세대 번호(`token_epoch`)를 올려 다른 쿠키를 모두 무효로 하고, 이 기기에는 새로 서명한 쿠키를 줍니다.
 
 ### `POST /api/account/verify`
 `/account` 화면 게이트. `{password}` → `200 {ok: true}` | `401`/`403`/`429`. PUT과 **레이트리밋 키 공유**(이 라우트로 잠금 우회 불가). 성공해도 서버에 아무것도 남기지 않는 **무상태** 설계(PUT이 다시 검증).
@@ -199,8 +235,8 @@ POST와 동일 스키마 + `noticeGuard` 재실행("일반 글로 쓰고 말머�
 ### `POST /api/posts/[id]/comments`
 `{body}` (로그인 필요 `401`). 갱신된 글 전체를 **막 쓴 댓글이 보이는 페이지**(`lastCommentOffset`)로 반환. `201 {post}` | `404`.
 
-### `DELETE /api/posts/[id]/comments?commentId=&commentOffset=`
-본인 또는 관리자 — 둘 다 근거는 세션입니다. 결과 null → 관리자 `404`(댓글 없음) vs 일반 `403`(본인 것만). `200 {post}` | `401`.
+### `DELETE /api/posts/[id]/comments/[commentId]?commentOffset=`
+본인 또는 관리자 — 둘 다 근거는 세션입니다. `commentOffset` 은 지울 대상이 아니라 돌려받을 댓글 쪽이라 쿼리입니다(2026-11-29 에 `?commentId=` 를 경로로). 결과 null → 관리자 `404`(댓글 없음) vs 일반 `403`(본인 것만). `200 {post}` | `401`.
 
 ---
 
@@ -222,18 +258,23 @@ multipart: `file`(레거시 별칭 `image` 허용). 로그인 필요 — **본�
 ## 7. 서열표 (Tier / Charts)
 
 ### `GET /api/tier`
-`machineId` · `versionId` · `mode` · `level`(내 클리어·투표 표시는 세션 기준). `machineId`는 `listGames()` 검증 후 폴백(서열표 없는 기종 URL이 화면을 비우지 않게). `versionId`도 그 게임의 `versions` 로 검증 후 **첫 버전**으로 폴백 — 버전이 없는 게임(펌프·사볼)은 언제나 `null` 이고 `charts.version_id` 로 좁히지 않음. `mode`/`level`은 *희망값* — `정확 일치 ?? 같은 모드 ?? levels[0]` 순으로 서버가 결정(`levels` 자체가 이미 그 버전으로 좁혀진 목록). `level=unknown`(`UNKNOWN_LEVEL`)은 **난이도 미상 채보들의 칸** — 그 칸의 `levels[].level` 과 `board.level` 은 `null` 입니다. `200 {games, machineId, versionId, levels, board}` (`board: null` = 채보 없음).
+`machineId` · `versionId` · `mode` · `level` · `sub`(내 클리어·투표 표시는 세션 기준). `sub` 는 소수 필터(사볼 17~20 · `sub=18.4`) — 그 레벨의 `levels[].labels` 에 있는 이름만 받고, 걸면 그 소수의 채보끼리 줄을 세웁니다(`board.sub`). `machineId`는 `listGames()` 검증 후 폴백(서열표 없는 기종 URL이 화면을 비우지 않게). `versionId`도 그 게임의 `versions` 로 검증 후 **첫 버전**으로 폴백 — 버전이 없는 게임(펌프·사볼)은 언제나 `null` 이고 `charts.version_id` 로 좁히지 않음. `mode`/`level`은 *희망값* — `정확 일치 ?? 같은 모드 ?? levels[0]` 순으로 서버가 결정(`levels` 자체가 이미 그 버전으로 좁혀진 목록). `level=unknown`(`UNKNOWN_LEVEL`)은 **난이도 미상 채보들의 칸** — 그 칸의 `levels[].level` 과 `board.level` 은 `null` 입니다. `200 {games, machineId, versionId, levels, board}` (`board: null` = 채보 없음).
 
 ### `GET /api/charts/[id]` → `200 {chart}` | `404` — 내 클리어·투표는 세션 기준
 
-### `POST /api/charts/[id]/clear`
-`{cleared: boolean}` (로그인 필요 `401`). 클리어 해제 시 그 채보의 투표가 FK CASCADE로 소멸. `200 {chart}`.
+### `PUT /api/charts/[id]/clear` · `DELETE /api/charts/[id]/clear`
+클리어 표시 켜기 · 끄기(본문 없음 · 로그인 필요 `401`). 끄면 그 채보의 투표가 FK CASCADE로 소멸. `200 {chart}`.
+(2026-11-29 바로잡음 — 이 문서는 `POST {cleared}` 로 적혀 있었으나 09-13 부터 PUT/DELETE 였습니다.)
 
-### `POST /api/charts/[id]/vote`
-`{value: number|null}`(null = 철회, 로그인 필요 `401`). 범위는 하드코딩이 아닌 `tier_settings`의 `voteMin/voteMax`로 검증 → `400`. 미클리어 `NotClearedError` → `403` — **DB 복합 FK로도 강제**되는 이중 게이트. `200 {chart}`.
+### `PUT /api/charts/[id]/vote` `{value}` · `DELETE /api/charts/[id]/vote`(철회)
+로그인 필요 `401`. 범위는 하드코딩이 아닌 `tier_settings`의 `voteMin/voteMax`로 검증 → `400`. 미클리어 `NotClearedError` → `403` — **DB 복합 FK로도 강제**되는 이중 게이트. `200 {chart}`.
 
-### `POST /api/charts/[id]/special`
-`{special: boolean}`(로그인 필요 `401`) — 특수패턴(개인차 아닌 기믹 채보) 표시. 마이그레이션 041부터 **1인 1표 `special_marks` + `special_min`(기본 3) 합의제**. 클리어 게이트 없음(세는 대상이 사람이므로). `200 {chart}`.
+### `PUT /api/charts/[id]/special` · `DELETE /api/charts/[id]/special`
+본문 없음(로그인 필요 `401`) — 특수패턴(개인차 아닌 기믹 채보) 표시. 마이그레이션 041부터 **1인 1표 `special_marks` + `special_min`(기본 3) 합의제**. 클리어 게이트 없음(세는 대상이 사람이므로). `200 {chart}`.
+
+### `GET /api/charts/search?machineId=&q=`(버전이 있는 게임은 `&versionId=`) → `200 {q, songs}`
+곡 이름으로 그 게임의 모든 레벨에서 찾습니다(서열표 곡 검색). 이름이 검색어로 시작하는 곡 먼저 · 곡 20 · 곡당 채보 40 상한. 채보마다 `level`(정수 · 서열표 칸)과 `levelLabel`(소수 · 사볼 18.4). `q` 가 비면 `400`. 캐시 헤더 · ETag.
+### `GET /api/charts/[id]/siblings` → `200 {songId, title, charts}` | `404` — 같은 곡의 채보들(자기 포함 · 채보 상세의 "다른 채보")
 
 ### `GET /api/charts/[id]/comments` → `200 {comments}`
 ### `POST /api/charts/[id]/comments`
@@ -247,8 +288,9 @@ multipart: `file`(레거시 별칭 `image` 허용). 로그인 필요 — **본�
 플레이어는 **세션에서만** 결정합니다. R1 이후로는 이 문서의 모든 쓰기가 같습니다. 여기가 그 첫 자리였을 뿐입니다.
 
 - `GET /api/favorites` → `200 {arcadeIds}` — 비로그인은 `401`이 아닌 `200 {arcadeIds: []}`(사이드바가 무조건 호출하며, 비로그인은 오류가 아님)
-- `POST /api/favorites` `{arcadeId}` → `200 {arcadeIds}` | `401` | `400` | `404`(FK 위반을 존재 검사로 사용 — TOCTOU 없음)
-- `DELETE /api/favorites?arcadeId=N` → `200 {arcadeIds}` — 애초에 없던 것을 지워도 `200`(별은 이미 꺼져 있고, 오류는 사용자가 고칠 수 없음)
+- `PUT /api/favorites/[arcadeId]` → `200 {arcadeIds}` | `401` | `400` | `404`(FK 위반을 존재 검사로 사용 — TOCTOU 없음). 본문 없음
+- `DELETE /api/favorites/[arcadeId]` → `200 {arcadeIds}` — 애초에 없던 것을 지워도 `200`(별은 이미 꺼져 있고, 오류는 사용자가 고칠 수 없음)
+- 2026-11-29 에 `POST|PUT /api/favorites {arcadeId}` · `DELETE ?arcadeId=` 에서 경로로 옮겼습니다.
 
 ---
 
@@ -256,6 +298,14 @@ multipart: `file`(레거시 별칭 `image` 허용). 로그인 필요 — **본�
 
 - `GET /api/machines` → `200 {machines}` — 서버 5분 TTL 캐시
 - `GET /api/games` → `200 {games}` — `tier_settings` 있는 기종만(모드·버전 포함), 캐시
+
+### 이모티콘
+- `GET /api/emoticons` → `200 {emoticons}` — 고를 수 있는 것 전부(지운 것 제외)
+- `POST /api/emoticons` — 관리자 전용 · multipart(`file`, `name`) → `201 {emoticon}` | `400` | `413` | `415`
+- `PATCH /api/emoticons/[id]` `{name}` 이름 바꾸기 · `{restore: true}` 되살리기 — 관리자 전용
+- `DELETE /api/emoticons/[id]` — 관리자 전용 · 목록에서 뺌(soft delete · 이미 쓴 글의 그림은 그대로)
+- `GET /api/emoticons/[id]/image` — 그림 바이트 · 오래 캐시(내용이 바뀌지 않음)
+- `GET /api/emoticons/admin?status=live|deleted|all&q=&page=&pageSize=` — 관리자 전용 관리 목록
 
 ## 10. 지역 검색 (Places)
 
@@ -293,11 +343,11 @@ multipart: `file`(레거시 별칭 `image` 허용). 로그인 필요 — **본�
 `201` 접수 · `200 {duplicate: true}` 같은 대상을 다시 신고(새 줄 없음) · `400` 내 글 · `404` 대상 없음 · `429` 하루 `CONTENT_REPORT_DAILY_LIMIT`(20)건 초과.
 기종 제보(`/api/reports`)와는 다른 것입니다.
 
-### `GET /api/blocks` · `PUT /api/blocks {playerId}` · `DELETE /api/blocks?playerId=` — 로그인 필요
+### `GET /api/blocks` · `PUT /api/blocks/[playerId]` · `DELETE /api/blocks/[playerId]` — 로그인 필요 (2026-11-29 에 본문 · 쿼리에서 경로로)
 내 화면에서만 가립니다(상대에게 알리지 않음). 가리기는 화면이 작성자 id 로 합니다(lib/use-blocks.ts). 나 자신 · 없는 사람은 `404`.
 
-### `GET /api/admin/reports?status=open|actioned|dismissed` · `PUT /api/admin/reports {targetType, targetId, action: delete|dismiss}` — 관리자 전용
-대상마다 묶은 신고(`groups`). PUT 은 그 대상의 처리 전 신고를 한꺼번에 처리하고 `{resolved, deleted}` — 두 번 보내도 결과가 같습니다.
+### `GET /api/admin/reports?status=open|actioned|dismissed` · `PATCH /api/admin/reports/[targetType]/[targetId] {action: delete|dismiss}` — 관리자 전용
+대상마다 묶은 신고(`groups`). PATCH 는 그 대상의 처리 전 신고를 한꺼번에 처리하고(2026-11-29 에 컬렉션 PUT 에서 옮김 · 모르는 대상 종류나 숫자 아닌 id 는 `400`) `{resolved, deleted}` — 두 번 보내도 결과가 같습니다.
 
 ### `GET /api/admin/players?q=` — 관리자 전용
 q 가 없으면 처리 전 신고가 들어온 사람 · 정지 중인 사람. 최대 50명.
@@ -305,8 +355,28 @@ q 가 없으면 처리 전 신고가 들어온 사람 · 정지 중인 사람. �
 ### `PUT /api/admin/players/[id]/suspension {days: 1~3650|null, reason}` · `DELETE …/suspension` — 관리자 전용
 `days=null` 은 무기한. 정지하면 세대 번호를 올리고 `getSession` 이 그 계정을 비로그인으로 봅니다(즉시). 로그인 · 소셜 로그인은 비밀번호가 맞은 뒤 `403` + 정지 문구. 관리자 계정은 `400`. `reason` 은 비우면 `400`(정지된 사람에게 그대로 보입니다 · 2026-11-21).
 
-### `GET /api/admin/guesses` · `PUT /api/admin/guesses {arcadeId, machineId}` · `DELETE /api/admin/guesses?arcadeId=&machineId=` — 관리자 전용
-AI 보유 기종 추정 검수. PUT 은 보유 기종에 넣고(기체 1대, 이미 있으면 기체는 그대로) 추정을 지움. 없으면 `404`.
+### `GET /api/admin/guesses` · `PATCH /api/admin/guesses/[arcadeId]/[machineId] {action: 'approve'}` · `DELETE /api/admin/guesses/[arcadeId]/[machineId]` — 관리자 전용
+AI 보유 기종 추정 검수(추정은 (오락실, 기종) 짝이라 둘 다 경로 · 2026-11-29 에 옮김). 승인은 보유 기종에 넣고(기체 1대, 이미 있으면 기체는 그대로) 추정을 지움. 없으면 `404`.
+
+### `GET /api/admin/info-reports` · `PATCH /api/admin/info-reports/[id]` — 관리자 전용 (migrate-087)
+열린 정보 고침 제보(오래된 것부터). PATCH `{action: 'apply', hoursText?}` 반영(영업시간은 오락실에 넣음) · `{action: 'dismiss'}` 버리기 → `200 {resolved}` | `404`(이미 처리됨). 문 닫음 · 옮김은 apply 해도 오락실을 바꾸지 않고 확인 표시만 남깁니다(지우기 · 옮기기는 오락실 수정 화면).
+
+---
+
+## 14. 운영 (Ops) — 관리자 · 감시 도구
+
+### `GET /api/metrics` — Prometheus 텍스트
+`METRICS_TOKEN` 이 없으면 `404`(감춤), 토큰이 틀리면 `401`. 라우트별 응답 시간 · Prisma 연산 시간 · 풀 연결 수.
+
+### `POST /api/ops/alerts` — Grafana Cloud 알림 웹훅
+`OPS_ALERT_TOKEN` 이 없으면 `404` · 틀리면 `401`. 적고 바로 응답한 뒤 Gemini 로 요약 · 관리자 기기에 웹 푸시. 외부 도구가 정한 모양이라 REST 모양으로 바꾸지 않습니다.
+### `GET /api/ops/alerts` → `200 {alerts, unread, pushReady}` — 관리자 전용 (종 아이콘이 1분마다)
+### `DELETE /api/ops/alerts?id=` · `DELETE /api/ops/alerts?status=resolved`(풀린 것 전부) — 관리자 전용
+### `PUT /api/ops/alerts/read` — 안 읽은 알림을 모두 읽음으로 — 관리자 전용
+### `POST /api/ops/alerts/test` — 시험 알림 하나를 만들어 요약 · 푸시까지 — 관리자 전용 · `202` · `429`
+
+### `GET /api/ops/push` → `200 {publicKey, devices}` · `PUT /api/ops/push`(본문 = `PushSubscription.toJSON()`) · `DELETE /api/ops/push?endpoint=` — 관리자 전용
+이 기기의 웹 푸시 켜기 · 끄기. 구독은 브라우저가 준 `endpoint`(긴 URL)로 가려서 경로가 아니라 쿼리로 받습니다 — 클라이언트는 우리 쪽 id 를 모릅니다.
 
 ---
 

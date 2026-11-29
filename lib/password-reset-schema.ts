@@ -20,7 +20,10 @@ const tokenField = z
   .min(1, '링크를 다시 열어 주세요')
   .max(200, '링크를 다시 열어 주세요');
 
-export const resetCheckSchema = z.object({ token: tokenField });
+/** 메일 링크의 1회용 토큰 하나 — 비밀번호 재설정 확인 · 이메일 인증(POST /api/auth/verify)이 같이 씁니다 */
+export const tokenBodySchema = z.object({ token: tokenField });
+
+export const resetCheckSchema = tokenBodySchema;
 
 export const resetConfirmSchema = z
   .object({

@@ -607,13 +607,11 @@ export const contentReportInputSchema = z.object({
   detail: z.string().trim().max(REPORT_DETAIL_MAX, `설명은 ${REPORT_DETAIL_MAX}자까지 쓸 수 있어요`).nullish(),
 });
 
-/** PUT /api/blocks — 차단할 사람 */
-export const blockInputSchema = z.object({ playerId: positiveInt });
+/** 신고 대상 종류 — 경로 /api/admin/reports/:targetType/:targetId 의 앞 칸 */
+export const reportTargetSchema = reportTarget;
 
-/** PUT /api/admin/reports — 한 대상에 모인 신고 처리 */
+/** PATCH /api/admin/reports/:targetType/:targetId — 한 대상에 모인 신고 처리 (2026-11-29 에 PUT {targetType, targetId, action} 에서 옮김) */
 export const reportResolveSchema = z.object({
-  targetType: reportTarget,
-  targetId: positiveInt,
   action: z.enum(['delete', 'dismiss']),
 });
 
@@ -623,8 +621,8 @@ export const suspendInputSchema = z.object({
   reason: z.string().trim().max(200, '사유는 200자까지 쓸 수 있어요').nullish(),
 });
 
-/** PUT /api/admin/guesses — 승인할 AI 추정 */
-export const guessKeySchema = z.object({ arcadeId: positiveInt, machineId: positiveInt });
+/** PATCH /api/admin/guesses/:arcadeId/:machineId — AI 추정 처리 (2026-11-29 에 PUT {arcadeId, machineId} 에서 옮김). 버리기는 DELETE */
+export const guessResolveSchema = z.object({ action: z.literal('approve') });
 
 // ─── 오락실 정보 고침 제보 (migrate-087) ─────────────────────
 // arcadeId 는 경로(/api/arcades/:id/info-reports)에서 오므로 본문에 받지 않습니다.
@@ -651,8 +649,8 @@ export const arcadeInfoReportInputSchema = z
   .transform((v) => ({ ...v, hoursText: infoFieldsOf(v.kind).hours ? v.hoursText : null }));
 
 /** 관리자 검수 — 승인할 때 영업시간 문장을 다듬어 넣을 수 있습니다 */
+/** PATCH /api/admin/info-reports/:id (2026-11-29 에 PUT {id, …} 에서 옮김) */
 export const arcadeInfoResolveSchema = z.object({
-  id: positiveInt,
   action: z.enum(['apply', 'dismiss']),
   hoursText: boundedOptionalText(INFO_HOURS_MAX, '영업시간은'),
 });

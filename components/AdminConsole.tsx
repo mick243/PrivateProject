@@ -124,9 +124,9 @@ function ReportsPanel() {
     const key = `${g.targetType}:${g.targetId}`;
     setBusyKey(key);
     setError(null);
-    const err = await send('/api/admin/reports', {
-      method: 'PUT',
-      body: JSON.stringify({ targetType: g.targetType, targetId: g.targetId, action }),
+    const err = await send(`/api/admin/reports/${g.targetType}/${g.targetId}`, {
+      method: 'PATCH',
+      body: JSON.stringify({ action }),
     });
     setBusyKey(null);
     if (err) {
@@ -461,11 +461,11 @@ function GuessesPanel() {
     setBusyKey(key);
     setError(null);
     const err = approve
-      ? await send('/api/admin/guesses', {
-          method: 'PUT',
-          body: JSON.stringify({ arcadeId: g.arcadeId, machineId: g.machineId }),
+      ? await send(`/api/admin/guesses/${g.arcadeId}/${g.machineId}`, {
+          method: 'PATCH',
+          body: JSON.stringify({ action: 'approve' }),
         })
-      : await send(`/api/admin/guesses?arcadeId=${g.arcadeId}&machineId=${g.machineId}`, { method: 'DELETE' });
+      : await send(`/api/admin/guesses/${g.arcadeId}/${g.machineId}`, { method: 'DELETE' });
     setBusyKey(null);
     if (err) {
       setError(err);
@@ -553,10 +553,9 @@ function InfoReportsPanel() {
   const act = async (r: ArcadeInfoReportRow, action: 'apply' | 'dismiss') => {
     setBusyId(r.id);
     setError(null);
-    const err = await send('/api/admin/info-reports', {
-      method: 'PUT',
+    const err = await send(`/api/admin/info-reports/${r.id}`, {
+      method: 'PATCH',
       body: JSON.stringify({
-        id: r.id,
         action,
         hoursText: r.kind === 'hours' ? (drafts[r.id] ?? r.hoursText) : null,
       }),
