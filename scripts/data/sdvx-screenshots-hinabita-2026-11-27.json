@@ -1,0 +1,855 @@
+{
+ "_comment": "사운드 볼텍스 곡 · 채보 레벨 — 2026-11-27 사용자가 찍어 준 게임 화면(장르 ひなビタ♪/バンめし♪) 79장에서 곡명 줄과 레벨 줄만 읽은 것. 아티스트 줄은 읽지 않음. levels 는 화면에 보인 값 그대로(소수 포함)이고 DB 에는 scripts/import-sdvx-screenshots.ts 가 소수를 내려서 넣는다. 공식 수록곡 페이지(장르 5)의 79곡과 대조해 레벨이 전부 일치함을 확인했고, title 은 그 공식 표기에 맞춘 것이다(shownAs 는 화면 글씨를 내가 달리 읽었던 표기).",
+ "capturedAt": "2026-11-27",
+ "songs": [
+  {
+   "n": 1,
+   "title": "スペクター・チェイサー",
+   "source": "eagate",
+   "levels": {
+    "NOV": "4",
+    "ADV": "12",
+    "EXH": "15",
+    "MXM": "17"
+   }
+  },
+  {
+   "n": 2,
+   "title": "ちくたく2ちく2ぱ",
+   "source": "eagate",
+   "levels": {
+    "NOV": "5",
+    "ADV": "13",
+    "EXH": "16",
+    "MXM": "18.6"
+   }
+  },
+  {
+   "n": 3,
+   "title": "謎解き☆クイーン！",
+   "source": "eagate",
+   "levels": {
+    "NOV": "3",
+    "ADV": "10",
+    "EXH": "14",
+    "MXM": "17"
+   }
+  },
+  {
+   "n": 4,
+   "title": "なんてシュペール",
+   "source": "eagate",
+   "levels": {
+    "NOV": "4",
+    "ADV": "12",
+    "EXH": "15",
+    "MXM": "17"
+   }
+  },
+  {
+   "n": 5,
+   "title": "レシピのリドル",
+   "source": "eagate",
+   "levels": {
+    "NOV": "6",
+    "ADV": "13",
+    "EXH": "16",
+    "MXM": "18.3"
+   }
+  },
+  {
+   "n": 6,
+   "title": "華麗なる！音戯探偵ひなビタ♫",
+   "source": "eagate",
+   "levels": {
+    "NOV": "3",
+    "ADV": "10",
+    "EXH": "14",
+    "MXM": "18.5"
+   }
+  },
+  {
+   "n": 7,
+   "title": "じもとっこスイーツ♪",
+   "source": "eagate",
+   "levels": {
+    "NOV": "5",
+    "ADV": "12",
+    "EXH": "15",
+    "MXM": "17"
+   }
+  },
+  {
+   "n": 8,
+   "title": "チョコレートスマイル",
+   "source": "eagate",
+   "levels": {
+    "NOV": "4",
+    "ADV": "11",
+    "EXH": "14",
+    "MXM": "17"
+   }
+  },
+  {
+   "n": 9,
+   "title": "ロマンシングエスケープ",
+   "source": "eagate",
+   "levels": {
+    "NOV": "3",
+    "ADV": "9",
+    "EXH": "13",
+    "MXM": "17"
+   }
+  },
+  {
+   "n": 10,
+   "title": "ちくわパフェだよ☆ＣＫＰ (Yvya Remix)",
+   "source": "eagate",
+   "levels": {
+    "NOV": "5",
+    "ADV": "12",
+    "EXH": "15",
+    "MXM": "18.5"
+   }
+  },
+  {
+   "n": 11,
+   "title": "ポラリスノウタ",
+   "source": "eagate",
+   "levels": {
+    "NOV": "3",
+    "ADV": "10",
+    "EXH": "14",
+    "MXM": "17"
+   }
+  },
+  {
+   "n": 12,
+   "title": "めうめうぺったんたん！！ (ZAQUVA Remix)",
+   "source": "eagate",
+   "levels": {
+    "NOV": "5",
+    "ADV": "13",
+    "EXH": "16",
+    "MXM": "18.5"
+   }
+  },
+  {
+   "n": 13,
+   "title": "イエルウタ",
+   "source": "eagate",
+   "levels": {
+    "NOV": "3",
+    "ADV": "9",
+    "EXH": "13",
+    "MXM": "16"
+   }
+  },
+  {
+   "n": 14,
+   "title": "カシオペアノヒカリ",
+   "source": "eagate",
+   "levels": {
+    "NOV": "2",
+    "ADV": "11",
+    "EXH": "14",
+    "MXM": "17"
+   }
+  },
+  {
+   "n": 15,
+   "title": "ステラレギア",
+   "source": "eagate",
+   "levels": {
+    "NOV": "4",
+    "ADV": "11",
+    "EXH": "14",
+    "MXM": "17"
+   }
+  },
+  {
+   "n": 16,
+   "title": "ハートシェイプ・スピカ",
+   "source": "eagate",
+   "levels": {
+    "NOV": "5",
+    "ADV": "12",
+    "EXH": "15",
+    "MXM": "17"
+   }
+  },
+  {
+   "n": 17,
+   "title": "マーメイドペレパスィ",
+   "source": "eagate",
+   "levels": {
+    "NOV": "3",
+    "ADV": "10",
+    "EXH": "13",
+    "MXM": "16"
+   }
+  },
+  {
+   "n": 18,
+   "title": "メモリーズ",
+   "source": "eagate",
+   "levels": {
+    "NOV": "5",
+    "ADV": "12",
+    "EXH": "15",
+    "MXM": "17.5"
+   }
+  },
+  {
+   "n": 19,
+   "title": "リバース",
+   "source": "eagate",
+   "levels": {
+    "NOV": "4",
+    "ADV": "11",
+    "EXH": "13",
+    "MXM": "16"
+   }
+  },
+  {
+   "n": 20,
+   "title": "アリスサイド・キャスリング",
+   "source": "eagate",
+   "levels": {
+    "NOV": "4",
+    "ADV": "11",
+    "EXH": "14",
+    "MXM": "16"
+   }
+  },
+  {
+   "n": 21,
+   "title": "追憶のアリア",
+   "source": "eagate",
+   "levels": {
+    "NOV": "3",
+    "ADV": "9",
+    "EXH": "13",
+    "MXM": "16"
+   }
+  },
+  {
+   "n": 22,
+   "title": "花は折りたし梢は高し",
+   "source": "eagate",
+   "levels": {
+    "NOV": "5",
+    "ADV": "10",
+    "EXH": "14",
+    "MXM": "16"
+   }
+  },
+  {
+   "n": 23,
+   "title": "叛逆のディスパレート",
+   "source": "eagate",
+   "levels": {
+    "NOV": "5",
+    "ADV": "12",
+    "EXH": "15",
+    "MXM": "17"
+   }
+  },
+  {
+   "n": 24,
+   "title": "御伽噺に幕切れを",
+   "source": "eagate",
+   "levels": {
+    "NOV": "5",
+    "ADV": "12",
+    "EXH": "15",
+    "MXM": "17"
+   }
+  },
+  {
+   "n": 25,
+   "title": "逆さま♥シンデレラパレード",
+   "source": "eagate",
+   "levels": {
+    "NOV": "5",
+    "ADV": "11",
+    "EXH": "14",
+    "MXM": "17.5"
+   }
+  },
+  {
+   "n": 26,
+   "title": "至上のラトゥーリア",
+   "source": "eagate",
+   "levels": {
+    "NOV": "4",
+    "ADV": "10",
+    "EXH": "13",
+    "MXM": "16"
+   }
+  },
+  {
+   "n": 27,
+   "title": "ROOM",
+   "source": "eagate",
+   "levels": {
+    "NOV": "2",
+    "ADV": "9",
+    "EXH": "12",
+    "MXM": "16"
+   }
+  },
+  {
+   "n": 28,
+   "title": "ハレ トキドキ メランコリック",
+   "source": "eagate",
+   "levels": {
+    "NOV": "3",
+    "ADV": "8",
+    "EXH": "14",
+    "MXM": "17"
+   }
+  },
+  {
+   "n": 29,
+   "title": "Finally Dive -kors k Remix-",
+   "source": "eagate",
+   "levels": {
+    "NOV": "4",
+    "ADV": "11",
+    "EXH": "14",
+    "MXM": "16"
+   }
+  },
+  {
+   "n": 30,
+   "title": "革命パッショネイト",
+   "source": "eagate",
+   "levels": {
+    "NOV": "5",
+    "ADV": "12",
+    "EXH": "15",
+    "MXM": "17"
+   }
+  },
+  {
+   "n": 31,
+   "title": "スイーツはとまらない♪",
+   "source": "eagate",
+   "levels": {
+    "NOV": "4",
+    "ADV": "11",
+    "EXH": "14",
+    "MXM": "16"
+   }
+  },
+  {
+   "n": 32,
+   "title": "熱情のサパデアード",
+   "source": "eagate",
+   "levels": {
+    "NOV": "6",
+    "ADV": "12",
+    "EXH": "14",
+    "MXM": "17.5"
+   }
+  },
+  {
+   "n": 33,
+   "title": "ヒカリユリイカ",
+   "source": "eagate",
+   "levels": {
+    "NOV": "3",
+    "ADV": "10",
+    "EXH": "13",
+    "MXM": "16"
+   }
+  },
+  {
+   "n": 34,
+   "title": "ベビーステップ",
+   "source": "eagate",
+   "levels": {
+    "NOV": "5",
+    "ADV": "11",
+    "EXH": "14",
+    "MXM": "17"
+   }
+  },
+  {
+   "n": 35,
+   "title": "ルミナスデイズ",
+   "source": "eagate",
+   "levels": {
+    "NOV": "4",
+    "ADV": "8",
+    "EXH": "12",
+    "MXM": "16"
+   }
+  },
+  {
+   "n": 36,
+   "title": "キリステゴメン",
+   "source": "eagate",
+   "levels": {
+    "NOV": "5",
+    "ADV": "11",
+    "EXH": "14",
+    "MXM": "17"
+   }
+  },
+  {
+   "n": 37,
+   "title": "けもののおうじゃ★めうめう",
+   "source": "eagate",
+   "levels": {
+    "NOV": "5",
+    "ADV": "10",
+    "EXH": "14",
+    "MXM": "16"
+   }
+  },
+  {
+   "n": 38,
+   "title": "シノビシノノメ",
+   "shownAs": "シノビシノメ",
+   "source": "eagate",
+   "levels": {
+    "NOV": "4",
+    "ADV": "10",
+    "EXH": "13",
+    "MXM": "16"
+   }
+  },
+  {
+   "n": 39,
+   "title": "銃弾は解を撃ち抜いて",
+   "source": "eagate",
+   "levels": {
+    "NOV": "5",
+    "ADV": "10",
+    "EXH": "14",
+    "MXM": "17"
+   }
+  },
+  {
+   "n": 40,
+   "title": "Drizzly Venom",
+   "source": "eagate",
+   "levels": {
+    "NOV": "5",
+    "ADV": "9",
+    "EXH": "13",
+    "MXM": "17"
+   }
+  },
+  {
+   "n": 41,
+   "title": "ナイト・オブ・ロンド",
+   "source": "eagate",
+   "levels": {
+    "NOV": "3",
+    "ADV": "10",
+    "EXH": "13",
+    "MXM": "15"
+   }
+  },
+  {
+   "n": 42,
+   "title": "ミラクル・スイート・スイーツ・マジック！！",
+   "source": "eagate",
+   "levels": {
+    "NOV": "4",
+    "ADV": "9",
+    "EXH": "12",
+    "MXM": "16"
+   }
+  },
+  {
+   "n": 43,
+   "title": "恋とキングコング",
+   "source": "eagate",
+   "levels": {
+    "NOV": "3",
+    "ADV": "8",
+    "EXH": "12",
+    "MXM": "15"
+   }
+  },
+  {
+   "n": 44,
+   "title": "ナナイロライト",
+   "source": "eagate",
+   "levels": {
+    "NOV": "3",
+    "ADV": "7",
+    "EXH": "12",
+    "MXM": "15"
+   }
+  },
+  {
+   "n": 45,
+   "title": "デュアルメモリ",
+   "source": "eagate",
+   "levels": {
+    "NOV": "3",
+    "ADV": "9",
+    "EXH": "14",
+    "MXM": "17"
+   }
+  },
+  {
+   "n": 46,
+   "title": "ヒミツダイヤル",
+   "source": "eagate",
+   "levels": {
+    "NOV": "3",
+    "ADV": "7",
+    "EXH": "15",
+    "VVD": "17"
+   }
+  },
+  {
+   "n": 47,
+   "title": "バイナリスター",
+   "source": "eagate",
+   "levels": {
+    "NOV": "3",
+    "ADV": "8",
+    "EXH": "13",
+    "VVD": "17"
+   }
+  },
+  {
+   "n": 48,
+   "title": "イブの時代っ！",
+   "source": "eagate",
+   "levels": {
+    "NOV": "3",
+    "ADV": "8",
+    "EXH": "14"
+   }
+  },
+  {
+   "n": 49,
+   "title": "双星ルミネセンス",
+   "source": "eagate",
+   "levels": {
+    "NOV": "4",
+    "ADV": "10",
+    "EXH": "16"
+   }
+  },
+  {
+   "n": 50,
+   "title": "カタルシスの月",
+   "source": "eagate",
+   "levels": {
+    "NOV": "4",
+    "ADV": "11",
+    "EXH": "16"
+   }
+  },
+  {
+   "n": 51,
+   "title": "黒髪乱れし修羅となりて～凛 edition～",
+   "source": "eagate",
+   "levels": {
+    "NOV": "5",
+    "ADV": "13",
+    "EXH": "17.5"
+   }
+  },
+  {
+   "n": 52,
+   "title": "虚空と光明のディスクール",
+   "source": "eagate",
+   "levels": {
+    "NOV": "3",
+    "ADV": "7",
+    "EXH": "13"
+   }
+  },
+  {
+   "n": 53,
+   "title": "水月鏡花のコノテーション",
+   "source": "eagate",
+   "levels": {
+    "NOV": "4",
+    "ADV": "10",
+    "EXH": "15"
+   }
+  },
+  {
+   "n": 54,
+   "title": "滅びに至るエランプシス",
+   "source": "eagate",
+   "levels": {
+    "NOV": "3",
+    "ADV": "9",
+    "EXH": "13"
+   }
+  },
+  {
+   "n": 55,
+   "title": "アナーキーインザ夕景",
+   "shownAs": "アナーキーインザタ景",
+   "source": "eagate",
+   "levels": {
+    "NOV": "5",
+    "ADV": "12",
+    "EXH": "16"
+   }
+  },
+  {
+   "n": 56,
+   "title": "キズナ",
+   "source": "eagate",
+   "levels": {
+    "NOV": "3",
+    "ADV": "8",
+    "EXH": "13"
+   }
+  },
+  {
+   "n": 57,
+   "title": "「ここなつ☆」は夢のカタチ",
+   "source": "eagate",
+   "levels": {
+    "NOV": "4",
+    "ADV": "11",
+    "EXH": "16"
+   }
+  },
+  {
+   "n": 58,
+   "title": "Finally Dive",
+   "source": "eagate",
+   "levels": {
+    "NOV": "4",
+    "ADV": "10",
+    "EXH": "15"
+   }
+  },
+  {
+   "n": 59,
+   "title": "モラトリアムノオト",
+   "source": "eagate",
+   "levels": {
+    "NOV": "3",
+    "ADV": "9",
+    "EXH": "13"
+   }
+  },
+  {
+   "n": 60,
+   "title": "激アツ☆マジヤバ☆チアガール",
+   "source": "eagate",
+   "levels": {
+    "NOV": "5",
+    "ADV": "9",
+    "EXH": "13"
+   }
+  },
+  {
+   "n": 61,
+   "title": "漆黒のスペシャルプリンセスサンデー",
+   "source": "eagate",
+   "levels": {
+    "NOV": "6",
+    "ADV": "12",
+    "EXH": "17"
+   }
+  },
+  {
+   "n": 62,
+   "title": "地方創生☆チクワクティクス",
+   "source": "eagate",
+   "levels": {
+    "NOV": "4",
+    "ADV": "10",
+    "EXH": "15"
+   }
+  },
+  {
+   "n": 63,
+   "title": "neko＊neko",
+   "source": "eagate",
+   "levels": {
+    "NOV": "3",
+    "ADV": "7",
+    "EXH": "13",
+    "XCD": "17"
+   }
+  },
+  {
+   "n": 64,
+   "title": "フラッター現象の顛末と単一指向性の感情論",
+   "source": "eagate",
+   "levels": {
+    "NOV": "5",
+    "ADV": "10",
+    "EXH": "15"
+   }
+  },
+  {
+   "n": 65,
+   "title": "コンフェイト＊コンチェルト",
+   "source": "eagate",
+   "levels": {
+    "NOV": "3",
+    "ADV": "7",
+    "EXH": "14"
+   }
+  },
+  {
+   "n": 66,
+   "title": "千客万来☆無問題！",
+   "source": "eagate",
+   "levels": {
+    "NOV": "5",
+    "ADV": "10",
+    "EXH": "16"
+   }
+  },
+  {
+   "n": 67,
+   "title": "ムラサキグルマ",
+   "source": "eagate",
+   "levels": {
+    "NOV": "5",
+    "ADV": "11",
+    "EXH": "18.4"
+   }
+  },
+  {
+   "n": 68,
+   "title": "闇夜舞踏会 -緋碧と蝶のためのmasquerade-",
+   "source": "eagate",
+   "levels": {
+    "NOV": "4",
+    "ADV": "9",
+    "EXH": "16"
+   }
+  },
+  {
+   "n": 69,
+   "title": "ちくわパフェだよ☆ＣＫＰ",
+   "source": "eagate",
+   "levels": {
+    "NOV": "5",
+    "ADV": "11",
+    "EXH": "15",
+    "XCD": "18.7"
+   }
+  },
+  {
+   "n": 70,
+   "title": "都会征服Girls☆",
+   "source": "eagate",
+   "levels": {
+    "NOV": "3",
+    "ADV": "8",
+    "EXH": "14"
+   }
+  },
+  {
+   "n": 71,
+   "title": "ホーンテッド★メイドランチ",
+   "source": "eagate",
+   "levels": {
+    "NOV": "5",
+    "ADV": "12",
+    "EXH": "17.5"
+   }
+  },
+  {
+   "n": 72,
+   "title": "めうめうぺったんたん！！",
+   "source": "eagate",
+   "levels": {
+    "NOV": "3",
+    "ADV": "9",
+    "EXH": "15"
+   }
+  },
+  {
+   "n": 73,
+   "title": "滅亡天使 † にこきゅっぴん",
+   "source": "eagate",
+   "levels": {
+    "NOV": "4",
+    "ADV": "10",
+    "EXH": "16"
+   }
+  },
+  {
+   "n": 74,
+   "title": "ロンロンへ ライライライ！",
+   "shownAs": "ロンロンへ　ライライライ！",
+   "source": "eagate",
+   "levels": {
+    "NOV": "4",
+    "ADV": "10",
+    "EXH": "16",
+    "GRV": "17.5"
+   }
+  },
+  {
+   "n": 75,
+   "title": "キモチコネクト",
+   "source": "eagate",
+   "levels": {
+    "NOV": "4",
+    "ADV": "9",
+    "EXH": "16",
+    "GRV": "17.5"
+   }
+  },
+  {
+   "n": 76,
+   "title": "ツーマンライブ",
+   "source": "eagate",
+   "levels": {
+    "NOV": "3",
+    "ADV": "8",
+    "EXH": "16",
+    "GRV": "16"
+   }
+  },
+  {
+   "n": 77,
+   "title": "ポメグラネイト",
+   "source": "eagate",
+   "levels": {
+    "NOV": "4",
+    "ADV": "9",
+    "EXH": "16",
+    "GRV": "17"
+   }
+  },
+  {
+   "n": 78,
+   "title": "キミヱゴサーチ",
+   "shownAs": "キミエゴサーチ",
+   "source": "eagate",
+   "levels": {
+    "NOV": "3",
+    "ADV": "8",
+    "EXH": "11",
+    "INF": "16"
+   }
+  },
+  {
+   "n": 79,
+   "title": "ミライプリズム",
+   "source": "eagate",
+   "levels": {
+    "NOV": "4",
+    "ADV": "8",
+    "EXH": "11",
+    "INF": "15"
+   }
+  }
+ ]
+}

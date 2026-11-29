@@ -3,6 +3,9 @@ import { createReadStream } from 'node:fs';
 import fs from 'node:fs/promises';
 import { Readable } from 'node:stream';
 import path from 'node:path';
+import { logger } from './log';
+
+const log = logger('uploads');
 
 /**
  * 게시글 첨부 파일 저장소 — 사진과 동영상.
@@ -178,7 +181,7 @@ export async function probeStorage(): Promise<{ writable: boolean; freeBytes: nu
     await fs.access(ROOT, fs.constants.W_OK);
     writable = true;
   } catch (err) {
-    console.error('[uploads] 저장 폴더에 쓸 수 없습니다 —', err instanceof Error ? err.message : err);
+    log.error('저장 폴더에 쓸 수 없습니다', { err });
   }
 
   let freeBytes: number | null = null;
@@ -186,7 +189,7 @@ export async function probeStorage(): Promise<{ writable: boolean; freeBytes: nu
     const s = await fs.statfs(writable ? ROOT : process.cwd());
     freeBytes = Number(s.bavail) * Number(s.bsize);
   } catch (err) {
-    console.error('[uploads] 디스크 여유를 읽지 못했습니다 —', err instanceof Error ? err.message : err);
+    log.error('디스크 여유를 읽지 못했습니다', { err });
   }
   return { writable, freeBytes };
 }

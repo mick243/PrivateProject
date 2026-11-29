@@ -3,6 +3,9 @@ import { OPS_OPEN_URL } from './ops-alert-types';
 import { summarizeAlert } from './ops-alert-summary';
 import { getAlertView, type RecordResult } from './ops-alerts';
 import { sendOpsPush } from './ops-push';
+import { logger } from './log';
+
+const log = logger('ops-alerts');
 
 /**
  * 알림을 받은 **뒤** 할 일 — 새로 울린 것은 요약하고, 울림 · 풀림을 관리자 기기로 푸시합니다.
@@ -24,7 +27,7 @@ export async function processAlertEvents(r: Pick<RecordResult, 'fired' | 'resolv
     try {
       await summarizeAlert(id);
     } catch (err) {
-      console.error(`[ops-alerts] #${id} 요약 중 오류 —`, err instanceof Error ? err.message : err);
+      log.error('요약 중 오류', { alertId: id, err });
     }
     const m = await messageFor(id);
     if (m) messages.push(m);
@@ -51,9 +54,9 @@ export async function processAlertEvents(r: Pick<RecordResult, 'fired' | 'resolv
   for (const m of batch) {
     try {
       const o = await sendOpsPush(m);
-      if (o.sent || o.failed) console.info(`[ops-push] "${m.title}" — 보냄 ${o.sent} · 실패 ${o.failed} · 지움 ${o.removed}`);
+      if (o.sent || o.failed) log.info('푸시 보냄', { title: m.title, sent: o.sent, failed: o.failed, removed: o.removed });
     } catch (err) {
-      console.error('[ops-push] 보내는 중 오류 —', err instanceof Error ? err.message : err);
+      log.error('푸시 보내는 중 오류', { err });
     }
   }
 }
@@ -63,7 +66,7 @@ async function messageFor(id: number): Promise<PushMessage | null> {
     const v = await getAlertView(id);
     return v ? pushMessageFor(v) : null;
   } catch (err) {
-    console.error(`[ops-alerts] #${id} 푸시 문구를 만들지 못함 —`, err instanceof Error ? err.message : err);
+    log.error('푸시 문구를 만들지 못함', { alertId: id, err });
     return null;
   }
 }

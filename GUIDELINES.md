@@ -170,6 +170,15 @@ npm run start:cluster        # 인스턴스 2개 × PG_POOL_MAX=10, 공개 포�
 - **첨부는 로컬 디스크**(`process.cwd()/uploads`)입니다. 지금 2프로세스는 같은
   cwd 를 공유해 괜찮지만, **인스턴스를 다른 장비로 나누는 순간 깨집니다.**
 
+### 서버 로그 (2026-11-29)
+
+- 서버 코드(`app/api/**` · `lib/**`)는 `console.*` 대신 `logger('모듈')`(`lib/log.ts`)로 찍습니다 —
+  `const log = logger('chat'); log.error('도구 실행 실패', { tool, err })`. 테스트가 지킵니다(tests/architecture.test.ts).
+- 문장(`msg`)은 고정하고 바뀌는 값은 **필드**로 넘기세요. 문자열에 끼워 넣으면 운영 JSON 에서 `jq` 로 고를 수 없습니다.
+- `handle()` 안에서 찍힌 로그에는 요청 ID 가 저절로 붙습니다(AsyncLocalStorage). 인자로 넘길 필요가 없습니다.
+- Error 는 `{ err }` 로 그대로 넘기세요 — stack · cause 까지 풀어 적습니다. 비밀처럼 보이는 키는 가려지지만,
+  **사용자가 쓴 글 · 이메일 · 토큰을 필드에 넣지 마세요**. 읽는 법은 deploy/README.md §2-2.
+
 ---
 
 ## 4. API 를 새로 만들 때

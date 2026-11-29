@@ -14,6 +14,9 @@
  */
 
 import { LEGAL_PLACEHOLDERS_PRESENT } from './legal';
+import { logger } from './log';
+
+const log = logger('env');
 
 export interface EnvCheckResult {
   /** 이것이 하나라도 있으면 기동하지 않아야 합니다 */
@@ -116,13 +119,13 @@ export function enforceProductionEnv(
   if (env.NEXT_PHASE === 'phase-production-build') return;
   // 로컬에서 운영 빌드를 잠깐 띄워 볼 때(PWA 확인 등)의 탈출구. 운영 배포에서는 절대 켜지 마세요.
   if (env.ENV_CHECK === 'off') {
-    console.warn('[env] ⚠ ENV_CHECK=off — 운영 필수 설정 검사를 건너뜁니다. 실제 배포에서는 켜 두세요.');
+    log.warn('ENV_CHECK=off — 운영 필수 설정 검사를 건너뜁니다. 실제 배포에서는 켜 두세요.');
     return;
   }
   const { errors, warnings } = checkProductionEnv(env, facts);
-  for (const w of warnings) console.warn(`[env] ⚠ ${w}`);
+  for (const w of warnings) log.warn(w);
   if (errors.length === 0) return;
-  for (const e of errors) console.error(`[env] ✗ ${e}`);
-  console.error(`[env] 운영 필수 설정 ${errors.length}건이 빠져 기동하지 않습니다 (.env.example 참고)`);
+  for (const e of errors) log.error(e);
+  log.error('운영 필수 설정이 빠져 기동하지 않습니다 (.env.example 참고)', { missing: errors.length });
   process.exit(1);
 }

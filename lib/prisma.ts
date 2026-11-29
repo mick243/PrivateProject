@@ -4,6 +4,9 @@ import { PrismaPg } from '@prisma/adapter-pg';
 // 확장자를 붙입니다 — scripts/ 의 .ts 도구가 번들러 없이 Node 로 이 파일을 직접 import 합니다.
 import { Prisma, PrismaClient } from './generated/prisma/client.ts';
 import { fingerprint, recordOperation } from './telemetry.ts';
+import { logger } from './log.ts';
+
+const log = logger('prisma');
 
 /**
  * 앱의 **유일한** DB 진입점 — Prisma Client.
@@ -114,7 +117,7 @@ async function createPool(connectionString: string): Promise<import('pg').Pool> 
   const max = Number(process.env.PG_POOL_MAX) || 30;
   const pool = new pg.Pool({ connectionString, max, options: '-c timezone=UTC' });
   // 유휴 커넥션 오류를 받아 주지 않으면 프로세스가 죽습니다 (pg.Pool 은 'error' 를 그대로 던집니다).
-  pool.on('error', (err) => console.error('[prisma] 유휴 커넥션 오류 —', err.message));
+  pool.on('error', (err) => log.error('유휴 커넥션 오류', { err }));
   return pool;
 }
 
@@ -159,10 +162,9 @@ async function listPending(pool: import('pg').Pool): Promise<string[]> {
 async function bootChecks(pool: import('pg').Pool): Promise<void> {
   const pending = await listPending(pool);
   if (pending.length) {
-    console.warn(
-      `[prisma] 마이그레이션 ${pending.length}개가 적용되지 않았습니다 — 첫 번째: ${pending[0]}\n` +
-        `         기동하면서 적용하지 않습니다. \`npm run db:prisma:baseline\`(기존 DB) 또는 ` +
-        `\`npm run db:migrate:prisma\` 를 먼저 돌리세요.`,
+    log.warn(
+      '적용되지 않은 마이그레이션이 있습니다 — 기동하면서 적용하지 않습니다. `npm run db:prisma:baseline`(기존 DB) 또는 `npm run db:migrate:prisma` 를 먼저 돌리세요',
+      { pending: pending.length, first: pending[0] },
     );
   }
 
@@ -191,10 +193,10 @@ async function createClient(): Promise<AppPrismaClient> {
   const adapter = new PrismaPg(pool, {
     // 풀의 주인은 우리입니다 — 클라이언트를 $disconnect 해도 풀을 닫으면 안 됩니다.
     disposeExternalPool: false,
-    onPoolError: (err) => console.error('[prisma] 풀 오류 —', err.message),
+    onPoolError: (err) => log.error('풀 오류', { err }),
   });
   const prisma = withTelemetry(new PrismaClient({ adapter }));
-  console.log('[prisma] PostgreSQL 에 붙었습니다 — 뷰 적용 완료');
+  log.info('PostgreSQL 에 붙었습니다 — 뷰 적용 완료');
   return prisma;
 }
 

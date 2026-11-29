@@ -10,6 +10,9 @@ import {
   UnsupportedUploadError,
   UploadTooLargeError,
 } from '@/lib/uploads';
+import { logger } from '@/lib/log';
+
+const log = logger('uploads');
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -119,7 +122,7 @@ async function receive(request: Request, playerId: number) {
     const saved = await save(buffer);
     const attachment = await createAttachment({ playerId, ...saved });
     // 덤으로 버려진 첨부를 조금씩 치운다. 실패해도 업로드는 성공이다.
-    void purgeOrphanAttachments({ limit: 20 }).catch((e) => console.warn('[uploads] 고아 첨부 정리 실패 —', e));
+    void purgeOrphanAttachments({ limit: 20 }).catch((e) => log.warn('고아 첨부 정리 실패', { err: e }));
     // `image` 로도 함께 내보냅니다 — 응답 모양을 갑자기 좁히지 않기 위한 별칭입니다.
     return NextResponse.json({ file: attachment, image: attachment }, { status: 201 });
   } catch (err) {

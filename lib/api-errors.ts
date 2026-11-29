@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { formatIssues, isDbId } from './validation';
+import { logger, pickRequestId, runWithRequest } from './log';
 import type { ZodError, ZodType, output } from 'zod';
 
 /**
@@ -194,13 +195,55 @@ export function handle<A extends unknown[]>(
   fn: (request: Request, ...args: A) => Promise<Response>,
 ): (request: Request, ...args: A) => Promise<Response> {
   return async (request, ...args) => {
-    try {
-      return await fn(request, ...args);
-    } catch (err) {
-      if (isNextControlFlow(err)) throw err;
-      // 원인은 로그로만. 여기에 err.message 를 실으면 내부가 화면으로 나갑니다.
-      console.error(`[api] ${request.method} ${new URL(request.url).pathname} —`, err);
-      return fail(500, GENERIC_500);
-    }
+    /*
+      요청 ID (2026-11-29) — 이 요청 안의 모든 로그(lib/log.ts)에 붙고, `x-request-id` 응답 헤더와
+      500 본문의 `requestId` 로 돌아갑니다. 사용자가 본 오류 한 건을 서버 로그 한 묶음으로 잇는 열쇠입니다.
+    */
+    const ctx = {
+      requestId: pickRequestId(request.headers.get('x-request-id')),
+      method: request.method,
+      path: new URL(request.url).pathname,
+    };
+    return runWithRequest(ctx, async () => {
+      const started = performance.now();
+      let res: Response;
+      try {
+        res = await fn(request, ...args);
+      } catch (err) {
+        if (isNextControlFlow(err)) throw err;
+        // 원인은 로그로만. 여기에 err.message 를 실으면 내부가 화면으로 나갑니다.
+        // 요청 ID 는 내부가 아니라 "문의할 때 알려 줄 번호" 라 본문에 싣습니다.
+        apiLog.error('처리하지 못한 예외', { err });
+        res = fail(500, GENERIC_500, { extra: { requestId: ctx.requestId } });
+      }
+      const ms = Math.round(performance.now() - started);
+      // 상태 점검 · 지표 수집은 몇 초마다 오므로 요청 기록에서 뺍니다 (lib/telemetry-node.ts IGNORE 와 같은 이유)
+      if (!QUIET_PATHS.has(ctx.path)) {
+        const level = res.status >= 500 ? 'error' : ms >= SLOW_MS ? 'warn' : 'info';
+        accessLog[level](ms >= SLOW_MS ? '느린 요청' : '요청', { status: res.status, ms });
+      }
+      return withRequestId(res, ctx.requestId);
+    });
   };
+}
+
+/** 이보다 오래 걸린 요청은 warn 으로 — 피크 3.4 req/s 기준 p95 목표(500ms)의 두 배 */
+const SLOW_MS = 1000;
+const QUIET_PATHS = new Set(['/api/health', '/api/metrics']);
+const apiLog = logger('api');
+const accessLog = logger('access');
+
+/**
+ * 응답에 `x-request-id` 를 붙인다. `Response.redirect()` · 받아 온 fetch 응답처럼 헤더가 잠긴(immutable)
+ * 응답은 set 이 던지므로, 그때는 본문을 그대로 둔 새 응답으로 감싼다.
+ */
+function withRequestId(res: Response, requestId: string): Response {
+  try {
+    res.headers.set('x-request-id', requestId);
+    return res;
+  } catch {
+    const copy = new Response(res.body, res);
+    copy.headers.set('x-request-id', requestId);
+    return copy;
+  }
 }

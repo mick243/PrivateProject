@@ -1,5 +1,8 @@
 import { spawn } from 'node:child_process';
 import path from 'node:path';
+import { logger } from './log';
+
+const log = logger('news-sync');
 
 /**
  * 앱이 뜰 때 소식 동기화를 한 번 띄웁니다 (instrumentation.ts register).
@@ -55,12 +58,12 @@ export function startNewsSync(): void {
       stdio: 'inherit',
     });
     child.on('error', (err) => {
-      console.warn('[news-sync] 띄우지 못했습니다 —', err.message);
+      log.warn('띄우지 못했습니다', { err });
     });
     // 부모가 이 자식을 기다리지 않게 합니다.
     child.unref();
   } catch (err) {
     // 어떤 이유로든 여기서 서버 기동이 막히면 안 됩니다.
-    console.warn('[news-sync] 건너뜁니다 —', err instanceof Error ? err.message : String(err));
+    log.warn('건너뜁니다', { err });
   }
 }

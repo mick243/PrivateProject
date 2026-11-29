@@ -5,6 +5,9 @@ import { countMachineGuesses, listMachineGuesses } from '@/lib/arcades';
 import { clientKey, isAdminRequest, sessionPlayerId } from '@/lib/auth';
 import { MachineGuessUnavailable, guessMachines } from '@/lib/machine-guess';
 import { consume, DAY_MS, limitFromEnv, retryAfterLabel } from '@/lib/rate-limit';
+import { logger } from '@/lib/log';
+
+const log = logger('guess');
 
 /** 검색 두 번에 몇 초가 걸립니다. 기본 상한에 걸려 중간에 끊기지 않게 넉넉히 둡니다. */
 export const maxDuration = 30;
@@ -97,7 +100,7 @@ async function onPost(request: Request, ctx: Ctx) {
 
     const all = await consume('guess:global', GLOBAL_LIMIT, DAY_MS);
     if (!all.allowed) {
-      console.warn(`[guess] 전체 일일 한도 ${all.limit} 도달 — ${retryAfterLabel(all.retryAfterMs)} 뒤 해제`);
+      log.warn('전체 일일 한도 도달', { limit: all.limit, retryAfter: retryAfterLabel(all.retryAfterMs) });
       return unavailable('오늘은 AI 검색이 많아 잠시 쉬고 있어요. 내일 다시 시도해 주세요.', all.retryAfterMs);
     }
   }
@@ -108,7 +111,7 @@ async function onPost(request: Request, ctx: Ctx) {
     if (err instanceof MachineGuessUnavailable) {
       return unavailable(err.message);
     }
-    console.error(`[guess] 실패 — ${describeGeminiFailure(classifyGeminiError(err))} —`, err);
+    log.error('기종 추정 실패', { reason: describeGeminiFailure(classifyGeminiError(err)), err });
     return fail(502, '검색하지 못했어요. 조금 뒤에 다시 시도해 주세요');
   }
 }

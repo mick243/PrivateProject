@@ -33,6 +33,9 @@
  * 싱크는 lib/prometheus.ts 가 METRICS_TOKEN 이 있을 때만 단다. 이 파일은 그 모듈을
  * import 하지 않는다 — Node 전용 클라이언트가 이 파일을 거쳐 다른 번들로 새지 않게.
  */
+import { logger } from './log.ts';
+
+const log = logger('telemetry');
 
 export const FLUSH_MS = 30_000;
 /** 이보다 오래 걸린 쿼리는 "느린 쿼리" 로 따로 센다 */
@@ -322,10 +325,10 @@ export async function flush(fetchImpl: FetchLike = fetch): Promise<boolean> {
       }),
       signal: AbortSignal.timeout(5_000),
     });
-    if (!res.ok) console.warn(`[telemetry] Pulse 가 ${res.status} 를 돌려줌 — 이 창의 지표 ${samples.length}개는 버린다`);
+    if (!res.ok) log.warn('Pulse 가 오류를 돌려줌 — 이 창의 지표는 버린다', { status: res.status, dropped: samples.length });
     return res.ok;
   } catch (err) {
-    console.warn('[telemetry] Pulse 전송 실패 —', err instanceof Error ? err.message : err);
+    log.warn('Pulse 전송 실패', { err });
     return false;
   }
 }

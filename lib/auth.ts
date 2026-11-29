@@ -11,6 +11,9 @@ import { emailForStorage, isEmailMaskingOn, maskEmail } from './email-mask';
 import { noteLoginFailure as noteLoginFailureSql, takeLoginAttempt as takeLoginAttemptSql } from './typed-sql';
 import { isUniqueViolation, violatedConstraint } from './pg-errors';
 import { getPrismaClient } from './prisma';
+import { logger } from './log';
+
+const log = logger('auth');
 
 /**
  * 인증.
@@ -105,7 +108,7 @@ function sessionSecret(): string {
   }
   if (!warnedAboutSecret) {
     warnedAboutSecret = true;
-    console.warn('[auth] AUTH_SECRET 미설정 — 개발용 고정 키로 서명합니다');
+    log.warn('AUTH_SECRET 미설정 — 개발용 고정 키로 서명합니다');
   }
   return 'arcade-finder-dev-secret-do-not-use-in-production';
 }
@@ -463,7 +466,7 @@ export async function ensureAdminAccount(): Promise<{ id: number; nickname: stri
       data: { nickname, is_admin: true, password_hash: await hashPassword(password) },
       select: { id: true },
     });
-    console.log(`[auth] 관리자 계정 생성 — ${nickname}`);
+    log.info('관리자 계정 생성', { nickname });
     return { id: created.id, nickname };
   }
 

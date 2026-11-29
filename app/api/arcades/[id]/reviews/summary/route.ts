@@ -9,6 +9,9 @@ import {
   ReviewSummaryUnavailable,
 } from '@/lib/review-summary';
 import { REVIEW_SUMMARY_MIN } from '@/lib/review-summary-types';
+import { logger } from '@/lib/log';
+
+const log = logger('review-summary');
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -54,7 +57,7 @@ async function onGet(_request: Request, ctx: Ctx) {
   // 여기부터는 모델을 부릅니다 — 하루 상한을 봅니다 (기종 추정의 guess:global 과 같은 장치).
   const all = await consume('review-summary:global', GLOBAL_LIMIT, DAY_MS);
   if (!all.allowed) {
-    console.warn(`[review-summary] 전체 일일 한도 ${all.limit} 도달 — ${retryAfterLabel(all.retryAfterMs)} 뒤 해제`);
+    log.warn('전체 일일 한도 도달', { limit: all.limit, retryAfter: retryAfterLabel(all.retryAfterMs) });
     return fail(503, '오늘은 AI 요약 요청이 많아 잠시 쉬고 있어요. 내일 다시 열어 주세요.', {
       extra: { summary: null, reason: 'limit' },
       retryAfterMs: all.retryAfterMs,
@@ -70,8 +73,8 @@ async function onGet(_request: Request, ctx: Ctx) {
     }
     // 리뷰 본문은 로그에 남기지 않습니다 — 사용자가 쓴 글입니다. 무엇이 실패했는지만.
     // undici 의 'fetch failed' 는 진짜 이유를 cause 에 숨기므로 그것까지 적습니다.
-    const cause = err instanceof Error && err.cause instanceof Error ? ` (cause: ${err.cause.message})` : '';
-    console.error(`[review-summary] arcade ${arcadeId}: ${describeGeminiFailure(classifyGeminiError(err))} —`, err instanceof Error ? err.name + ': ' + err.message + cause : err);
+    // (log 가 Error 의 cause 까지 풀어 적습니다 — lib/log.ts serializeError)
+    log.error('요약 실패', { arcadeId, reason: describeGeminiFailure(classifyGeminiError(err)), err });
     return fail(502, '요약을 만들지 못했어요. 조금 뒤에 다시 열어 주세요.', {
       extra: { summary: null, reason: 'failed' },
     });

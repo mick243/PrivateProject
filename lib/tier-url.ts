@@ -19,6 +19,8 @@ export interface TierSelection {
    * '고르지 않음' 과 '모름' 은 다른 뜻이라 null 하나로 합칠 수 없습니다.
    */
   level: number | typeof UNKNOWN_LEVEL | null;
+  /** 소수 필터 — 그 레벨의 이름('18.4'). null = 거르지 않음. 사볼 17~20 레벨에서만 쓴다 */
+  sub?: string | null;
 }
 
 export interface TierUrlState {
@@ -47,6 +49,9 @@ export function parseTierQuery(search: string): TierUrlState {
       versionId: int('versionId'),
       mode: q.get('mode') || null,
       level: q.get('level') === UNKNOWN_LEVEL ? UNKNOWN_LEVEL : int('level'),
+      // '18.4' 꼴만 받는다 — 주소를 손으로 고쳐도 서버에 이상한 글자가 가지 않게
+      // (없으면 키를 두지 않는다 — 소수가 없는 게임의 주소 상태는 예전 모양 그대로)
+      ...(/^\d{1,2}(\.\d)?$/.test(q.get('sub') ?? '') ? { sub: q.get('sub') } : {}),
     },
     chartId: chart !== null && chart > 0 ? chart : null,
   };
@@ -64,6 +69,7 @@ export function tierQuery(state: TierUrlState): string {
   if (sel.versionId !== null) q.set('versionId', String(sel.versionId));
   if (sel.mode !== null) q.set('mode', sel.mode);
   if (sel.level !== null) q.set('level', String(sel.level));
+  if (sel.sub) q.set('sub', sel.sub);
   if (chartId !== null) q.set('chart', String(chartId));
   return q.toString();
 }
@@ -74,6 +80,7 @@ export function sameSelection(a: TierSelection, b: TierSelection): boolean {
     a.machineId === b.machineId &&
     a.versionId === b.versionId &&
     a.mode === b.mode &&
-    a.level === b.level
+    a.level === b.level &&
+    (a.sub ?? null) === (b.sub ?? null)
   );
 }

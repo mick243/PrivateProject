@@ -1,0 +1,1966 @@
+{
+ "_comment": "사운드 볼텍스 ∇ 공식 수록곡 페이지에서 읽은 곡명 · 난이도별 레벨. 난이도는 칸의 색(class)으로 짝지었고 레벨은 화면에 보이는 값 그대로(소수 포함)다. 아티스트는 읽지 않았다. DB 에는 scripts/import-sdvx-screenshots.ts 가 소수를 내려서 넣는다.",
+ "source": "https://p.eagate.573.jp/game/sdvx/vii/music/index.html?search_category=3",
+ "capturedAt": "2026-11-26",
+ "songs": [
+  {
+   "n": 1,
+   "title": "ダイダイダイダイダイキライ",
+   "levels": {
+    "NOV": "3",
+    "ADV": "9",
+    "EXH": "13",
+    "MXM": "18.0"
+   }
+  },
+  {
+   "n": 2,
+   "title": "G.L.I.T.C.H.",
+   "levels": {
+    "NOV": "6",
+    "ADV": "13",
+    "EXH": "16",
+    "MXM": "18.4"
+   }
+  },
+  {
+   "n": 3,
+   "title": "えんじぇる☆てすと！",
+   "levels": {
+    "NOV": "3",
+    "ADV": "9",
+    "EXH": "13",
+    "MXM": "18.4"
+   }
+  },
+  {
+   "n": 4,
+   "title": "Pick up, Me!",
+   "levels": {
+    "NOV": "7",
+    "ADV": "14",
+    "EXH": "17.5",
+    "MXM": "19.4"
+   }
+  },
+  {
+   "n": 5,
+   "title": "ミスクレイジースピード",
+   "levels": {
+    "NOV": "7",
+    "ADV": "13",
+    "EXH": "16",
+    "MXM": "18.7"
+   }
+  },
+  {
+   "n": 6,
+   "title": "いますぐ輪廻",
+   "levels": {
+    "NOV": "1",
+    "ADV": "8",
+    "EXH": "13",
+    "MXM": "17"
+   }
+  },
+  {
+   "n": 7,
+   "title": "アイスクリームマジック",
+   "levels": {
+    "NOV": "3",
+    "ADV": "11",
+    "EXH": "14",
+    "MXM": "17"
+   }
+  },
+  {
+   "n": 8,
+   "title": "エクスプロウル",
+   "levels": {
+    "NOV": "4",
+    "ADV": "12",
+    "EXH": "15",
+    "MXM": "18.5"
+   }
+  },
+  {
+   "n": 9,
+   "title": "ギャ・ギャ・ギャ・ギャラクシー！",
+   "levels": {
+    "NOV": "3",
+    "ADV": "11",
+    "EXH": "14",
+    "MXM": "17"
+   }
+  },
+  {
+   "n": 10,
+   "title": "悲報！ワイ！ニート！",
+   "levels": {
+    "NOV": "5",
+    "ADV": "12",
+    "EXH": "15",
+    "MXM": "18.2"
+   }
+  },
+  {
+   "n": 11,
+   "title": "あおばの足音",
+   "levels": {
+    "NOV": "3",
+    "ADV": "10",
+    "EXH": "14",
+    "MXM": "17"
+   }
+  },
+  {
+   "n": 12,
+   "title": "覚悟せよ！エンタンメ～ン ～より身の切り売り自暴自棄版～",
+   "levels": {
+    "NOV": "5",
+    "ADV": "12",
+    "EXH": "15",
+    "MXM": "18.0"
+   }
+  },
+  {
+   "n": 13,
+   "title": "テレパシ",
+   "levels": {
+    "NOV": "3",
+    "ADV": "12",
+    "EXH": "15",
+    "MXM": "18.2"
+   }
+  },
+  {
+   "n": 14,
+   "title": "What's up? Pop!",
+   "levels": {
+    "NOV": "7",
+    "ADV": "14",
+    "EXH": "17.5",
+    "MXM": "19.4"
+   }
+  },
+  {
+   "n": 15,
+   "title": "強風オールバック",
+   "levels": {
+    "NOV": "1",
+    "ADV": "9",
+    "EXH": "13",
+    "MXM": "17.5"
+   }
+  },
+  {
+   "n": 16,
+   "title": "メズマライザー",
+   "levels": {
+    "NOV": "3",
+    "ADV": "12",
+    "EXH": "16",
+    "MXM": "18.2"
+   }
+  },
+  {
+   "n": 17,
+   "title": "ポッピンキャンディ☆フィーバー！",
+   "levels": {
+    "NOV": "3",
+    "ADV": "12",
+    "EXH": "15",
+    "MXM": "17"
+   }
+  },
+  {
+   "n": 18,
+   "title": "ポジティブ☆ダンスタイム",
+   "levels": {
+    "NOV": "4",
+    "ADV": "11",
+    "EXH": "14",
+    "MXM": "17"
+   }
+  },
+  {
+   "n": 19,
+   "title": "ヒバナ (Reloaded)",
+   "levels": {
+    "NOV": "2",
+    "ADV": "11",
+    "EXH": "14",
+    "MXM": "17"
+   }
+  },
+  {
+   "n": 20,
+   "title": "グッバイ宣言",
+   "levels": {
+    "NOV": "2",
+    "ADV": "12",
+    "EXH": "15",
+    "MXM": "17"
+   }
+  },
+  {
+   "n": 21,
+   "title": "ヴァンパイア",
+   "levels": {
+    "NOV": "4",
+    "ADV": "11",
+    "EXH": "14",
+    "MXM": "17"
+   }
+  },
+  {
+   "n": 22,
+   "title": "神っぽいな",
+   "levels": {
+    "NOV": "3",
+    "ADV": "10",
+    "EXH": "14",
+    "MXM": "17"
+   }
+  },
+  {
+   "n": 23,
+   "title": "R.I.P.ゴシップの海",
+   "levels": {
+    "NOV": "5",
+    "ADV": "13",
+    "EXH": "16",
+    "MXM": "18.2"
+   }
+  },
+  {
+   "n": 24,
+   "title": "オルターエゴ",
+   "levels": {
+    "NOV": "4",
+    "ADV": "11",
+    "EXH": "15",
+    "MXM": "17.5"
+   }
+  },
+  {
+   "n": 25,
+   "title": "*ハロー、プラネット。",
+   "levels": {
+    "NOV": "2",
+    "ADV": "8",
+    "EXH": "14",
+    "MXM": "16"
+   }
+  },
+  {
+   "n": 26,
+   "title": "ラストリゾート",
+   "levels": {
+    "NOV": "1",
+    "ADV": "8",
+    "EXH": "12",
+    "MXM": "16"
+   }
+  },
+  {
+   "n": 27,
+   "title": "Sweetiex2(EXIT TUNES)",
+   "levels": {
+    "NOV": "3",
+    "ADV": "9",
+    "EXH": "12",
+    "MXM": "16"
+   }
+  },
+  {
+   "n": 28,
+   "title": "ロキ",
+   "levels": {
+    "NOV": "4",
+    "ADV": "10",
+    "EXH": "14",
+    "MXM": "17"
+   }
+  },
+  {
+   "n": 29,
+   "title": "ストリーミングハート",
+   "levels": {
+    "NOV": "5",
+    "ADV": "12",
+    "EXH": "14",
+    "MXM": "17"
+   }
+  },
+  {
+   "n": 30,
+   "title": "妄想税",
+   "levels": {
+    "NOV": "4",
+    "ADV": "11",
+    "EXH": "14",
+    "MXM": "16"
+   }
+  },
+  {
+   "n": 31,
+   "title": "弱虫モンブラン",
+   "levels": {
+    "NOV": "4",
+    "ADV": "10",
+    "EXH": "13",
+    "MXM": "16"
+   }
+  },
+  {
+   "n": 32,
+   "title": "すきなことだけでいいです",
+   "levels": {
+    "NOV": "5",
+    "ADV": "10",
+    "EXH": "13",
+    "MXM": "16"
+   }
+  },
+  {
+   "n": 33,
+   "title": "初音ミクの消失(Hommarju Remix)(EXIT TUNES)",
+   "levels": {
+    "NOV": "6",
+    "ADV": "13",
+    "EXH": "15",
+    "MXM": "18.4"
+   }
+  },
+  {
+   "n": 34,
+   "title": "ぼくらの16bit戦争",
+   "levels": {
+    "NOV": "5",
+    "ADV": "11",
+    "EXH": "14",
+    "MXM": "17.5"
+   }
+  },
+  {
+   "n": 35,
+   "title": "ゴーストルール",
+   "levels": {
+    "NOV": "4",
+    "ADV": "11",
+    "EXH": "15",
+    "MXM": "17"
+   }
+  },
+  {
+   "n": 36,
+   "title": "すろぉもぉしょん",
+   "levels": {
+    "NOV": "3",
+    "ADV": "9",
+    "EXH": "14",
+    "MXM": "17"
+   }
+  },
+  {
+   "n": 37,
+   "title": "moon(EXIT TUNES)",
+   "levels": {
+    "NOV": "2",
+    "ADV": "7",
+    "EXH": "13",
+    "MXM": "16"
+   }
+  },
+  {
+   "n": 38,
+   "title": "モザイクロール",
+   "levels": {
+    "NOV": "3",
+    "ADV": "10",
+    "EXH": "14",
+    "MXM": "16"
+   }
+  },
+  {
+   "n": 39,
+   "title": "アンハッピーリフレイン",
+   "levels": {
+    "NOV": "5",
+    "ADV": "10",
+    "EXH": "14",
+    "MXM": "17"
+   }
+  },
+  {
+   "n": 40,
+   "title": "Twilight ∞ nighT(EXIT TUNES)",
+   "levels": {
+    "NOV": "3",
+    "ADV": "8",
+    "EXH": "13",
+    "MXM": "17.5"
+   }
+  },
+  {
+   "n": 41,
+   "title": "ローリンガール",
+   "levels": {
+    "NOV": "4",
+    "ADV": "9",
+    "EXH": "12",
+    "MXM": "16"
+   }
+  },
+  {
+   "n": 42,
+   "title": "異世界ノットパンピー(EXIT TUNES)",
+   "levels": {
+    "NOV": "4",
+    "ADV": "10",
+    "EXH": "13",
+    "MXM": "16"
+   }
+  },
+  {
+   "n": 43,
+   "title": "嘘とぬいぐるみ(EXIT TUNES)",
+   "levels": {
+    "NOV": "3",
+    "ADV": "8",
+    "EXH": "13",
+    "MXM": "16"
+   }
+  },
+  {
+   "n": 44,
+   "title": "失敗作少女(EXIT TUNES)",
+   "levels": {
+    "NOV": "4",
+    "ADV": "10",
+    "EXH": "14",
+    "MXM": "17"
+   }
+  },
+  {
+   "n": 45,
+   "title": "見世物ライフ(EXIT TUNES)",
+   "levels": {
+    "NOV": "4",
+    "ADV": "10",
+    "EXH": "13",
+    "MXM": "17"
+   }
+  },
+  {
+   "n": 46,
+   "title": "からくりピエロ(EXIT TUNES)",
+   "levels": {
+    "NOV": "2",
+    "ADV": "8",
+    "EXH": "12",
+    "MXM": "16"
+   }
+  },
+  {
+   "n": 47,
+   "title": "ワールズエンド・ダンスホール",
+   "levels": {
+    "NOV": "5",
+    "ADV": "10",
+    "EXH": "14",
+    "MXM": "18.1"
+   }
+  },
+  {
+   "n": 48,
+   "title": "パンダヒーロー",
+   "levels": {
+    "NOV": "2",
+    "ADV": "7",
+    "EXH": "10",
+    "MXM": "15"
+   }
+  },
+  {
+   "n": 49,
+   "title": "マトリョシカ",
+   "levels": {
+    "NOV": "3",
+    "ADV": "9",
+    "EXH": "12",
+    "MXM": "16"
+   }
+  },
+  {
+   "n": 50,
+   "title": "インビジブル(EXIT TUNES)",
+   "levels": {
+    "NOV": "5",
+    "ADV": "11",
+    "EXH": "14",
+    "MXM": "17"
+   }
+  },
+  {
+   "n": 51,
+   "title": "インフルエンサー・イズ・デッド(EXIT TUNES)",
+   "levels": {
+    "NOV": "2",
+    "ADV": "10",
+    "EXH": "13",
+    "MXM": "16"
+   }
+  },
+  {
+   "n": 52,
+   "title": "裏表ラバーズ",
+   "levels": {
+    "NOV": "3",
+    "ADV": "8",
+    "EXH": "12",
+    "MXM": "17"
+   }
+  },
+  {
+   "n": 53,
+   "title": "永遠に幸せになる方法、見つけました。(EXIT TUNES)",
+   "levels": {
+    "NOV": "4",
+    "ADV": "10",
+    "EXH": "13",
+    "MXM": "18.5"
+   }
+  },
+  {
+   "n": 54,
+   "title": "千本桜",
+   "levels": {
+    "NOV": "2",
+    "ADV": "7",
+    "EXH": "10",
+    "MXM": "15"
+   }
+  },
+  {
+   "n": 55,
+   "title": "ANTI THE∞HOLiC(EXIT TUNES)",
+   "levels": {
+    "NOV": "5",
+    "ADV": "9",
+    "EXH": "17"
+   }
+  },
+  {
+   "n": 56,
+   "title": "冥天・ヘメロカリス",
+   "levels": {
+    "NOV": "5",
+    "ADV": "12",
+    "EXH": "18.4"
+   }
+  },
+  {
+   "n": 57,
+   "title": "About me(EXIT TUNES)",
+   "levels": {
+    "NOV": "3",
+    "ADV": "7",
+    "EXH": "15"
+   }
+  },
+  {
+   "n": 58,
+   "title": "我楽多イノセンス(EXIT TUNES)",
+   "levels": {
+    "NOV": "4",
+    "ADV": "10",
+    "EXH": "16"
+   }
+  },
+  {
+   "n": 59,
+   "title": "ダブルラリアット",
+   "levels": {
+    "NOV": "3",
+    "ADV": "8",
+    "EXH": "15"
+   }
+  },
+  {
+   "n": 60,
+   "title": "ハッピーシンセサイザ",
+   "levels": {
+    "NOV": "2",
+    "ADV": "7",
+    "EXH": "13",
+    "NBL": "17"
+   }
+  },
+  {
+   "n": 61,
+   "title": "みくみくにしてあげる♪【してやんよ】",
+   "levels": {
+    "NOV": "4",
+    "ADV": "9",
+    "EXH": "15"
+   }
+  },
+  {
+   "n": 62,
+   "title": "メランコリック",
+   "levels": {
+    "NOV": "1",
+    "ADV": "7",
+    "EXH": "13"
+   }
+  },
+  {
+   "n": 63,
+   "title": "Vampire's Territory",
+   "levels": {
+    "NOV": "5",
+    "ADV": "11",
+    "EXH": "17.5"
+   }
+  },
+  {
+   "n": 64,
+   "title": "ECHO(EXIT TUNES)",
+   "levels": {
+    "NOV": "4",
+    "ADV": "8",
+    "EXH": "13"
+   }
+  },
+  {
+   "n": 65,
+   "title": "深海シティアンダーグラウンド(EXIT TUNES)",
+   "levels": {
+    "NOV": "2",
+    "ADV": "8",
+    "EXH": "16"
+   }
+  },
+  {
+   "n": 66,
+   "title": "初音ミクの消失(EXIT TUNES)",
+   "levels": {
+    "NOV": "6",
+    "ADV": "13",
+    "EXH": "18.6",
+    "NBL": "19.6"
+   }
+  },
+  {
+   "n": 67,
+   "title": "初音ミクの暴走(EXIT TUNES)",
+   "levels": {
+    "NOV": "4",
+    "ADV": "10",
+    "EXH": "17.5"
+   }
+  },
+  {
+   "n": 68,
+   "title": "Crazy ∞ nighT(EXIT TUNES)",
+   "levels": {
+    "NOV": "3",
+    "ADV": "8",
+    "EXH": "15"
+   }
+  },
+  {
+   "n": 69,
+   "title": "シリョクケンサ(EXIT TUNES)",
+   "levels": {
+    "NOV": "2",
+    "ADV": "7",
+    "EXH": "12"
+   }
+  },
+  {
+   "n": 70,
+   "title": "朝色の紙飛行機(EXIT TUNES)",
+   "levels": {
+    "NOV": "4",
+    "ADV": "11",
+    "EXH": "15"
+   }
+  },
+  {
+   "n": 71,
+   "title": "女言葉の消失",
+   "levels": {
+    "NOV": "3",
+    "ADV": "10",
+    "EXH": "13"
+   }
+  },
+  {
+   "n": 72,
+   "title": "M.A.Y.U.(EXIT TUNES)",
+   "levels": {
+    "NOV": "5",
+    "ADV": "11",
+    "EXH": "16"
+   }
+  },
+  {
+   "n": 73,
+   "title": "Just Be Friends(EXIT TUNES)",
+   "levels": {
+    "NOV": "2",
+    "ADV": "7",
+    "EXH": "12"
+   }
+  },
+  {
+   "n": 74,
+   "title": "無気力クーデター(EXIT TUNES)",
+   "levels": {
+    "NOV": "5",
+    "ADV": "11",
+    "EXH": "17.5"
+   }
+  },
+  {
+   "n": 75,
+   "title": "心臓デモクラシー(EXIT TUNES)",
+   "levels": {
+    "NOV": "3",
+    "ADV": "8",
+    "EXH": "13"
+   }
+  },
+  {
+   "n": 76,
+   "title": "幸せになれる隠しコマンドがあるらしい(EXIT TUNES)",
+   "levels": {
+    "NOV": "6",
+    "ADV": "12",
+    "EXH": "16",
+    "XCD": "19.1"
+   }
+  },
+  {
+   "n": 77,
+   "title": "ツギハギスタッカート(EXIT TUNES)",
+   "levels": {
+    "NOV": "2",
+    "ADV": "8",
+    "EXH": "13"
+   }
+  },
+  {
+   "n": 78,
+   "title": "イグジスタンス(EXIT TUNES)",
+   "levels": {
+    "NOV": "5",
+    "ADV": "12",
+    "EXH": "17.5"
+   }
+  },
+  {
+   "n": 79,
+   "title": "鎖の少女(EXIT TUNES)",
+   "levels": {
+    "NOV": "4",
+    "ADV": "10",
+    "EXH": "15"
+   }
+  },
+  {
+   "n": 80,
+   "title": "月見夜ラビット(EXIT TUNES)",
+   "levels": {
+    "NOV": "5",
+    "ADV": "11",
+    "EXH": "15"
+   }
+  },
+  {
+   "n": 81,
+   "title": "ナイフ(EXIT TUNES)",
+   "levels": {
+    "NOV": "4",
+    "ADV": "10",
+    "EXH": "15"
+   }
+  },
+  {
+   "n": 82,
+   "title": "飛花落葉(EXIT TUNES)",
+   "levels": {
+    "NOV": "3",
+    "ADV": "10",
+    "EXH": "14"
+   }
+  },
+  {
+   "n": 83,
+   "title": "星屑ユートピア(EXIT TUNES)",
+   "levels": {
+    "NOV": "2",
+    "ADV": "7",
+    "EXH": "12"
+   }
+  },
+  {
+   "n": 84,
+   "title": "MEGANE(EXIT TUNES)",
+   "levels": {
+    "NOV": "1",
+    "ADV": "8",
+    "EXH": "12"
+   }
+  },
+  {
+   "n": 85,
+   "title": "I love you even now",
+   "levels": {
+    "NOV": "3",
+    "ADV": "9",
+    "EXH": "13"
+   }
+  },
+  {
+   "n": 86,
+   "title": "アルテミス",
+   "levels": {
+    "NOV": "3",
+    "ADV": "10",
+    "EXH": "13"
+   }
+  },
+  {
+   "n": 87,
+   "title": "VILE CAT",
+   "levels": {
+    "NOV": "5",
+    "ADV": "11",
+    "EXH": "18.3",
+    "XCD": "19.2"
+   }
+  },
+  {
+   "n": 88,
+   "title": "shiny rainbow flower",
+   "levels": {
+    "NOV": "5",
+    "ADV": "10",
+    "EXH": "15"
+   }
+  },
+  {
+   "n": 89,
+   "title": "断片Story",
+   "levels": {
+    "NOV": "4",
+    "ADV": "11",
+    "EXH": "16"
+   }
+  },
+  {
+   "n": 90,
+   "title": "始まりへと続く帰り道",
+   "levels": {
+    "NOV": "2",
+    "ADV": "7",
+    "EXH": "12"
+   }
+  },
+  {
+   "n": 91,
+   "title": "further the future",
+   "levels": {
+    "NOV": "4",
+    "ADV": "8",
+    "EXH": "15"
+   }
+  },
+  {
+   "n": 92,
+   "title": "Scene(EXIT TUNES)",
+   "levels": {
+    "NOV": "4",
+    "ADV": "10",
+    "EXH": "13"
+   }
+  },
+  {
+   "n": 93,
+   "title": "しんでしまうとはなさけない！(EXIT TUNES)",
+   "levels": {
+    "NOV": "5",
+    "ADV": "11",
+    "EXH": "15"
+   }
+  },
+  {
+   "n": 94,
+   "title": "ハウトゥー世界征服(EXIT TUNES)",
+   "levels": {
+    "NOV": "3",
+    "ADV": "9",
+    "EXH": "14"
+   }
+  },
+  {
+   "n": 95,
+   "title": "有頂天ビバーチェ(EXIT TUNES)",
+   "levels": {
+    "NOV": "6",
+    "ADV": "11",
+    "EXH": "16",
+    "XCD": "18.2"
+   }
+  },
+  {
+   "n": 96,
+   "title": "白い雪のプリンセスは(EXIT TUNES)",
+   "levels": {
+    "NOV": "5",
+    "ADV": "10",
+    "EXH": "15"
+   }
+  },
+  {
+   "n": 97,
+   "title": "ナキムシロボ(EXIT TUNES)",
+   "levels": {
+    "NOV": "3",
+    "ADV": "10",
+    "EXH": "13"
+   }
+  },
+  {
+   "n": 98,
+   "title": "僕は空気が嫁ない(EXIT TUNES)",
+   "levels": {
+    "NOV": "4",
+    "ADV": "10",
+    "EXH": "15"
+   }
+  },
+  {
+   "n": 99,
+   "title": "悪性ロリィタマキャヴェリズム(EXIT TUNES)",
+   "levels": {
+    "NOV": "6",
+    "ADV": "12",
+    "EXH": "17.5"
+   }
+  },
+  {
+   "n": 100,
+   "title": "キリトリセン(EXIT TUNES)",
+   "levels": {
+    "NOV": "3",
+    "ADV": "9",
+    "EXH": "13"
+   }
+  },
+  {
+   "n": 101,
+   "title": "ぼくらのタイムカプセル(EXIT TUNES)",
+   "levels": {
+    "NOV": "4",
+    "ADV": "11",
+    "EXH": "15"
+   }
+  },
+  {
+   "n": 102,
+   "title": "Idola",
+   "levels": {
+    "NOV": "6",
+    "ADV": "12",
+    "EXH": "17",
+    "HVN": "18.7"
+   }
+  },
+  {
+   "n": 103,
+   "title": "憂恋☆アクティベーション",
+   "levels": {
+    "NOV": "5",
+    "ADV": "10",
+    "EXH": "16"
+   }
+  },
+  {
+   "n": 104,
+   "title": "幻想系世界修復少女(EXIT TUNES)",
+   "levels": {
+    "NOV": "5",
+    "ADV": "11",
+    "EXH": "15",
+    "HVN": "17"
+   }
+  },
+  {
+   "n": 105,
+   "title": "City Edge",
+   "levels": {
+    "NOV": "3",
+    "ADV": "8",
+    "EXH": "13"
+   }
+  },
+  {
+   "n": 106,
+   "title": "second spring storm",
+   "levels": {
+    "NOV": "2",
+    "ADV": "7",
+    "EXH": "12"
+   }
+  },
+  {
+   "n": 107,
+   "title": "ドキドキ☆流星トラップガール!!",
+   "levels": {
+    "NOV": "3",
+    "ADV": "8",
+    "EXH": "13"
+   }
+  },
+  {
+   "n": 108,
+   "title": "バンブーソード・ガール(EXIT TUNES)",
+   "levels": {
+    "NOV": "6",
+    "ADV": "12",
+    "EXH": "17.5",
+    "HVN": "19.4"
+   }
+  },
+  {
+   "n": 109,
+   "title": "Baby Sherry",
+   "levels": {
+    "NOV": "5",
+    "ADV": "11",
+    "EXH": "15"
+   }
+  },
+  {
+   "n": 110,
+   "title": "終点(EXIT TUNES)",
+   "levels": {
+    "NOV": "5",
+    "ADV": "11",
+    "EXH": "16"
+   }
+  },
+  {
+   "n": 111,
+   "title": "少女暴動(EXIT TUNES)",
+   "levels": {
+    "NOV": "5",
+    "ADV": "12",
+    "EXH": "17"
+   }
+  },
+  {
+   "n": 112,
+   "title": "Rebirth(EXIT TUNES)",
+   "levels": {
+    "NOV": "4",
+    "ADV": "10",
+    "EXH": "13"
+   }
+  },
+  {
+   "n": 113,
+   "title": "Arcadia",
+   "levels": {
+    "NOV": "2",
+    "ADV": "7",
+    "EXH": "12"
+   }
+  },
+  {
+   "n": 114,
+   "title": "十六夜桜-Zakura-",
+   "levels": {
+    "NOV": "3",
+    "ADV": "9",
+    "EXH": "13"
+   }
+  },
+  {
+   "n": 115,
+   "title": "群青硝子のスピカ",
+   "levels": {
+    "NOV": "2",
+    "ADV": "8",
+    "EXH": "15"
+   }
+  },
+  {
+   "n": 116,
+   "title": "超爽快☆パッショネイト・フィーバー",
+   "levels": {
+    "NOV": "5",
+    "ADV": "10",
+    "EXH": "16"
+   }
+  },
+  {
+   "n": 117,
+   "title": "FLYING OUT TO THE SKY",
+   "levels": {
+    "NOV": "5",
+    "ADV": "10",
+    "EXH": "17.5"
+   }
+  },
+  {
+   "n": 118,
+   "title": "神となり彼が見た境界線",
+   "levels": {
+    "NOV": "5",
+    "ADV": "10",
+    "EXH": "15"
+   }
+  },
+  {
+   "n": 119,
+   "title": "きょうもハレバレ(EXIT TUNES)",
+   "levels": {
+    "NOV": "3",
+    "ADV": "8",
+    "EXH": "12"
+   }
+  },
+  {
+   "n": 120,
+   "title": "君と僕とその空白と(EXIT TUNES)",
+   "levels": {
+    "NOV": "4",
+    "ADV": "9",
+    "EXH": "13"
+   }
+  },
+  {
+   "n": 121,
+   "title": "茅蜩モラトリアム(EXIT TUNES)",
+   "levels": {
+    "NOV": "5",
+    "ADV": "10",
+    "EXH": "16"
+   }
+  },
+  {
+   "n": 122,
+   "title": "命のユースティティア(EXIT TUNES)",
+   "levels": {
+    "NOV": "4",
+    "ADV": "10",
+    "EXH": "13"
+   }
+  },
+  {
+   "n": 123,
+   "title": "ウバワレ",
+   "levels": {
+    "NOV": "4",
+    "ADV": "10",
+    "EXH": "16",
+    "GRV": "17.5"
+   }
+  },
+  {
+   "n": 124,
+   "title": "shiningray(EXIT TUNES)",
+   "levels": {
+    "NOV": "1",
+    "ADV": "8",
+    "EXH": "13"
+   }
+  },
+  {
+   "n": 125,
+   "title": "タイムマシン(EXIT TUNES)",
+   "levels": {
+    "NOV": "2",
+    "ADV": "8",
+    "EXH": "13"
+   }
+  },
+  {
+   "n": 126,
+   "title": "- dirty rouge -",
+   "levels": {
+    "NOV": "5",
+    "ADV": "10",
+    "EXH": "15"
+   }
+  },
+  {
+   "n": 127,
+   "title": "放課後ストライド(EXIT TUNES)",
+   "levels": {
+    "NOV": "4",
+    "ADV": "11",
+    "EXH": "16",
+    "HVN": "17"
+   }
+  },
+  {
+   "n": 128,
+   "title": "マネマネサイコトロピック(EXIT TUNES)",
+   "levels": {
+    "NOV": "4",
+    "ADV": "9",
+    "EXH": "14",
+    "XCD": "17"
+   }
+  },
+  {
+   "n": 129,
+   "title": "曾根崎心中(EXIT TUNES)",
+   "levels": {
+    "NOV": "4",
+    "ADV": "10",
+    "EXH": "15"
+   }
+  },
+  {
+   "n": 130,
+   "title": "ユクエシレズ(EXIT TUNES)",
+   "levels": {
+    "NOV": "3",
+    "ADV": "9",
+    "EXH": "13"
+   }
+  },
+  {
+   "n": 131,
+   "title": "ありふれたせかいせいふく(EXIT TUNES)",
+   "levels": {
+    "NOV": "4",
+    "ADV": "9",
+    "EXH": "13",
+    "NBL": "17"
+   }
+  },
+  {
+   "n": 132,
+   "title": "ハローラフター(EXIT TUNES)",
+   "levels": {
+    "NOV": "4",
+    "ADV": "7",
+    "EXH": "12"
+   }
+  },
+  {
+   "n": 133,
+   "title": "VERSUS!!",
+   "levels": {
+    "NOV": "5",
+    "ADV": "10",
+    "EXH": "15"
+   }
+  },
+  {
+   "n": 134,
+   "title": "デストロイマーチ",
+   "levels": {
+    "NOV": "4",
+    "ADV": "11",
+    "EXH": "16"
+   }
+  },
+  {
+   "n": 135,
+   "title": "いーあるふぁんくらぶ(EXIT TUNES)",
+   "levels": {
+    "NOV": "3",
+    "ADV": "7",
+    "EXH": "13",
+    "GRV": "16"
+   }
+  },
+  {
+   "n": 136,
+   "title": "え？あぁ、そう。(EXIT TUNES)",
+   "levels": {
+    "NOV": "4",
+    "ADV": "9",
+    "EXH": "12"
+   }
+  },
+  {
+   "n": 137,
+   "title": "HΨ=世界創造=EΨ(EXIT TUNES)",
+   "levels": {
+    "NOV": "3",
+    "ADV": "7",
+    "EXH": "12"
+   }
+  },
+  {
+   "n": 138,
+   "title": "トリノコシティ(EXIT TUNES)",
+   "levels": {
+    "NOV": "2",
+    "ADV": "7",
+    "EXH": "12"
+   }
+  },
+  {
+   "n": 139,
+   "title": "ネトゲ廃人シュプレヒコール(EXIT TUNES)",
+   "levels": {
+    "NOV": "3",
+    "ADV": "9",
+    "EXH": "14",
+    "XCD": "17"
+   }
+  },
+  {
+   "n": 140,
+   "title": "迷妄少年と小世界(EXIT TUNES)",
+   "levels": {
+    "NOV": "3",
+    "ADV": "8",
+    "EXH": "13"
+   }
+  },
+  {
+   "n": 141,
+   "title": "隅田川夏恋歌 (I/O Angel mix)",
+   "levels": {
+    "NOV": "3",
+    "ADV": "8",
+    "EXH": "12"
+   }
+  },
+  {
+   "n": 142,
+   "title": "Bad ∞ End ∞ Night(EXIT TUNES)",
+   "levels": {
+    "NOV": "3",
+    "ADV": "8",
+    "EXH": "13"
+   }
+  },
+  {
+   "n": 143,
+   "title": "ラクガキスト(EXIT TUNES)",
+   "levels": {
+    "NOV": "5",
+    "ADV": "10",
+    "EXH": "16",
+    "VVD": "19.1"
+   }
+  },
+  {
+   "n": 144,
+   "title": "ロストワンの号哭(EXIT TUNES)",
+   "levels": {
+    "NOV": "3",
+    "ADV": "8",
+    "EXH": "13",
+    "GRV": "16"
+   }
+  },
+  {
+   "n": 145,
+   "title": "こちら、幸福安心委員会です。(EXIT TUNES)",
+   "levels": {
+    "NOV": "2",
+    "ADV": "12",
+    "EXH": "15",
+    "VVD": "18.5"
+   }
+  },
+  {
+   "n": 146,
+   "title": "サリシノハラ(EXIT TUNES)",
+   "levels": {
+    "NOV": "3",
+    "ADV": "9",
+    "EXH": "12"
+   }
+  },
+  {
+   "n": 147,
+   "title": "サンドリヨン(EXIT TUNES)",
+   "levels": {
+    "NOV": "4",
+    "ADV": "9",
+    "EXH": "13"
+   }
+  },
+  {
+   "n": 148,
+   "title": "自由のための不自由",
+   "levels": {
+    "NOV": "3",
+    "ADV": "9",
+    "EXH": "11"
+   }
+  },
+  {
+   "n": 149,
+   "title": "非公開日誌(EXIT TUNES)",
+   "levels": {
+    "NOV": "2",
+    "ADV": "7",
+    "EXH": "12"
+   }
+  },
+  {
+   "n": 150,
+   "title": "仇返しシンドローム(EXIT TUNES)",
+   "levels": {
+    "NOV": "4",
+    "ADV": "10",
+    "EXH": "15"
+   }
+  },
+  {
+   "n": 151,
+   "title": "孤独の番人(EXIT TUNES)",
+   "levels": {
+    "NOV": "2",
+    "ADV": "8",
+    "EXH": "16",
+    "HVN": "18.4"
+   }
+  },
+  {
+   "n": 152,
+   "title": "ドロボウナイトトリック(EXIT TUNES)",
+   "levels": {
+    "NOV": "4",
+    "ADV": "12",
+    "EXH": "14"
+   }
+  },
+  {
+   "n": 153,
+   "title": "ルービックキューブ(EXIT TUNES)",
+   "levels": {
+    "NOV": "2",
+    "ADV": "9",
+    "EXH": "15"
+   }
+  },
+  {
+   "n": 154,
+   "title": "一途な片思い、実らせたい小さな幸せ。(EXIT TUNES)",
+   "levels": {
+    "NOV": "3",
+    "ADV": "8",
+    "EXH": "12"
+   }
+  },
+  {
+   "n": 155,
+   "title": "過食性:アイドル症候群(EXIT TUNES)",
+   "levels": {
+    "NOV": "5",
+    "ADV": "10",
+    "EXH": "16",
+    "INF": "17"
+   }
+  },
+  {
+   "n": 156,
+   "title": "ケッペキショウ(EXIT TUNES)",
+   "levels": {
+    "NOV": "5",
+    "ADV": "10",
+    "EXH": "15"
+   }
+  },
+  {
+   "n": 157,
+   "title": "金縛りの逢を",
+   "levels": {
+    "NOV": "6",
+    "ADV": "11",
+    "EXH": "17.5",
+    "HVN": "18.1"
+   }
+  },
+  {
+   "n": 158,
+   "title": "センチメント",
+   "levels": {
+    "NOV": "1",
+    "ADV": "7",
+    "EXH": "10"
+   }
+  },
+  {
+   "n": 159,
+   "title": "Disagree Feelings",
+   "levels": {
+    "NOV": "6",
+    "ADV": "11",
+    "EXH": "15"
+   }
+  },
+  {
+   "n": 160,
+   "title": "MANDARA",
+   "levels": {
+    "NOV": "5",
+    "ADV": "10",
+    "EXH": "15"
+   }
+  },
+  {
+   "n": 161,
+   "title": "境界インサニティー",
+   "levels": {
+    "NOV": "6",
+    "ADV": "11",
+    "EXH": "13"
+   }
+  },
+  {
+   "n": 162,
+   "title": "true feeling？～本当の気持ち♪～",
+   "levels": {
+    "NOV": "4",
+    "ADV": "10",
+    "EXH": "12"
+   }
+  },
+  {
+   "n": 163,
+   "title": "ナツノメイロ",
+   "levels": {
+    "NOV": "4",
+    "ADV": "11",
+    "EXH": "14",
+    "NBL": "17.5"
+   }
+  },
+  {
+   "n": 164,
+   "title": "灰色の空想をつかんで",
+   "levels": {
+    "NOV": "5",
+    "ADV": "8",
+    "EXH": "12"
+   }
+  },
+  {
+   "n": 165,
+   "title": "カミサマネジマキ(EXIT TUNES)",
+   "levels": {
+    "NOV": "4",
+    "ADV": "10",
+    "EXH": "15",
+    "GRV": "17.5"
+   }
+  },
+  {
+   "n": 166,
+   "title": "チェックメイト(EXIT TUNES)",
+   "levels": {
+    "NOV": "3",
+    "ADV": "7",
+    "EXH": "12"
+   }
+  },
+  {
+   "n": 167,
+   "title": "地球最後の告白を(EXIT TUNES)",
+   "levels": {
+    "NOV": "3",
+    "ADV": "8",
+    "EXH": "12",
+    "XCD": "17"
+   }
+  },
+  {
+   "n": 168,
+   "title": "ディストピア・ジパング(EXIT TUNES)",
+   "levels": {
+    "NOV": "4",
+    "ADV": "8",
+    "EXH": "13"
+   }
+  },
+  {
+   "n": 169,
+   "title": "ノイジーラバーソウル(EXIT TUNES)",
+   "levels": {
+    "NOV": "5",
+    "ADV": "10",
+    "EXH": "15"
+   }
+  },
+  {
+   "n": 170,
+   "title": "エスケープ・フロム・ディストピア(EXIT TUNES)",
+   "levels": {
+    "NOV": "2",
+    "ADV": "7",
+    "EXH": "15"
+   }
+  },
+  {
+   "n": 171,
+   "title": "腐れ外道とチョコレゐト(EXIT TUNES)",
+   "levels": {
+    "NOV": "5",
+    "ADV": "10",
+    "EXH": "14",
+    "HVN": "18.0"
+   }
+  },
+  {
+   "n": 172,
+   "title": "十面相(EXIT TUNES)",
+   "levels": {
+    "NOV": "3",
+    "ADV": "8",
+    "EXH": "13",
+    "VVD": "17"
+   }
+  },
+  {
+   "n": 173,
+   "title": "人生リセットボタン(EXIT TUNES)",
+   "levels": {
+    "NOV": "4",
+    "ADV": "11",
+    "EXH": "15",
+    "VVD": "17"
+   }
+  },
+  {
+   "n": 174,
+   "title": "ルートスフィア(EXIT TUNES)",
+   "levels": {
+    "NOV": "1",
+    "ADV": "6",
+    "EXH": "11"
+   }
+  },
+  {
+   "n": 175,
+   "title": "pandora (Maozon Remix)",
+   "levels": {
+    "NOV": "2",
+    "ADV": "8",
+    "EXH": "13"
+   }
+  },
+  {
+   "n": 176,
+   "title": "Ray",
+   "levels": {
+    "NOV": "4",
+    "ADV": "8",
+    "EXH": "12",
+    "HVN": "16"
+   }
+  },
+  {
+   "n": 177,
+   "title": "再教育(EXIT TUNES)",
+   "levels": {
+    "NOV": "2",
+    "ADV": "7",
+    "EXH": "9"
+   }
+  },
+  {
+   "n": 178,
+   "title": "ハートブレイク・ヘッドライン(EXIT TUNES)",
+   "levels": {
+    "NOV": "4",
+    "ADV": "8",
+    "EXH": "11"
+   }
+  },
+  {
+   "n": 179,
+   "title": "Black Board(EXIT TUNES)",
+   "levels": {
+    "NOV": "2",
+    "ADV": "9",
+    "EXH": "12"
+   }
+  },
+  {
+   "n": 180,
+   "title": "ポーカーフェイス(EXIT TUNES)",
+   "levels": {
+    "NOV": "4",
+    "ADV": "9",
+    "EXH": "12"
+   }
+  },
+  {
+   "n": 181,
+   "title": "イカサマライフゲイム(EXIT TUNES)",
+   "levels": {
+    "NOV": "4",
+    "ADV": "10",
+    "EXH": "14",
+    "HVN": "17"
+   }
+  },
+  {
+   "n": 182,
+   "title": "セツナトリップ(EXIT TUNES)",
+   "levels": {
+    "NOV": "4",
+    "ADV": "10",
+    "EXH": "15",
+    "HVN": "17.5"
+   }
+  },
+  {
+   "n": 183,
+   "title": "恋愛勇者(EXIT TUNES)",
+   "levels": {
+    "NOV": "3",
+    "ADV": "8",
+    "EXH": "12"
+   }
+  },
+  {
+   "n": 184,
+   "title": "六兆年と一夜物語(EXIT TUNES)",
+   "levels": {
+    "NOV": "3",
+    "ADV": "10",
+    "EXH": "14",
+    "INF": "16"
+   }
+  },
+  {
+   "n": 185,
+   "title": "炉心融解(EXIT TUNES)",
+   "levels": {
+    "NOV": "2",
+    "ADV": "7",
+    "EXH": "11",
+    "INF": "13"
+   }
+  },
+  {
+   "n": 186,
+   "title": "天ノ弱(EXIT TUNES)",
+   "levels": {
+    "NOV": "3",
+    "ADV": "9",
+    "EXH": "13",
+    "INF": "17"
+   }
+  },
+  {
+   "n": 187,
+   "title": "RPGシンドローム",
+   "levels": {
+    "NOV": "5",
+    "ADV": "10",
+    "EXH": "13"
+   }
+  },
+  {
+   "n": 188,
+   "title": "世界はネコのもの",
+   "levels": {
+    "NOV": "2",
+    "ADV": "6",
+    "EXH": "12",
+    "XCD": "18.3"
+   }
+  },
+  {
+   "n": 189,
+   "title": "wound",
+   "levels": {
+    "NOV": "3",
+    "ADV": "8",
+    "EXH": "11"
+   }
+  },
+  {
+   "n": 190,
+   "title": "不思議玩具ガンガラディンドン",
+   "levels": {
+    "NOV": "5",
+    "ADV": "8",
+    "EXH": "14"
+   }
+  },
+  {
+   "n": 191,
+   "title": "U&M",
+   "levels": {
+    "NOV": "2",
+    "ADV": "5",
+    "EXH": "8"
+   }
+  },
+  {
+   "n": 192,
+   "title": "サイコパスコミュニケーション",
+   "levels": {
+    "NOV": "4",
+    "ADV": "7",
+    "EXH": "10",
+    "INF": "13"
+   }
+  },
+  {
+   "n": 193,
+   "title": "Second Heaven Lamaze-REMIX",
+   "levels": {
+    "NOV": "3",
+    "ADV": "8",
+    "EXH": "13"
+   }
+  },
+  {
+   "n": 194,
+   "title": "Xepher Light and Darkness Dragon REMIX",
+   "levels": {
+    "NOV": "5",
+    "ADV": "9",
+    "EXH": "16",
+    "GRV": "18.4"
+   }
+  },
+  {
+   "n": 195,
+   "title": "Diamond Dust Black Diamond Dust",
+   "levels": {
+    "NOV": "4",
+    "ADV": "8",
+    "EXH": "12"
+   }
+  },
+  {
+   "n": 196,
+   "title": "RED ZONE NeoClassical Party Remix",
+   "levels": {
+    "NOV": "4",
+    "ADV": "11",
+    "EXH": "14"
+   }
+  },
+  {
+   "n": 197,
+   "title": "Evans VolteX Pf arrange",
+   "levels": {
+    "NOV": "5",
+    "ADV": "9",
+    "EXH": "15",
+    "HVN": "18.3"
+   }
+  },
+  {
+   "n": 198,
+   "title": "ごりらがいるんだ",
+   "levels": {
+    "NOV": "4",
+    "ADV": "8",
+    "EXH": "12",
+    "INF": "15"
+   }
+  },
+  {
+   "n": 199,
+   "title": "SurVALI",
+   "levels": {
+    "NOV": "3",
+    "ADV": "8",
+    "EXH": "11"
+   }
+  },
+  {
+   "n": 200,
+   "title": "とある少年の一日",
+   "levels": {
+    "NOV": "3",
+    "ADV": "11",
+    "EXH": "13"
+   }
+  },
+  {
+   "n": 201,
+   "title": "ナナイロ",
+   "levels": {
+    "NOV": "2",
+    "ADV": "7",
+    "EXH": "10",
+    "INF": "13"
+   }
+  },
+  {
+   "n": 202,
+   "title": "西日暮里の踊り",
+   "levels": {
+    "NOV": "4",
+    "ADV": "7",
+    "EXH": "12",
+    "INF": "16"
+   }
+  },
+  {
+   "n": 203,
+   "title": "バタフライキャット",
+   "levels": {
+    "NOV": "3",
+    "ADV": "8",
+    "EXH": "13",
+    "INF": "15"
+   }
+  },
+  {
+   "n": 204,
+   "title": "ふしぎなくすり いっきのみっくす",
+   "levels": {
+    "NOV": "3",
+    "ADV": "6",
+    "EXH": "11"
+   }
+  },
+  {
+   "n": 205,
+   "title": "Love♡sicK",
+   "levels": {
+    "NOV": "3",
+    "ADV": "7",
+    "EXH": "12"
+   }
+  },
+  {
+   "n": 206,
+   "title": "Rebellious stage",
+   "levels": {
+    "NOV": "2",
+    "ADV": "6",
+    "EXH": "10",
+    "INF": "13"
+   }
+  },
+  {
+   "n": 207,
+   "title": "凛として咲く花の如く スプーキィテルミィンミックス",
+   "levels": {
+    "NOV": "1",
+    "ADV": "6",
+    "EXH": "11",
+    "INF": "15"
+   }
+  }
+ ]
+}

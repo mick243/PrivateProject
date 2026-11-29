@@ -23,6 +23,8 @@ export interface ChartSearchChart {
   difficulty: string | null;
   /** null = 난이도 미상 */
   level: number | null;
+  /** 소수까지 적은 레벨 이름 — '18.4' · 소수가 없으면 '18' (level 은 이것을 내린 정수) */
+  levelLabel?: string;
   /** 버전을 구분하지 않는 게임은 null */
   versionId: number | null;
 }
@@ -76,6 +78,8 @@ export function sortSongCharts(
       rank(diffRank, a.difficulty) - rank(diffRank, b.difficulty) ||
       (a.difficulty ?? '').localeCompare(b.difficulty ?? '') ||
       (lvl(a.level) === lvl(b.level) ? 0 : lvl(a.level) < lvl(b.level) ? -1 : 1) ||
+      // 같은 정수 레벨이면 소수 순 (18 → 18.1 → 18.4)
+      Number(a.levelLabel ?? a.level ?? 0) - Number(b.levelLabel ?? b.level ?? 0) ||
       a.id - b.id,
   );
 }
@@ -87,10 +91,11 @@ export function sortSongCharts(
  * 씁니다. 난이도(EZ2DJ 의 HD 등)는 칩의 대괄호처럼 코드로 둡니다. 레벨을 모르면 `Lv.?`.
  */
 export function chartStepLabel(
-  c: Pick<ChartSearchChart, 'mode' | 'difficulty' | 'level'>,
+  c: Pick<ChartSearchChart, 'mode' | 'difficulty' | 'level'> & { levelLabel?: string },
   game?: Pick<TierGame, 'modes'> | null,
 ): string {
   const mode =
     c.mode === null ? null : (game?.modes.find((m) => m.code === c.mode)?.label ?? c.mode);
-  return [mode, c.difficulty, `Lv.${c.level ?? '?'}`].filter(Boolean).join(' ');
+  // 소수가 있는 채보(사볼 17~20)는 소수까지 — Lv.18.4. 소수 없는 채보는 정수 그대로
+  return [mode, c.difficulty, `Lv.${c.level === null ? '?' : (c.levelLabel ?? c.level)}`].filter(Boolean).join(' ');
 }
