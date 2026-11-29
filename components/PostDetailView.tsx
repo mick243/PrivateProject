@@ -199,8 +199,7 @@ export default function PostDetailView({
     // 되돌릴 수 없는 일은 한 번 묻습니다 (글 지우기와 같은 규칙)
     if (!confirm('이 댓글을 지울까요? 되돌릴 수 없어요.')) return;
     return send(
-      `/api/posts/${postId}/comments?${new URLSearchParams({
-        commentId: String(commentId),
+      `/api/posts/${postId}/comments/${commentId}?${new URLSearchParams({
         commentOffset: String(currentOffset),
       })}`,
       { method: 'DELETE' },

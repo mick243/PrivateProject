@@ -8,9 +8,10 @@ import { useSession } from '@/lib/use-session';
 /**
  * 이메일 확인 결과 화면 (`/verify-email`).
  *
- * 메일의 링크는 `/api/auth/verify?token=…` 로 들어와 확인을 끝내고 여기로
- * `?status=` 만 달고 넘어옵니다 (OAuth 콜백이 `/login?error=…` 로 돌려보내는 것과
- * 같은 방식) — 토큰이 주소창·히스토리에 남지 않게 하려는 것이기도 합니다.
+ * 메일의 링크는 `/verify-email?token=…` 로 들어옵니다. 열기만 해서는 확인하지 않고, **버튼을 눌러야**
+ * `POST /api/auth/verify` 로 확인합니다(2026-11-29 — 메일 보안 검사가 링크를 미리 열어 확인을 써 버리지 않게).
+ * 확인이 끝나면 주소를 `?status=` 로 바꿔 토큰을 주소창 · 히스토리에서 걷어 냅니다.
+ * 11-29 전에 보낸 메일의 옛 링크(`/api/auth/verify?token=…`)도 이 화면으로 옵니다.
  *
  * status 없이 그냥 들어오는 경우도 있습니다. 가입 직후 "메일 확인해 주세요"
  * 안내를 보러 오거나, 스팸함에서 못 찾아 다시 보내러 오는 자리입니다.
@@ -107,18 +108,44 @@ function NoStatusMessage({ loggedIn, state }: { loggedIn: boolean; state: Verify
 
 export default function VerifyEmailPanel() {
   const params = useSearchParams();
-  const status = parseStatus(params.get('status'));
-  /** 메일의 링크를 손으로 옮기다 `/verify-email?token=…` 로 온 경우 — 확인 라우트로 넘깁니다 */
-  const strayToken = status === null ? params.get('token') : null;
+  /** 버튼으로 방금 확인한 결과 — 주소의 ?status= 보다 앞선다 */
+  const [confirmed, setConfirmed] = useState<Status>(null);
+  const status = confirmed ?? parseStatus(params.get('status'));
+  /**
+   * 메일의 링크(`/verify-email?token=…`)로 온 경우 — 아직 확인 전입니다. 버튼을 눌러야 확인됩니다(POST).
+   * 열기만 해서는 확인하지 않는 이유: 메일 보안 검사가 링크를 미리 열어 확인을 써 버리지 않게 (2026-11-29).
+   */
+  const linkToken = status === null ? params.get('token') : null;
   const user = useSession();
 
   const [state, setState] = useState<VerifyState | null>(null);
+  const [confirming, setConfirming] = useState(false);
 
-  useEffect(() => {
-    if (strayToken) {
-      window.location.replace(`/api/auth/verify?token=${encodeURIComponent(strayToken)}`);
+  const confirmLink = async () => {
+    if (!linkToken) return;
+    setConfirming(true);
+    setError(null);
+    try {
+      const res = await fetch('/api/auth/verify', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ token: linkToken }),
+      });
+      const data = await res.json().catch(() => ({}));
+      const next = parseStatus(typeof data.status === 'string' ? data.status : null);
+      if (!next) {
+        setError(data.error ?? '확인하지 못했어요. 조금 뒤에 다시 눌러 주세요');
+        return;
+      }
+      // 토큰을 주소창 · 히스토리에서 걷어 낸다 — 이미 쓴 1회용 값이지만 남길 이유가 없다
+      window.history.replaceState(null, '', `/verify-email?status=${next}`);
+      setConfirmed(next);
+    } catch {
+      setError('연결이 잠깐 끊겼어요. 다시 눌러 주세요');
+    } finally {
+      setConfirming(false);
     }
-  }, [strayToken]);
+  };
   const [busy, setBusy] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -186,10 +213,27 @@ export default function VerifyEmailPanel() {
    */
   const hasPrimary = canResend || !user;
 
-  if (strayToken) {
+  if (linkToken) {
+    // 할 일이 하나뿐인 화면 — 버튼 하나 (docs/DESIGN-GUIDE.md §1-1)
     return (
       <main className="login-page">
-        <p className="muted pad">링크를 확인하는 중…</p>
+        <section className="login-card">
+          <h1>이메일 확인</h1>
+          <p className="muted small">아래 버튼을 누르면 이 메일 주소의 확인이 끝나요.</p>
+          {error && (
+            <p className="warn" role="alert">
+              {error}
+            </p>
+          )}
+          <button
+            type="button"
+            className="btn btn-primary btn-block"
+            disabled={confirming}
+            onClick={confirmLink}
+          >
+            {confirming ? '확인하는 중…' : '이메일 확인하기'}
+          </button>
+        </section>
       </main>
     );
   }

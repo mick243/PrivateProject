@@ -34,7 +34,7 @@ export const REVIEW_SUMMARY_KEYS: { key: keyof ReviewSummary; label: string }[] 
   { key: 'condition', label: '기계 상태' },
 ];
 
-/** GET /api/arcades/:id/reviews/summary 가 돌려주는 모양 */
+/** GET · POST /api/arcades/:id/reviews/summary 가 돌려주는 요약 모양 */
 export interface ReviewSummaryView {
   summary: ReviewSummary;
   /** 요약을 만들 때 그 오락실의 리뷰 수 — 저장된 요약이 낡았는지 이 수로 봅니다 */

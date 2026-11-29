@@ -111,7 +111,7 @@ export async function deleteReviewById(arcadeId: number, reviewId: number): Prom
  *
  * lib/review-summary.ts 를 import 하지 않고 직접 지웁니다 — 그쪽이 이 파일의
  * listReviews 를 쓰므로 서로 import 하면 순환이 됩니다. 다음에 상세를 여는 사람이
- * 새 요약을 만듭니다(GET /api/arcades/:id/reviews/summary).
+ * 새 요약을 만듭니다(POST /api/arcades/:id/reviews/summary — 화면이 GET 의 missing 을 보고 보냄).
  */
 async function dropSummary(arcadeId: number): Promise<void> {
   const prisma = await getPrismaClient();

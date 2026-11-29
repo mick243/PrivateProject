@@ -94,12 +94,8 @@ export function useBlockedPlayers(): BlockedPlayer[] {
 export async function setBlocked(target: { playerId: number; nickname: string }, blocked: boolean): Promise<string | null> {
   try {
     const res = blocked
-      ? await fetch('/api/blocks', {
-          method: 'PUT',
-          headers: { 'content-type': 'application/json' },
-          body: JSON.stringify({ playerId: target.playerId }),
-        })
-      : await fetch(`/api/blocks?playerId=${target.playerId}`, { method: 'DELETE' });
+      ? await fetch(`/api/blocks/${target.playerId}`, { method: 'PUT' })
+      : await fetch(`/api/blocks/${target.playerId}`, { method: 'DELETE' });
     if (!res.ok) {
       const data = (await res.json().catch(() => ({}))) as { error?: string };
       return data.error ?? '처리하지 못했습니다';

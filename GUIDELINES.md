@@ -206,12 +206,12 @@ npm run start:cluster        # 인스턴스 2개 × PG_POOL_MAX=10, 공개 포�
 `setClear(cleared)` · `setSpecial(marked)` · `setLike(liked)` 가 모두 이 모양입니다.
 새로 만들 때 이 이름과 형태를 따르세요.
 
-**지금 이 규칙을 따르는 라우트 전부** (2026-09-13 기준):
+**지금 이 규칙을 따르는 라우트 전부** (2026-09-13 기준 · 2026-11-29 경로 갱신):
 
 | 엔드포인트 | 켜기 | 끄기 |
 |---|---|---|
 | `/api/posts/:id/like` | `PUT` | `DELETE ?commentOffset=` |
-| `/api/favorites` | `PUT {arcadeId}` | `DELETE ?arcadeId=` |
+| `/api/favorites/:arcadeId` | `PUT` | `DELETE` |
 | `/api/charts/:id/clear` | `PUT` | `DELETE` |
 | `/api/charts/:id/special` | `PUT` | `DELETE` |
 | `/api/charts/:id/vote` | `PUT {value}` | `DELETE` (투표 취소) |
@@ -219,13 +219,17 @@ npm run start:cluster        # 인스턴스 2개 × PG_POOL_MAX=10, 공개 포�
 | `/api/ops/push` (관리자 기기 알림) | `PUT {구독}` | `DELETE ?endpoint=` |
 | `/api/ops/alerts/read` (운영 알림 읽음) | `PUT` | — |
 | `/api/ops/alerts` (운영 알림 목록에서 지우기) | — | `DELETE ?id=` · `DELETE ?status=resolved` (풀린 것 전부) |
-| `/api/blocks` (차단) | `PUT {playerId}` | `DELETE ?playerId=` |
-| `/api/admin/reports` (신고 처리) | `PUT {targetType, targetId, action}` | — |
+| `/api/blocks/:playerId` (차단) | `PUT` | `DELETE` |
+| `/api/admin/reports/:targetType/:targetId` (신고 처리) | `PATCH {action}` | — |
 | `/api/admin/players/:id/suspension` (계정 정지) | `PUT {days, reason}` | `DELETE` |
-| `/api/admin/guesses` (AI 기종 추정 승인 · 버리기) | `PUT {arcadeId, machineId}` | `DELETE ?arcadeId=&machineId=` |
+| `/api/admin/guesses/:arcadeId/:machineId` (AI 기종 추정 승인 · 버리기) | `PATCH {action: 'approve'}` | `DELETE` |
+| `/api/admin/info-reports/:id` (정보 고침 제보 처리) | `PATCH {action}` | — |
 
 **끄는 쪽에는 본문을 싣지 않습니다.** `DELETE` 의 본문은 중간 장비가 버리는 경우가
-있어, 필요한 값은 쿼리스트링으로 받습니다. 켜는 쪽도 값이 없으면 본문이 없어도 됩니다.
+있어, 필요한 값은 **경로**로 받습니다 — 다루는 대상의 id 는 경로 칸(`/api/favorites/:arcadeId`)이고,
+쿼리는 보는 방식(돌려받을 쪽 `commentOffset` 등)에만 씁니다 (2026-11-29 RESTful 점검 · docs/API-SPEC.md 0장).
+예전의 `?arcadeId=` · `?playerId=` · `?commentId=` · `?reviewId=` 는 모두 경로로 옮겼습니다. 예외는 `DELETE /api/ops/push?endpoint=`
+(브라우저가 준 긴 URL 이라 우리 쪽 id 가 없음)와 `DELETE /api/ops/alerts?id=` · `?status=resolved`(목록 전체 거르기)입니다. 켜는 쪽도 값이 없으면 본문이 없어도 됩니다.
 
 > ⚠ 이 표는 **2026-09-13 전체 점검에서 코드가 문서와 어긋난 것을 찾아 맞춘 결과**입니다.
 > 그때까지 이 규칙대로였던 것은 `like` 하나뿐이었고 나머지 넷은 `POST` 였습니다. 동작은

@@ -1,14 +1,8 @@
 import { NextResponse } from 'next/server';
-import { badId, fail, forbidden, handle, needLogin, notFound, parseBody, parseId } from '@/lib/api-errors';
-import { isAdminRequest, requirePlayer, sessionPlayerId } from '@/lib/auth';
+import { badId, handle, notFound, parseBody, parseId } from '@/lib/api-errors';
+import { requirePlayer } from '@/lib/auth';
 import { checkWriteLimit } from '@/lib/write-limits';
-import {
-  createComment,
-  deleteComment,
-  deleteCommentAsAdmin,
-  getPost,
-  lastCommentOffset,
-} from '@/lib/board';
+import { createComment, getPost, lastCommentOffset } from '@/lib/board';
 import { postCommentInputSchema } from '@/lib/validation';
 
 export const runtime = 'nodejs';
@@ -56,40 +50,6 @@ async function onPost(request: Request, ctx: Ctx) {
   );
 }
 
-/**
- * DELETE /api/posts/:id/comments?commentId=5&commentOffset=10
- *   댓글 삭제 (본인 또는 **관리자**). commentOffset 을 넘기면 보고 있던 페이지를
- *   유지합니다 (그 페이지가 비면 getPost 가 마지막 페이지로 당깁니다).
- *
- *   본인이든 관리자든 근거는 세션 쿠키입니다.
- */
-async function onDelete(request: Request, ctx: Ctx) {
-  const postId = parseId((await ctx.params).id);
-  if (postId === null) return badId();
-
-  const { searchParams } = new URL(request.url);
-  const commentId = parseId(searchParams.get('commentId') ?? '');
-  const playerId = await sessionPlayerId(request);
-  if (commentId === null) return fail(400, '어느 댓글인지 알 수 없어요. 새로고침한 뒤 다시 시도해 주세요');
-
-  const isAdmin = await isAdminRequest(request);
-  if (!isAdmin && playerId === null) return needLogin();
-
-  const rawOffset = Number(searchParams.get('commentOffset'));
-  const commentOffset = Number.isInteger(rawOffset) && rawOffset > 0 ? rawOffset : 0;
-
-  const removedFrom = isAdmin
-    ? await deleteCommentAsAdmin(commentId)
-    : await deleteComment(commentId, playerId!);
-
-  if (removedFrom === null) {
-    // 관리자에게는 "없는 댓글", 그 외에는 "남의 댓글" — 관리자는 소유자 검사를
-    // 거치지 않으므로 실패의 뜻이 하나뿐이다.
-    return isAdmin ? notFound('댓글을 찾을 수 없어요. 이미 지워졌을 수 있어요') : forbidden('내가 쓴 댓글만 지울 수 있어요');
-  }
-
-  return NextResponse.json({ post: await getPost(postId, playerId, commentOffset) });
-}
+/* 댓글 삭제는 `DELETE /api/posts/:id/comments/:commentId` 입니다 ([commentId]/route.ts · 2026-11-29). */
 
 export const POST = handle(onPost);
-export const DELETE = handle(onDelete);

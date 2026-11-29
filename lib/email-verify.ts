@@ -8,7 +8,8 @@ import { getPrismaClient, TX_OPTIONS } from './prisma';
  *
  * 흐름은 세 단계입니다.
  *   1. issueVerification()  토큰을 만들어 DB 에 **해시로** 넣고 원문을 돌려줍니다
- *   2. 메일의 링크 = `/api/auth/verify?token=<원문>`
+ *   2. 메일의 링크 = `/verify-email?token=<원문>` (화면) → 사용자가 버튼을 누르면 `POST /api/auth/verify`
+ *      (예전 링크 `/api/auth/verify?token=` 은 아무것도 바꾸지 않고 이 화면으로 보냅니다 — 2026-11-29)
  *   3. consumeVerification()  해시로 찾아 맞으면 players.email_verified_at 을 채웁니다
  *
  * **로그인을 막지 않습니다.** 확인 전에도 둘러보고 글을 씁니다 — 관문으로 두면
@@ -225,7 +226,8 @@ export async function sendVerificationMail(
   if (!issued.ok) return { ok: false, reason: issued.reason, retryAfterS: issued.retryAfterS };
 
   const base = baseUrl.replace(/\/+$/, '');
-  const link = `${base}/api/auth/verify?token=${encodeURIComponent(issued.token)}`;
+  // 화면으로 보냅니다 — GET 으로 바로 확인하면 메일 보안 검사가 링크를 미리 열어 확인을 써 버립니다
+  const link = `${base}/verify-email?token=${encodeURIComponent(issued.token)}`;
 
   const sent = await sendMail({
     to: issued.email,

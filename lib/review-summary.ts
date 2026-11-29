@@ -26,7 +26,7 @@ const log = logger('review-summary');
  * 오락실 **한 곳**의 리뷰를 세 줄로 요약해 arcade_review_summaries 에 저장합니다
  * (db/migrate-073-review-summaries.sql).
  *
- * 부르는 곳은 GET /api/arcades/:id/reviews/summary 하나입니다 — 상세를 여는 사람이
+ * 부르는 곳은 POST /api/arcades/:id/reviews/summary 하나입니다(GET 은 저장된 것만 읽음 · 2026-11-29) — 상세를 여는 사람이
  * 저장된 요약이 없거나 낡았을 때 한 번 만듭니다. 리뷰를 쓰거나 지우면 lib/reviews.ts
  * 가 저장된 줄을 지우므로, 다음 사람이 새로 만듭니다.
  *

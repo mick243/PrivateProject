@@ -58,6 +58,7 @@ vi.mock('@/lib/tier', () => ({
 }));
 
 const reviews = await import('@/app/api/arcades/[id]/reviews/route');
+const reviewById = await import('@/app/api/arcades/[id]/reviews/[reviewId]/route');
 const vote = await import('@/app/api/charts/[id]/vote/route');
 const special = await import('@/app/api/charts/[id]/special/route');
 
@@ -112,32 +113,40 @@ describe('POST /api/arcades/:id/reviews — 막 만든 계정', () => {
   });
 });
 
-describe('DELETE /api/arcades/:id/reviews?reviewId= — 관리자의 리뷰 삭제', () => {
-  const del = (playerId: number, query: string) =>
-    reviews.DELETE(as(playerId, `http://localhost/api/arcades/44/reviews${query}`, { method: 'DELETE' }), ctx(44));
+describe('DELETE /api/arcades/:id/reviews/:reviewId — 관리자의 리뷰 삭제', () => {
+  const del = (playerId: number, reviewId: string) =>
+    reviewById.DELETE(
+      as(playerId, `http://localhost/api/arcades/44/reviews/${reviewId}`, { method: 'DELETE' }),
+      { params: Promise.resolve({ id: '44', reviewId }) },
+    );
 
   it('관리자는 남의 리뷰를 번호로 지운다', async () => {
-    const res = await del(ADMIN_NEW, '?reviewId=9');
+    const res = await del(ADMIN_NEW, '9');
     expect(res.status).toBe(200);
     expect(calls).toContainEqual({ fn: 'deleteById', args: [44, 9] });
   });
 
-  it('일반 사용자가 번호를 붙이면 403 이고 아무것도 지우지 않는다', async () => {
-    const res = await del(OLD, '?reviewId=9');
+  it('일반 사용자가 번호로 지우려 하면 403 이고 아무것도 지우지 않는다', async () => {
+    const res = await del(OLD, '9');
     expect(res.status).toBe(403);
     expect(calls).toHaveLength(0);
   });
 
   it('없는 리뷰면 404', async () => {
-    expect((await del(ADMIN_NEW, '?reviewId=404')).status).toBe(404);
+    expect((await del(ADMIN_NEW, '404')).status).toBe(404);
   });
 
   it('번호가 잘못되면 400', async () => {
-    expect((await del(ADMIN_NEW, '?reviewId=abc')).status).toBe(400);
+    expect((await del(ADMIN_NEW, 'abc')).status).toBe(400);
   });
+});
 
-  it('번호가 없으면 예전처럼 내 리뷰를 지운다', async () => {
-    const res = await del(OLD, '');
+describe('DELETE /api/arcades/:id/reviews — 내 리뷰 삭제', () => {
+  it('번호 없이 세션 주인의 리뷰를 지운다', async () => {
+    const res = await reviews.DELETE(
+      as(OLD, 'http://localhost/api/arcades/44/reviews', { method: 'DELETE' }),
+      ctx(44),
+    );
     expect(res.status).toBe(200);
     expect(calls).toContainEqual({ fn: 'deleteOwn', args: [44, OLD] });
   });

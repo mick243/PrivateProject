@@ -48,11 +48,21 @@ vi.mock('@/lib/moderation', async () => {
   return { ...mod, ReportError, SuspendError };
 });
 
+const resolveInfoReport = vi.fn(async (_: unknown) => true);
+vi.mock('@/lib/arcade-info-reports', () => ({ resolveInfoReport: (a: unknown) => resolveInfoReport(a) }));
+const infoItem = await import('@/app/api/admin/info-reports/[id]/route');
+
 const reports = await import('@/app/api/content-reports/route');
 const blocks = await import('@/app/api/blocks/route');
+const blockOne = await import('@/app/api/blocks/[playerId]/route');
+const who = (playerId: string) => ({ params: Promise.resolve({ playerId }) });
 const adminReports = await import('@/app/api/admin/reports/route');
 const suspension = await import('@/app/api/admin/players/[id]/suspension/route');
-const guesses = await import('@/app/api/admin/guesses/route');
+const guesses = await import('@/app/api/admin/guesses/[arcadeId]/[machineId]/route');
+const reportItem = await import('@/app/api/admin/reports/[targetType]/[targetId]/route');
+/** 경로 칸 (2026-11-29 에 본문 · 쿼리에서 경로로 옮김) */
+const target = (targetType: string, targetId: string) => ({ params: Promise.resolve({ targetType, targetId }) });
+const guessKey = (arcadeId: string, machineId: string) => ({ params: Promise.resolve({ arcadeId, machineId }) });
 const { getSession } = await import('@/lib/auth');
 const { ReportError, SuspendError } = (await import('@/lib/moderation')) as unknown as {
   ReportError: new (m: string, s: number) => Error;
@@ -137,17 +147,17 @@ describe('POST /api/content-reports', () => {
 });
 
 describe('/api/blocks', () => {
-  it('차단은 PUT, 풀기는 DELETE ?playerId — 둘 다 세션 주인 기준', async () => {
-    expect((await blocks.PUT(req('/api/blocks', { method: 'PUT', as: USER, body: { playerId: 7 } }))).status).toBe(200);
+  it('차단은 PUT /blocks/:playerId, 풀기는 DELETE — 둘 다 세션 주인 기준', async () => {
+    expect((await blockOne.PUT(req('/api/blocks/7', { method: 'PUT', as: USER }), who('7'))).status).toBe(200);
     expect(mod.setBlock).toHaveBeenLastCalledWith(USER, 7, true);
-    expect((await blocks.DELETE(req('/api/blocks?playerId=7', { method: 'DELETE', as: USER }))).status).toBe(200);
+    expect((await blockOne.DELETE(req('/api/blocks/7', { method: 'DELETE', as: USER }), who('7'))).status).toBe(200);
     expect(mod.setBlock).toHaveBeenLastCalledWith(USER, 7, false);
   });
 
   it('상대가 없으면 404, id 가 이상하면 400, 비로그인은 401', async () => {
     mod.setBlock.mockResolvedValueOnce(false);
-    expect((await blocks.PUT(req('/api/blocks', { method: 'PUT', as: USER, body: { playerId: 7 } }))).status).toBe(404);
-    expect((await blocks.DELETE(req('/api/blocks?playerId=abc', { method: 'DELETE', as: USER }))).status).toBe(400);
+    expect((await blockOne.PUT(req('/api/blocks/7', { method: 'PUT', as: USER }), who('7'))).status).toBe(404);
+    expect((await blockOne.DELETE(req('/api/blocks/abc', { method: 'DELETE', as: USER }), who('abc'))).status).toBe(400);
     expect((await blocks.GET(req('/api/blocks'))).status).toBe(401);
   });
 });
@@ -155,11 +165,11 @@ describe('/api/blocks', () => {
 describe('관리자 라우트는 관리자만', () => {
   const calls: [string, () => Promise<Response>][] = [
     ['GET 신고함', () => adminReports.GET(req('/api/admin/reports', { as: USER }))],
-    ['PUT 신고 처리', () => adminReports.PUT(req('/api/admin/reports', { method: 'PUT', as: USER, body: { targetType: 'post', targetId: 1, action: 'delete' } }))],
+    ['PATCH 신고 처리', () => reportItem.PATCH(req('/api/admin/reports/post/1', { method: 'PATCH', as: USER, body: { action: 'delete' } }), target('post', '1'))],
     ['PUT 정지', () => suspension.PUT(req('/x', { method: 'PUT', as: USER, body: { days: 1 } }), ctx('7'))],
     ['DELETE 정지', () => suspension.DELETE(req('/x', { method: 'DELETE', as: USER }), ctx('7'))],
-    ['PUT 추정 승인', () => guesses.PUT(req('/api/admin/guesses', { method: 'PUT', as: USER, body: { arcadeId: 1, machineId: 1 } }))],
-    ['DELETE 추정', () => guesses.DELETE(req('/api/admin/guesses?arcadeId=1&machineId=1', { method: 'DELETE', as: USER }))],
+    ['PATCH 추정 승인', () => guesses.PATCH(req('/api/admin/guesses/1/1', { method: 'PATCH', as: USER, body: { action: 'approve' } }), guessKey('1', '1'))],
+    ['DELETE 추정', () => guesses.DELETE(req('/api/admin/guesses/1/1', { method: 'DELETE', as: USER }), guessKey('1', '1'))],
   ];
   for (const [label, call] of calls) {
     it(`${label} — 일반 사용자는 403, 서버 함수는 그대로`, async () => {
@@ -174,7 +184,7 @@ describe('관리자 라우트는 관리자만', () => {
 
 describe('관리자 동작', () => {
   it('신고 처리는 처리한 관리자를 세션에서 적는다', async () => {
-    const res = await adminReports.PUT(req('/api/admin/reports', { method: 'PUT', as: ADMIN, body: { targetType: 'post', targetId: 30, action: 'delete' } }));
+    const res = await reportItem.PATCH(req('/api/admin/reports/post/30', { method: 'PATCH', as: ADMIN, body: { action: 'delete' } }), target('post', '30'));
     expect(res.status).toBe(200);
     expect(mod.resolveReports).toHaveBeenCalledWith({ targetType: 'post', targetId: 30, action: 'delete', adminId: ADMIN });
   });
@@ -201,7 +211,35 @@ describe('관리자 동작', () => {
 
   it('추정 승인: 없는 추정이면 404', async () => {
     mod.approveGuess.mockResolvedValueOnce(false);
-    const res = await guesses.PUT(req('/api/admin/guesses', { method: 'PUT', as: ADMIN, body: { arcadeId: 1, machineId: 1 } }));
+    const res = await guesses.PATCH(req('/api/admin/guesses/1/1', { method: 'PATCH', as: ADMIN, body: { action: 'approve' } }), guessKey('1', '1'));
     expect(res.status).toBe(404);
+  });
+
+  it('경로가 이상하면 400 — 모르는 신고 대상 · 숫자 아닌 id', async () => {
+    expect((await reportItem.PATCH(req('/x', { method: 'PATCH', as: ADMIN, body: { action: 'delete' } }), target('spaceship', '1'))).status).toBe(400);
+    expect((await reportItem.PATCH(req('/x', { method: 'PATCH', as: ADMIN, body: { action: 'delete' } }), target('post', 'abc'))).status).toBe(400);
+    expect((await guesses.DELETE(req('/x', { method: 'DELETE', as: ADMIN }), guessKey('1', 'x'))).status).toBe(400);
+    expect(mod.resolveReports).not.toHaveBeenCalled();
+  });
+
+  it('추정 버리기: 경로의 (오락실, 기종) 짝으로', async () => {
+    expect((await guesses.DELETE(req('/api/admin/guesses/3/5', { method: 'DELETE', as: ADMIN }), guessKey('3', '5'))).status).toBe(200);
+    expect(mod.rejectGuess).toHaveBeenLastCalledWith(3, 5);
+  });
+});
+
+describe('PATCH /api/admin/info-reports/:id — 정보 고침 제보 처리', () => {
+  const idCtx = (id: string) => ({ params: Promise.resolve({ id }) });
+  it('관리자만 · 경로의 id 로 처리한다', async () => {
+    expect((await infoItem.PATCH(req('/x', { method: 'PATCH', as: USER, body: { action: 'dismiss' } }), idCtx('5'))).status).toBe(403);
+    expect(resolveInfoReport).not.toHaveBeenCalled();
+    const res = await infoItem.PATCH(req('/x', { method: 'PATCH', as: ADMIN, body: { action: 'dismiss' } }), idCtx('5'));
+    expect(res.status).toBe(200);
+    expect(resolveInfoReport).toHaveBeenLastCalledWith(expect.objectContaining({ id: 5, action: 'dismiss', adminId: ADMIN }));
+  });
+  it('id 가 이상하면 400 · 없는 제보면 404', async () => {
+    expect((await infoItem.PATCH(req('/x', { method: 'PATCH', as: ADMIN, body: { action: 'dismiss' } }), idCtx('abc'))).status).toBe(400);
+    resolveInfoReport.mockResolvedValueOnce(false);
+    expect((await infoItem.PATCH(req('/x', { method: 'PATCH', as: ADMIN, body: { action: 'apply' } }), idCtx('9'))).status).toBe(404);
   });
 });
