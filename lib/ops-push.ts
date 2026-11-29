@@ -2,6 +2,9 @@ import { sendNotification, WebPushError } from 'web-push';
 import type { PushMessage } from './ops-alert-input';
 import { getPrismaClient } from './prisma';
 import type { PushSubscriptionInput } from './validation';
+import { logger } from './log';
+
+const log = logger('ops-push');
 
 /**
  * 운영 알림을 관리자 기기로 보내는 웹 푸시 (ops_push_subscriptions, migrate-081).
@@ -125,9 +128,7 @@ export async function sendOpsPush(message: PushMessage): Promise<PushOutcome> {
           await prisma.ops_push_subscriptions.update({ where: { id: s.id }, data: { failures: { increment: 1 } } });
         }
         // 주소에는 기기를 가리키는 값이 들어 있어 호스트만 남깁니다
-        console.warn(
-          `[ops-push] ${new URL(s.endpoint).host} 로 보내지 못함 — ${status ?? (err instanceof Error ? err.message : err)}`,
-        );
+        log.warn('보내지 못함', { host: new URL(s.endpoint).host, status, err: status ? undefined : err });
       }
     }),
   );

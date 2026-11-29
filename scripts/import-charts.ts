@@ -107,6 +107,14 @@ async function applyOne(key: string, src: ChartSource): Promise<void> {
         update: { label: m.label },
       });
     }
+    // 난이도 축이 있는 게임(IIDX 의 SP 안의 ANOTHER …)은 그 목록도 — 화면이 순서와 이름을 여기서 읽습니다.
+    for (const [i, d] of (src.difficulties ?? []).entries()) {
+      await tx.machine_difficulties.upsert({
+        where: { machine_id_code: { machine_id: machineId, code: d.code } },
+        create: { machine_id: machineId, code: d.code, label: d.label, sort_order: i + 1 },
+        update: { label: d.label },
+      });
+    }
 
     for (const song of songs) {
       // 열쇠는 (기종, 제목). 새 곡을 세야 해서 upsert 대신 찾고 나서 씁니다 — 옛 SQL 은
@@ -137,14 +145,15 @@ async function applyOne(key: string, src: ChartSource): Promise<void> {
         // (13 → 13+) 그건 **다른 층**이라 새 행이 되고, 옛 행은 사람이 정리한다.
         //
         // 열쇠는 (곡, 버전, 모드, 난이도, 층 이름) 이고 NULLS NOT DISTINCT 입니다 (migrate-059).
-        // 여기서 넣는 채보는 버전·난이도가 NULL 인데, Prisma 의 복합 unique 입력은 NULL 을
-        // 받지 않아 findFirst 로 찾습니다 — `version_id: null` 은 IS NULL 로 나갑니다.
+        // 여기서 넣는 채보는 버전이 NULL(난이도도 대개 NULL)인데, Prisma 의 복합 unique 입력은
+        // NULL 을 받지 않아 findFirst 로 찾습니다 — `version_id: null` 은 IS NULL 로 나갑니다.
+        const difficulty = c.difficulty ?? null;
         const chart = await tx.charts.findFirst({
           where: {
             song_id: songId,
             version_id: null,
             mode: c.mode,
-            difficulty: null,
+            difficulty,
             level_label: c.levelLabel,
           },
           select: { id: true },
@@ -154,7 +163,7 @@ async function applyOne(key: string, src: ChartSource): Promise<void> {
           tally.chartsUpdated += 1;
         } else {
           await tx.charts.create({
-            data: { song_id: songId, mode: c.mode, level: c.level, level_label: c.levelLabel },
+            data: { song_id: songId, mode: c.mode, difficulty, level: c.level, level_label: c.levelLabel },
           });
           tally.chartsNew += 1;
         }

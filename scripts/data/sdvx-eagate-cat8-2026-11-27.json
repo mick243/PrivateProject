@@ -1,0 +1,2093 @@
+{
+ "_comment": "사운드 볼텍스 ∇ 공식 수록곡 페이지에서 읽은 곡명 · 난이도별 레벨. 난이도는 칸의 색(class)으로 짝지었고 레벨은 화면에 보이는 값 그대로(소수 포함)다. 아티스트는 읽지 않았다. DB 에는 scripts/import-sdvx-screenshots.ts 가 소수를 내려서 넣는다.",
+ "source": "https://p.eagate.573.jp/game/sdvx/vii/music/index.html?search_category=8",
+ "capturedAt": "2026-11-27",
+ "songs": [
+  {
+   "n": 1,
+   "title": "ギミギミエンターテイメント",
+   "levels": {
+    "NOV": "4",
+    "ADV": "12",
+    "EXH": "16",
+    "MXM": "18.3"
+   }
+  },
+  {
+   "n": 2,
+   "title": "夢色ワンダー",
+   "levels": {
+    "NOV": "3",
+    "ADV": "9",
+    "EXH": "13",
+    "MXM": "18.4"
+   }
+  },
+  {
+   "n": 3,
+   "title": "Dement ~After Legend~",
+   "levels": {
+    "NOV": "6",
+    "ADV": "13",
+    "EXH": "16",
+    "MXM": "18.5"
+   }
+  },
+  {
+   "n": 4,
+   "title": "架空と本当",
+   "levels": {
+    "NOV": "2",
+    "ADV": "9",
+    "EXH": "13",
+    "MXM": "16"
+   }
+  },
+  {
+   "n": 5,
+   "title": "Silent Flame,Never Fade",
+   "levels": {
+    "NOV": "3",
+    "ADV": "11",
+    "EXH": "14",
+    "MXM": "17.5"
+   }
+  },
+  {
+   "n": 6,
+   "title": "Smile & Go!!",
+   "levels": {
+    "NOV": "4",
+    "ADV": "13",
+    "EXH": "16",
+    "MXM": "18.2"
+   }
+  },
+  {
+   "n": 7,
+   "title": "Excelsia",
+   "levels": {
+    "NOV": "6",
+    "ADV": "13",
+    "EXH": "16",
+    "MXM": "18.4"
+   }
+  },
+  {
+   "n": 8,
+   "title": "cyanotype",
+   "levels": {
+    "NOV": "6",
+    "ADV": "13",
+    "EXH": "16",
+    "MXM": "18.0"
+   }
+  },
+  {
+   "n": 9,
+   "title": "シュガーリィ♡メルトダウン",
+   "levels": {
+    "NOV": "6",
+    "ADV": "13",
+    "EXH": "16",
+    "MXM": "18.4"
+   }
+  },
+  {
+   "n": 10,
+   "title": "Dot to Dot",
+   "levels": {
+    "NOV": "5",
+    "ADV": "12",
+    "EXH": "15",
+    "MXM": "18.0"
+   }
+  },
+  {
+   "n": 11,
+   "title": "シグナライズ",
+   "levels": {
+    "NOV": "6",
+    "ADV": "14",
+    "EXH": "16",
+    "MXM": "18.4"
+   }
+  },
+  {
+   "n": 12,
+   "title": "Baphomet",
+   "levels": {
+    "NOV": "7",
+    "ADV": "14",
+    "EXH": "17.5",
+    "MXM": "19.7"
+   }
+  },
+  {
+   "n": 13,
+   "title": "Moonlit Blue",
+   "levels": {
+    "NOV": "5",
+    "ADV": "12",
+    "EXH": "16",
+    "MXM": "18.1"
+   }
+  },
+  {
+   "n": 14,
+   "title": "イガク",
+   "levels": {
+    "NOV": "3",
+    "ADV": "12",
+    "EXH": "15",
+    "MXM": "18.3"
+   }
+  },
+  {
+   "n": 15,
+   "title": "L (SDVX ver.)",
+   "levels": {
+    "NOV": "6",
+    "ADV": "12",
+    "EXH": "15",
+    "MXM": "18.6"
+   }
+  },
+  {
+   "n": 16,
+   "title": "L2 -Reminiscence- (SDVX ver.)",
+   "levels": {
+    "NOV": "7",
+    "ADV": "14",
+    "EXH": "17.5",
+    "MXM": "19.3"
+   }
+  },
+  {
+   "n": 17,
+   "title": "お返事まだカナ？おじさん構文！",
+   "levels": {
+    "NOV": "3",
+    "ADV": "12",
+    "EXH": "15",
+    "MXM": "18.7"
+   }
+  },
+  {
+   "n": 18,
+   "title": "サイエンス",
+   "levels": {
+    "NOV": "2",
+    "ADV": "11",
+    "EXH": "14",
+    "MXM": "17"
+   }
+  },
+  {
+   "n": 19,
+   "title": "Synthesis.",
+   "levels": {
+    "NOV": "6",
+    "ADV": "14",
+    "EXH": "17",
+    "MXM": "19.2"
+   }
+  },
+  {
+   "n": 20,
+   "title": "snooze",
+   "levels": {
+    "NOV": "3",
+    "ADV": "10",
+    "EXH": "14",
+    "MXM": "17"
+   }
+  },
+  {
+   "n": 21,
+   "title": "777 (Vocal ver.)",
+   "levels": {
+    "NOV": "7",
+    "ADV": "14",
+    "EXH": "17.5",
+    "MXM": "19.7"
+   }
+  },
+  {
+   "n": 22,
+   "title": "デッドライン症候群",
+   "levels": {
+    "NOV": "3",
+    "ADV": "11",
+    "EXH": "14",
+    "MXM": "17"
+   }
+  },
+  {
+   "n": 23,
+   "title": "モンダイナイトリッパー！",
+   "levels": {
+    "NOV": "4",
+    "ADV": "10",
+    "EXH": "14",
+    "MXM": "17"
+   }
+  },
+  {
+   "n": 24,
+   "title": "555 (Please call me “Go! Go! Go!”)",
+   "levels": {
+    "NOV": "7",
+    "ADV": "14",
+    "EXH": "17",
+    "MXM": "19.1"
+   }
+  },
+  {
+   "n": 25,
+   "title": "Temporal Veil",
+   "levels": {
+    "NOV": "6",
+    "ADV": "13",
+    "EXH": "16",
+    "MXM": "18.4"
+   }
+  },
+  {
+   "n": 26,
+   "title": "フラッフィー・アドベンチャー！",
+   "levels": {
+    "NOV": "4",
+    "ADV": "12",
+    "EXH": "14",
+    "MXM": "17"
+   }
+  },
+  {
+   "n": 27,
+   "title": "シンクロニティ",
+   "levels": {
+    "NOV": "3",
+    "ADV": "11",
+    "EXH": "14",
+    "MXM": "17"
+   }
+  },
+  {
+   "n": 28,
+   "title": "Shooting Star",
+   "levels": {
+    "NOV": "3",
+    "ADV": "10",
+    "EXH": "13",
+    "MXM": "17"
+   }
+  },
+  {
+   "n": 29,
+   "title": "FRENZY HEART",
+   "levels": {
+    "NOV": "7",
+    "ADV": "14",
+    "EXH": "17",
+    "MXM": "19.0"
+   }
+  },
+  {
+   "n": 30,
+   "title": "HOLOGRAPHY",
+   "levels": {
+    "NOV": "5",
+    "ADV": "12",
+    "EXH": "15",
+    "MXM": "18.3"
+   }
+  },
+  {
+   "n": 31,
+   "title": "Like the Starlight",
+   "levels": {
+    "NOV": "6",
+    "ADV": "13",
+    "EXH": "16",
+    "MXM": "18.2"
+   }
+  },
+  {
+   "n": 32,
+   "title": "オーバーライド",
+   "levels": {
+    "NOV": "4",
+    "ADV": "12",
+    "EXH": "15",
+    "MXM": "18.1"
+   }
+  },
+  {
+   "n": 33,
+   "title": "ライアーダンサー",
+   "levels": {
+    "NOV": "3",
+    "ADV": "11",
+    "EXH": "14",
+    "MXM": "17"
+   }
+  },
+  {
+   "n": 34,
+   "title": "右肩の蝶 (空澄セナ Cover)",
+   "levels": {
+    "NOV": "3",
+    "ADV": "11",
+    "EXH": "14",
+    "MXM": "17"
+   }
+  },
+  {
+   "n": 35,
+   "title": "ぐしゃ",
+   "levels": {
+    "NOV": "4",
+    "ADV": "12",
+    "EXH": "14",
+    "MXM": "17"
+   }
+  },
+  {
+   "n": 36,
+   "title": "Dear Deer",
+   "levels": {
+    "NOV": "6",
+    "ADV": "13",
+    "EXH": "16",
+    "MXM": "18.3"
+   }
+  },
+  {
+   "n": 37,
+   "title": "DISTORDER",
+   "levels": {
+    "NOV": "7",
+    "ADV": "14",
+    "EXH": "17",
+    "MXM": "19.1"
+   }
+  },
+  {
+   "n": 38,
+   "title": "惑星ループ (花芽すみれ Cover)",
+   "levels": {
+    "NOV": "3",
+    "ADV": "11",
+    "EXH": "14",
+    "MXM": "17"
+   }
+  },
+  {
+   "n": 39,
+   "title": "CO5M1C R4ILR0AD",
+   "levels": {
+    "NOV": "5",
+    "ADV": "12",
+    "EXH": "15",
+    "MXM": "18.3"
+   }
+  },
+  {
+   "n": 40,
+   "title": "ヒュブリスの頂に聳えるのは",
+   "levels": {
+    "NOV": "6",
+    "ADV": "13",
+    "EXH": "16",
+    "MXM": "18.3"
+   }
+  },
+  {
+   "n": 41,
+   "title": "Ö<3rf10₩",
+   "levels": {
+    "NOV": "7",
+    "ADV": "14",
+    "EXH": "17",
+    "MXM": "19.3"
+   }
+  },
+  {
+   "n": 42,
+   "title": "Crossfade",
+   "levels": {
+    "NOV": "4",
+    "ADV": "12",
+    "EXH": "14",
+    "MXM": "17"
+   }
+  },
+  {
+   "n": 43,
+   "title": "星界のアルペジオ",
+   "levels": {
+    "NOV": "6",
+    "ADV": "13",
+    "EXH": "16",
+    "MXM": "18.0"
+   }
+  },
+  {
+   "n": 44,
+   "title": "神威",
+   "levels": {
+    "NOV": "7",
+    "ADV": "14",
+    "EXH": "17",
+    "MXM": "19.6"
+   }
+  },
+  {
+   "n": 45,
+   "title": "いいわけバニー",
+   "levels": {
+    "NOV": "2",
+    "ADV": "9",
+    "EXH": "13",
+    "MXM": "17.5"
+   }
+  },
+  {
+   "n": 46,
+   "title": "最強女神†ウーサペコラ",
+   "levels": {
+    "NOV": "4",
+    "ADV": "11",
+    "EXH": "15",
+    "MXM": "18.0"
+   }
+  },
+  {
+   "n": 47,
+   "title": "全人類 兎化計画！",
+   "levels": {
+    "NOV": "5",
+    "ADV": "12",
+    "EXH": "16",
+    "MXM": "18.1"
+   }
+  },
+  {
+   "n": 48,
+   "title": "ララララビット！！",
+   "levels": {
+    "NOV": "3",
+    "ADV": "10",
+    "EXH": "14",
+    "MXM": "17"
+   }
+  },
+  {
+   "n": 49,
+   "title": "テトリス",
+   "levels": {
+    "NOV": "4",
+    "ADV": "11",
+    "EXH": "15",
+    "MXM": "18.2"
+   }
+  },
+  {
+   "n": 50,
+   "title": "人マニア",
+   "levels": {
+    "NOV": "2",
+    "ADV": "10",
+    "EXH": "14",
+    "MXM": "17.5"
+   }
+  },
+  {
+   "n": 51,
+   "title": "Everything B.K.",
+   "levels": {
+    "NOV": "5",
+    "ADV": "12",
+    "EXH": "15",
+    "MXM": "18.6"
+   }
+  },
+  {
+   "n": 52,
+   "title": "B.B.K.K.B.K.K. (USAO Remix)",
+   "levels": {
+    "NOV": "6",
+    "ADV": "13",
+    "EXH": "16",
+    "MXM": "18.4"
+   }
+  },
+  {
+   "n": 53,
+   "title": "B.B.K.K.B.K.K. (影虎。 & siqlo PsyRemix)",
+   "levels": {
+    "NOV": "4",
+    "ADV": "11",
+    "EXH": "14",
+    "MXM": "17"
+   }
+  },
+  {
+   "n": 54,
+   "title": "I'm Your Treasure Box ＊あなたは マリンせんちょうを たからばこからみつけた。",
+   "levels": {
+    "NOV": "3",
+    "ADV": "10",
+    "EXH": "14",
+    "MXM": "17"
+   }
+  },
+  {
+   "n": 55,
+   "title": "Ahoy!! 我ら宝鐘海賊団☆",
+   "levels": {
+    "NOV": "4",
+    "ADV": "12",
+    "EXH": "15",
+    "MXM": "18.2"
+   }
+  },
+  {
+   "n": 56,
+   "title": "美少女無罪♡パイレーツ",
+   "levels": {
+    "NOV": "2",
+    "ADV": "11",
+    "EXH": "15",
+    "MXM": "17"
+   }
+  },
+  {
+   "n": 57,
+   "title": "幽霊船戦",
+   "levels": {
+    "NOV": "5",
+    "ADV": "13",
+    "EXH": "16",
+    "MXM": "18.4"
+   }
+  },
+  {
+   "n": 58,
+   "title": "愛昧ショコラーテ",
+   "levels": {
+    "NOV": "2",
+    "ADV": "9",
+    "EXH": "13",
+    "MXM": "16"
+   }
+  },
+  {
+   "n": 59,
+   "title": "曇天羊",
+   "levels": {
+    "NOV": "3",
+    "ADV": "10",
+    "EXH": "14",
+    "MXM": "17"
+   }
+  },
+  {
+   "n": 60,
+   "title": "My song",
+   "levels": {
+    "NOV": "5",
+    "ADV": "12",
+    "EXH": "15",
+    "MXM": "18.1"
+   }
+  },
+  {
+   "n": 61,
+   "title": "What an amazing swing",
+   "levels": {
+    "NOV": "4",
+    "ADV": "11",
+    "EXH": "15",
+    "MXM": "17.5"
+   }
+  },
+  {
+   "n": 62,
+   "title": "カミサマ・ネコサマ",
+   "levels": {
+    "NOV": "3",
+    "ADV": "10",
+    "EXH": "14",
+    "MXM": "17"
+   }
+  },
+  {
+   "n": 63,
+   "title": "毒杯スワロウ",
+   "levels": {
+    "NOV": "4",
+    "ADV": "12",
+    "EXH": "15",
+    "MXM": "18.1"
+   }
+  },
+  {
+   "n": 64,
+   "title": "もぐもぐYUMMY！",
+   "levels": {
+    "NOV": "2",
+    "ADV": "9",
+    "EXH": "14",
+    "MXM": "17"
+   }
+  },
+  {
+   "n": 65,
+   "title": "アンチグラビティ・ガール",
+   "levels": {
+    "NOV": "4",
+    "ADV": "12",
+    "EXH": "15",
+    "MXM": "18.7"
+   }
+  },
+  {
+   "n": 66,
+   "title": "コントレイル",
+   "levels": {
+    "NOV": "3",
+    "ADV": "11",
+    "EXH": "14",
+    "MXM": "17"
+   }
+  },
+  {
+   "n": 67,
+   "title": "Virtual to LIVE",
+   "levels": {
+    "NOV": "2",
+    "ADV": "10",
+    "EXH": "14",
+    "MXM": "17"
+   }
+  },
+  {
+   "n": 68,
+   "title": "Circuit Surfer",
+   "levels": {
+    "NOV": "7",
+    "ADV": "14",
+    "EXH": "17",
+    "MXM": "19.2"
+   }
+  },
+  {
+   "n": 69,
+   "title": "おにけもだんす",
+   "levels": {
+    "NOV": "4",
+    "ADV": "12",
+    "EXH": "14",
+    "MXM": "17"
+   }
+  },
+  {
+   "n": 70,
+   "title": "KINGWORLD",
+   "levels": {
+    "NOV": "5",
+    "ADV": "12",
+    "EXH": "15",
+    "MXM": "18.1"
+   }
+  },
+  {
+   "n": 71,
+   "title": "Say!ファンファーレ!",
+   "levels": {
+    "NOV": "2",
+    "ADV": "9",
+    "EXH": "14",
+    "MXM": "17"
+   }
+  },
+  {
+   "n": 72,
+   "title": "Happiness World",
+   "levels": {
+    "NOV": "3",
+    "ADV": "10",
+    "EXH": "13",
+    "MXM": "16"
+   }
+  },
+  {
+   "n": 73,
+   "title": "おちゃめ機能",
+   "levels": {
+    "NOV": "3",
+    "ADV": "11",
+    "EXH": "14",
+    "MXM": "17"
+   }
+  },
+  {
+   "n": 74,
+   "title": "おねがいダーリン",
+   "levels": {
+    "NOV": "3",
+    "ADV": "12",
+    "EXH": "15",
+    "MXM": "17"
+   }
+  },
+  {
+   "n": 75,
+   "title": "ENERGY SYNERGY MATRIX",
+   "levels": {
+    "NOV": "5",
+    "ADV": "12",
+    "EXH": "16",
+    "MXM": "18.5"
+   }
+  },
+  {
+   "n": 76,
+   "title": "WWW",
+   "levels": {
+    "NOV": "3",
+    "ADV": "10",
+    "EXH": "14",
+    "MXM": "17"
+   }
+  },
+  {
+   "n": 77,
+   "title": "チェイスチェイスジョーカーズのうた",
+   "levels": {
+    "NOV": "4",
+    "ADV": "11",
+    "EXH": "14",
+    "MXM": "17.5"
+   }
+  },
+  {
+   "n": 78,
+   "title": "Hello, Hologram",
+   "levels": {
+    "NOV": "4",
+    "ADV": "12",
+    "EXH": "15",
+    "MXM": "18.3"
+   }
+  },
+  {
+   "n": 79,
+   "title": "Blossom",
+   "levels": {
+    "NOV": "5",
+    "ADV": "12",
+    "EXH": "16",
+    "MXM": "18.0"
+   }
+  },
+  {
+   "n": 80,
+   "title": "過去を喰らう",
+   "levels": {
+    "NOV": "4",
+    "ADV": "12",
+    "EXH": "15",
+    "MXM": "18.1"
+   }
+  },
+  {
+   "n": 81,
+   "title": "食虫植物",
+   "levels": {
+    "NOV": "2",
+    "ADV": "10",
+    "EXH": "13",
+    "MXM": "16"
+   }
+  },
+  {
+   "n": 82,
+   "title": "フォニイ",
+   "levels": {
+    "NOV": "3",
+    "ADV": "11",
+    "EXH": "14",
+    "MXM": "17"
+   }
+  },
+  {
+   "n": 83,
+   "title": "シル・ヴ・プレジデント",
+   "levels": {
+    "NOV": "2",
+    "ADV": "10",
+    "EXH": "14",
+    "MXM": "17.5"
+   }
+  },
+  {
+   "n": 84,
+   "title": "透明声彩",
+   "levels": {
+    "NOV": "3",
+    "ADV": "11",
+    "EXH": "14",
+    "MXM": "17"
+   }
+  },
+  {
+   "n": 85,
+   "title": "Awakening Wings",
+   "levels": {
+    "NOV": "4",
+    "ADV": "12",
+    "EXH": "14",
+    "MXM": "17"
+   }
+  },
+  {
+   "n": 86,
+   "title": "インドア系ならトラックメイカー",
+   "levels": {
+    "NOV": "3",
+    "ADV": "9",
+    "EXH": "15",
+    "MXM": "17.5"
+   }
+  },
+  {
+   "n": 87,
+   "title": "Spider Dance / スパイダーダンス",
+   "levels": {
+    "NOV": "4",
+    "ADV": "11",
+    "EXH": "14",
+    "MXM": "17"
+   }
+  },
+  {
+   "n": 88,
+   "title": "SAVE the World",
+   "levels": {
+    "NOV": "5",
+    "ADV": "12",
+    "EXH": "15",
+    "MXM": "18.0"
+   }
+  },
+  {
+   "n": 89,
+   "title": "Heartache / 心の痛み",
+   "levels": {
+    "NOV": "1",
+    "ADV": "10",
+    "EXH": "13",
+    "MXM": "16"
+   }
+  },
+  {
+   "n": 90,
+   "title": "Battle Against a True Hero / 本物のヒーローとの戦い",
+   "levels": {
+    "NOV": "5",
+    "ADV": "12",
+    "EXH": "15",
+    "MXM": "18.3"
+   }
+  },
+  {
+   "n": 91,
+   "title": "MEGALOVANIA",
+   "levels": {
+    "NOV": "3",
+    "ADV": "13",
+    "EXH": "16",
+    "MXM": "18.5"
+   }
+  },
+  {
+   "n": 92,
+   "title": "あいあむなんばーわんパトラちゃん様",
+   "levels": {
+    "NOV": "5",
+    "ADV": "13",
+    "EXH": "16",
+    "MXM": "18.6"
+   }
+  },
+  {
+   "n": 93,
+   "title": "ぶいちゅっばの歌",
+   "levels": {
+    "NOV": "3",
+    "ADV": "12",
+    "EXH": "15",
+    "MXM": "17"
+   }
+  },
+  {
+   "n": 94,
+   "title": "ASGORE / アズゴア",
+   "levels": {
+    "NOV": "4",
+    "ADV": "12",
+    "EXH": "15",
+    "MXM": "17"
+   }
+  },
+  {
+   "n": 95,
+   "title": "Spear of Justice / 正義の槍",
+   "levels": {
+    "NOV": "3",
+    "ADV": "11",
+    "EXH": "14",
+    "MXM": "17"
+   }
+  },
+  {
+   "n": 96,
+   "title": "Death by Glamour / 華麗なる死闘",
+   "levels": {
+    "NOV": "4",
+    "ADV": "12",
+    "EXH": "15",
+    "MXM": "17"
+   }
+  },
+  {
+   "n": 97,
+   "title": "Finale / フィナーレ",
+   "levels": {
+    "NOV": "5",
+    "ADV": "13",
+    "EXH": "16",
+    "MXM": "18.4"
+   }
+  },
+  {
+   "n": 98,
+   "title": "Bonetrousle",
+   "levels": {
+    "NOV": "2",
+    "ADV": "10",
+    "EXH": "13",
+    "MXM": "16"
+   }
+  },
+  {
+   "n": 99,
+   "title": "キリカ",
+   "levels": {
+    "NOV": "3",
+    "ADV": "11",
+    "EXH": "14",
+    "MXM": "17"
+   }
+  },
+  {
+   "n": 100,
+   "title": "GOODTEK",
+   "levels": {
+    "NOV": "6",
+    "ADV": "12",
+    "EXH": "15",
+    "MXM": "18.3"
+   }
+  },
+  {
+   "n": 101,
+   "title": "THE WORLD REVOLVING",
+   "levels": {
+    "NOV": "6",
+    "ADV": "13",
+    "EXH": "16",
+    "MXM": "18.5"
+   }
+  },
+  {
+   "n": 102,
+   "title": "DATAERR0R",
+   "levels": {
+    "NOV": "6",
+    "ADV": "13",
+    "EXH": "16",
+    "MXM": "18.0"
+   }
+  },
+  {
+   "n": 103,
+   "title": "フリコドウル",
+   "levels": {
+    "NOV": "5",
+    "ADV": "12",
+    "EXH": "15",
+    "MXM": "18.3"
+   }
+  },
+  {
+   "n": 104,
+   "title": "Berry Go!!",
+   "levels": {
+    "NOV": "5",
+    "ADV": "12",
+    "EXH": "15",
+    "MXM": "17"
+   }
+  },
+  {
+   "n": 105,
+   "title": "↑↑↓↓←→←→BA",
+   "levels": {
+    "NOV": "3",
+    "ADV": "10",
+    "EXH": "14",
+    "MXM": "17"
+   }
+  },
+  {
+   "n": 106,
+   "title": "Halloween Is Chaos",
+   "levels": {
+    "NOV": "5",
+    "ADV": "11",
+    "EXH": "15",
+    "MXM": "18.2"
+   }
+  },
+  {
+   "n": 107,
+   "title": "藍の華",
+   "levels": {
+    "NOV": "5",
+    "ADV": "12",
+    "EXH": "15",
+    "MXM": "18.2"
+   }
+  },
+  {
+   "n": 108,
+   "title": "Mr.VIRTUALIZER",
+   "levels": {
+    "NOV": "3",
+    "ADV": "8",
+    "EXH": "13",
+    "MXM": "16"
+   }
+  },
+  {
+   "n": 109,
+   "title": "竹",
+   "levels": {
+    "NOV": "6",
+    "ADV": "14",
+    "EXH": "17.5",
+    "MXM": "19.5"
+   }
+  },
+  {
+   "n": 110,
+   "title": "Destined Marionette",
+   "levels": {
+    "NOV": "6",
+    "ADV": "12",
+    "EXH": "16",
+    "MXM": "18.4"
+   }
+  },
+  {
+   "n": 111,
+   "title": "- Jupiter -",
+   "levels": {
+    "NOV": "4",
+    "ADV": "11",
+    "EXH": "14",
+    "MXM": "17.5"
+   }
+  },
+  {
+   "n": 112,
+   "title": "Pure Ruby",
+   "levels": {
+    "NOV": "6",
+    "ADV": "12",
+    "EXH": "15",
+    "MXM": "18.3"
+   }
+  },
+  {
+   "n": 113,
+   "title": "Air",
+   "levels": {
+    "NOV": "6",
+    "ADV": "13",
+    "EXH": "16",
+    "MXM": "18.2"
+   }
+  },
+  {
+   "n": 114,
+   "title": "キラメキ居残り大戦争",
+   "levels": {
+    "NOV": "5",
+    "ADV": "12",
+    "EXH": "15",
+    "MXM": "17.5"
+   }
+  },
+  {
+   "n": 115,
+   "title": "Chronomia",
+   "levels": {
+    "NOV": "7",
+    "ADV": "14",
+    "EXH": "17",
+    "MXM": "19.2"
+   }
+  },
+  {
+   "n": 116,
+   "title": "Sakura Fubuki",
+   "levels": {
+    "NOV": "5",
+    "ADV": "12",
+    "EXH": "15",
+    "MXM": "17.5"
+   }
+  },
+  {
+   "n": 117,
+   "title": "777",
+   "levels": {
+    "NOV": "7",
+    "ADV": "14",
+    "EXH": "17",
+    "MXM": "19.3"
+   }
+  },
+  {
+   "n": 118,
+   "title": "Destr0yer",
+   "levels": {
+    "NOV": "5",
+    "ADV": "12",
+    "EXH": "15",
+    "MXM": "18.5"
+   }
+  },
+  {
+   "n": 119,
+   "title": "Bad Elixir",
+   "levels": {
+    "NOV": "7",
+    "ADV": "13",
+    "EXH": "16",
+    "MXM": "19.5"
+   }
+  },
+  {
+   "n": 120,
+   "title": "プナイプナイたいそう",
+   "levels": {
+    "NOV": "6",
+    "ADV": "13",
+    "EXH": "16",
+    "MXM": "18.3"
+   }
+  },
+  {
+   "n": 121,
+   "title": "ここからよろしく大作戦143",
+   "levels": {
+    "NOV": "4",
+    "ADV": "10",
+    "EXH": "14",
+    "MXM": "17"
+   }
+  },
+  {
+   "n": 122,
+   "title": "Symphonic Tear",
+   "levels": {
+    "NOV": "5",
+    "ADV": "13",
+    "EXH": "16",
+    "MXM": "18.1"
+   }
+  },
+  {
+   "n": 123,
+   "title": "プログレなぞなぞクイズのテーマ",
+   "levels": {
+    "NOV": "5",
+    "ADV": "12",
+    "EXH": "15",
+    "MXM": "18.6"
+   }
+  },
+  {
+   "n": 124,
+   "title": "METATRON",
+   "levels": {
+    "NOV": "6",
+    "ADV": "13",
+    "EXH": "16",
+    "MXM": "18.1"
+   }
+  },
+  {
+   "n": 125,
+   "title": "Xroniàl Xéro(EXIT TUNES)",
+   "levels": {
+    "NOV": "7",
+    "ADV": "14",
+    "EXH": "17.5",
+    "MXM": "19.8"
+   }
+  },
+  {
+   "n": 126,
+   "title": "L9",
+   "levels": {
+    "NOV": "6",
+    "ADV": "13",
+    "EXH": "16",
+    "MXM": "18.4"
+   }
+  },
+  {
+   "n": 127,
+   "title": "ANGER of the GOD(EXIT TUNES)",
+   "levels": {
+    "NOV": "6",
+    "ADV": "13",
+    "EXH": "17",
+    "MXM": "19.0"
+   }
+  },
+  {
+   "n": 128,
+   "title": "ULTRA B+K",
+   "levels": {
+    "NOV": "5",
+    "ADV": "11",
+    "EXH": "14",
+    "MXM": "17.5"
+   }
+  },
+  {
+   "n": 129,
+   "title": "MilK",
+   "levels": {
+    "NOV": "5",
+    "ADV": "11",
+    "EXH": "15",
+    "MXM": "17.5"
+   }
+  },
+  {
+   "n": 130,
+   "title": "AXION",
+   "levels": {
+    "NOV": "5",
+    "ADV": "12",
+    "EXH": "15",
+    "MXM": "17"
+   }
+  },
+  {
+   "n": 131,
+   "title": "Nhelv",
+   "levels": {
+    "NOV": "6",
+    "ADV": "13",
+    "EXH": "16",
+    "MXM": "18.4"
+   }
+  },
+  {
+   "n": 132,
+   "title": "Quark",
+   "levels": {
+    "NOV": "5",
+    "ADV": "11",
+    "EXH": "14",
+    "MXM": "17.5"
+   }
+  },
+  {
+   "n": 133,
+   "title": "Black Lotus",
+   "levels": {
+    "NOV": "6",
+    "ADV": "13",
+    "EXH": "16",
+    "MXM": "18.2"
+   }
+  },
+  {
+   "n": 134,
+   "title": "MARENOL",
+   "levels": {
+    "NOV": "5",
+    "ADV": "12",
+    "EXH": "14",
+    "MXM": "17.5"
+   }
+  },
+  {
+   "n": 135,
+   "title": "Enjoy This Time",
+   "levels": {
+    "NOV": "5",
+    "ADV": "11",
+    "EXH": "14",
+    "MXM": "17"
+   }
+  },
+  {
+   "n": 136,
+   "title": "怪盗Ｆの台本～消えたダイヤの謎～(EXIT TUNES)",
+   "levels": {
+    "NOV": "6",
+    "ADV": "11",
+    "EXH": "14",
+    "MXM": "18.3"
+   }
+  },
+  {
+   "n": 137,
+   "title": "GALAXY BURST(EXIT TUNES)",
+   "levels": {
+    "NOV": "6",
+    "ADV": "13",
+    "EXH": "16",
+    "MXM": "18.5"
+   }
+  },
+  {
+   "n": 138,
+   "title": "Jack-the-Ripper◆",
+   "levels": {
+    "NOV": "6",
+    "ADV": "13",
+    "EXH": "17",
+    "MXM": "18.4"
+   }
+  },
+  {
+   "n": 139,
+   "title": "Record one's Dream",
+   "levels": {
+    "NOV": "5",
+    "ADV": "11",
+    "EXH": "14",
+    "MXM": "17.5"
+   }
+  },
+  {
+   "n": 140,
+   "title": "Revolution(EXIT TUNES)",
+   "levels": {
+    "NOV": "5",
+    "ADV": "12",
+    "EXH": "14",
+    "MXM": "17.5"
+   }
+  },
+  {
+   "n": 141,
+   "title": "Adansonia",
+   "levels": {
+    "NOV": "3",
+    "ADV": "8",
+    "EXH": "13",
+    "MXM": "16"
+   }
+  },
+  {
+   "n": 142,
+   "title": "スペクトラム",
+   "levels": {
+    "NOV": "4",
+    "ADV": "9",
+    "EXH": "13",
+    "MXM": "16"
+   }
+  },
+  {
+   "n": 143,
+   "title": "セイシュンライナー(EXIT TUNES)",
+   "levels": {
+    "NOV": "5",
+    "ADV": "12",
+    "EXH": "15",
+    "MXM": "17"
+   }
+  },
+  {
+   "n": 144,
+   "title": "KIRAMEKI OVERDRIVE",
+   "levels": {
+    "NOV": "3",
+    "ADV": "8",
+    "EXH": "13",
+    "MXM": "16"
+   }
+  },
+  {
+   "n": 145,
+   "title": "Poison AND÷OR Affection",
+   "levels": {
+    "NOV": "5",
+    "ADV": "10",
+    "EXH": "14",
+    "MXM": "17.5"
+   }
+  },
+  {
+   "n": 146,
+   "title": "ouroboros -twin stroke of the end-",
+   "levels": {
+    "NOV": "6",
+    "ADV": "13",
+    "EXH": "16",
+    "MXM": "18.6"
+   }
+  },
+  {
+   "n": 147,
+   "title": "Xevel",
+   "levels": {
+    "NOV": "6",
+    "ADV": "13",
+    "EXH": "16",
+    "MXM": "18.7"
+   }
+  },
+  {
+   "n": 148,
+   "title": "Taiko Drum Monster",
+   "levels": {
+    "NOV": "6",
+    "ADV": "13",
+    "EXH": "16",
+    "MXM": "18.3"
+   }
+  },
+  {
+   "n": 149,
+   "title": "Sleepless days",
+   "levels": {
+    "NOV": "4",
+    "ADV": "10",
+    "EXH": "14",
+    "MXM": "17"
+   }
+  },
+  {
+   "n": 150,
+   "title": "MAXIVCORD",
+   "levels": {
+    "NOV": "5",
+    "ADV": "11",
+    "EXH": "14",
+    "MXM": "17.5"
+   }
+  },
+  {
+   "n": 151,
+   "title": "Let's Bounce !!",
+   "levels": {
+    "NOV": "3",
+    "ADV": "9",
+    "EXH": "13",
+    "MXM": "16"
+   }
+  },
+  {
+   "n": 152,
+   "title": "FREEDOM DiVE",
+   "levels": {
+    "NOV": "7",
+    "ADV": "14",
+    "EXH": "17.5",
+    "MXM": "19.3"
+   }
+  },
+  {
+   "n": 153,
+   "title": "Oriens",
+   "levels": {
+    "NOV": "6",
+    "ADV": "12",
+    "EXH": "14",
+    "MXM": "17"
+   }
+  },
+  {
+   "n": 154,
+   "title": "Decoy(EXIT TUNES)",
+   "levels": {
+    "NOV": "6",
+    "ADV": "12",
+    "EXH": "14",
+    "MXM": "17"
+   }
+  },
+  {
+   "n": 155,
+   "title": "New Leaf(EXIT TUNES)",
+   "levels": {
+    "NOV": "6",
+    "ADV": "13",
+    "EXH": "15",
+    "MXM": "18.0"
+   }
+  },
+  {
+   "n": 156,
+   "title": "β(EXIT TUNES)",
+   "levels": {
+    "NOV": "5",
+    "ADV": "11",
+    "EXH": "14",
+    "MXM": "17"
+   }
+  },
+  {
+   "n": 157,
+   "title": "Re：End of a Dream",
+   "levels": {
+    "NOV": "6",
+    "ADV": "13",
+    "EXH": "16",
+    "MXM": "18.7"
+   }
+  },
+  {
+   "n": 158,
+   "title": "Libera me",
+   "levels": {
+    "NOV": "6",
+    "ADV": "11",
+    "EXH": "14",
+    "MXM": "17.5"
+   }
+  },
+  {
+   "n": 159,
+   "title": "DREAMING-ING!!",
+   "levels": {
+    "NOV": "3",
+    "ADV": "10",
+    "EXH": "13",
+    "MXM": "15"
+   }
+  },
+  {
+   "n": 160,
+   "title": "怒槌",
+   "levels": {
+    "NOV": "6",
+    "ADV": "12",
+    "EXH": "15",
+    "MXM": "18.7"
+   }
+  },
+  {
+   "n": 161,
+   "title": "Scarlet Lance",
+   "levels": {
+    "NOV": "6",
+    "ADV": "12",
+    "EXH": "15",
+    "MXM": "18.6"
+   }
+  },
+  {
+   "n": 162,
+   "title": "セイクリッド ルイン",
+   "levels": {
+    "NOV": "6",
+    "ADV": "12",
+    "EXH": "15",
+    "MXM": "18.2"
+   }
+  },
+  {
+   "n": 163,
+   "title": "Doppelganger",
+   "levels": {
+    "NOV": "6",
+    "ADV": "12",
+    "EXH": "16",
+    "MXM": "18.8"
+   }
+  },
+  {
+   "n": 164,
+   "title": "Altale",
+   "levels": {
+    "NOV": "5",
+    "ADV": "10",
+    "EXH": "13",
+    "MXM": "17.5"
+   }
+  },
+  {
+   "n": 165,
+   "title": "PUPA",
+   "levels": {
+    "NOV": "6",
+    "ADV": "13",
+    "EXH": "16",
+    "MXM": "18.6"
+   }
+  },
+  {
+   "n": 166,
+   "title": "The Formula",
+   "levels": {
+    "NOV": "5",
+    "ADV": "12",
+    "EXH": "15",
+    "MXM": "18.1"
+   }
+  },
+  {
+   "n": 167,
+   "title": "Aragami",
+   "levels": {
+    "NOV": "6",
+    "ADV": "11",
+    "EXH": "15",
+    "MXM": "17.5"
+   }
+  },
+  {
+   "n": 168,
+   "title": "オトゲラヴ！",
+   "levels": {
+    "NOV": "5",
+    "ADV": "8",
+    "EXH": "12",
+    "MXM": "16"
+   }
+  },
+  {
+   "n": 169,
+   "title": "Candy Star",
+   "levels": {
+    "NOV": "4",
+    "ADV": "10",
+    "EXH": "13",
+    "MXM": "16"
+   }
+  },
+  {
+   "n": 170,
+   "title": "JULIAN",
+   "levels": {
+    "NOV": "5",
+    "ADV": "10",
+    "EXH": "13",
+    "MXM": "17"
+   }
+  },
+  {
+   "n": 171,
+   "title": "TRICKL4SH 220",
+   "levels": {
+    "NOV": "6",
+    "ADV": "11",
+    "EXH": "16",
+    "MXM": "18.4"
+   }
+  },
+  {
+   "n": 172,
+   "title": "Dreadnought",
+   "levels": {
+    "NOV": "6",
+    "ADV": "12",
+    "EXH": "16",
+    "MXM": "18.6"
+   }
+  },
+  {
+   "n": 173,
+   "title": "New Game feat.Mayumi Morinaga",
+   "levels": {
+    "NOV": "5",
+    "ADV": "8",
+    "EXH": "11",
+    "MXM": "15"
+   }
+  },
+  {
+   "n": 174,
+   "title": "HiGHER",
+   "levels": {
+    "NOV": "5",
+    "ADV": "9",
+    "EXH": "12",
+    "MXM": "16"
+   }
+  },
+  {
+   "n": 175,
+   "title": "Poppin' Shower",
+   "levels": {
+    "NOV": "4",
+    "ADV": "8",
+    "EXH": "12",
+    "MXM": "16"
+   }
+  },
+  {
+   "n": 176,
+   "title": "焔 -MAGMA-",
+   "levels": {
+    "NOV": "6",
+    "ADV": "10",
+    "EXH": "14",
+    "MXM": "17"
+   }
+  },
+  {
+   "n": 177,
+   "title": "Solar Storm",
+   "levels": {
+    "NOV": "6",
+    "ADV": "12",
+    "EXH": "18.5"
+   }
+  },
+  {
+   "n": 178,
+   "title": "０=Xerostrumental=(EXIT TUNES)",
+   "levels": {
+    "NOV": "4",
+    "ADV": "10",
+    "EXH": "17.5"
+   }
+  },
+  {
+   "n": 179,
+   "title": "Halcyon",
+   "levels": {
+    "NOV": "6",
+    "ADV": "11",
+    "EXH": "17.5",
+    "XCD": "19.4"
+   }
+  },
+  {
+   "n": 180,
+   "title": "B.B.K.K.B.K.K.",
+   "levels": {
+    "NOV": "5",
+    "ADV": "11",
+    "EXH": "17",
+    "XCD": "18.1"
+   }
+  },
+  {
+   "n": 181,
+   "title": "Dualive(EXIT TUNES)",
+   "levels": {
+    "NOV": "5",
+    "ADV": "11",
+    "EXH": "17.5"
+   }
+  },
+  {
+   "n": 182,
+   "title": "GO BACK 2 YOUR RAVE",
+   "levels": {
+    "NOV": "5",
+    "ADV": "10",
+    "EXH": "16"
+   }
+  },
+  {
+   "n": 183,
+   "title": "Parousia",
+   "levels": {
+    "NOV": "5",
+    "ADV": "11",
+    "EXH": "17.5"
+   }
+  },
+  {
+   "n": 184,
+   "title": "conflict",
+   "levels": {
+    "NOV": "5",
+    "ADV": "12",
+    "EXH": "17.5",
+    "XCD": "18.5"
+   }
+  },
+  {
+   "n": 185,
+   "title": "ショットガン・ラヴァーズ(EXIT TUNES)",
+   "levels": {
+    "NOV": "4",
+    "ADV": "10",
+    "EXH": "16"
+   }
+  },
+  {
+   "n": 186,
+   "title": "Garakuta Doll Play",
+   "levels": {
+    "NOV": "6",
+    "ADV": "12",
+    "EXH": "17.5",
+    "HVN": "18.6"
+   }
+  },
+  {
+   "n": 187,
+   "title": "きたさいたま2000",
+   "levels": {
+    "NOV": "6",
+    "ADV": "12",
+    "EXH": "18.7",
+    "HVN": "19.1"
+   }
+  },
+  {
+   "n": 188,
+   "title": "Got more raves？",
+   "levels": {
+    "NOV": "6",
+    "ADV": "13",
+    "EXH": "17.5",
+    "HVN": "19.0"
+   }
+  },
+  {
+   "n": 189,
+   "title": "気まぐれスターダム(EXIT TUNES)",
+   "levels": {
+    "NOV": "3",
+    "ADV": "9",
+    "EXH": "13"
+   }
+  },
+  {
+   "n": 190,
+   "title": "XyHATTE(EXIT TUNES)",
+   "levels": {
+    "NOV": "6",
+    "ADV": "12",
+    "EXH": "18.4",
+    "GRV": "19.6"
+   }
+  },
+  {
+   "n": 191,
+   "title": "あれこれそれどれ(EXIT TUNES)",
+   "levels": {
+    "NOV": "4",
+    "ADV": "10",
+    "EXH": "17.5"
+   }
+  },
+  {
+   "n": 192,
+   "title": "CRITICAL LINE(EXIT TUNES)",
+   "levels": {
+    "NOV": "5",
+    "ADV": "12",
+    "EXH": "17.5"
+   }
+  },
+  {
+   "n": 193,
+   "title": "脱獄(EXIT TUNES)",
+   "levels": {
+    "NOV": "4",
+    "ADV": "9",
+    "EXH": "13"
+   }
+  },
+  {
+   "n": 194,
+   "title": "鬼KYOKAN(EXIT TUNES)",
+   "levels": {
+    "NOV": "4",
+    "ADV": "11",
+    "EXH": "16"
+   }
+  },
+  {
+   "n": 195,
+   "title": "木彫り鯰と右肩ゾンビ(EXIT TUNES)",
+   "levels": {
+    "NOV": "3",
+    "ADV": "8",
+    "EXH": "13"
+   }
+  },
+  {
+   "n": 196,
+   "title": "WAVE(EXIT TUNES)",
+   "levels": {
+    "NOV": "3",
+    "ADV": "11",
+    "EXH": "15"
+   }
+  },
+  {
+   "n": 197,
+   "title": "クノイチでも恋がしたい(EXIT TUNES)",
+   "levels": {
+    "NOV": "5",
+    "ADV": "10",
+    "EXH": "16"
+   }
+  },
+  {
+   "n": 198,
+   "title": "十面相（フリーダムver.）(EXIT TUNES)",
+   "levels": {
+    "NOV": "3",
+    "ADV": "7",
+    "EXH": "14"
+   }
+  },
+  {
+   "n": 199,
+   "title": "トーキョープレジャーグラウンド(EXIT TUNES)",
+   "levels": {
+    "NOV": "2",
+    "ADV": "10",
+    "EXH": "13",
+    "NBL": "17"
+   }
+  },
+  {
+   "n": 200,
+   "title": "ファンタジースター(EXIT TUNES)",
+   "levels": {
+    "NOV": "2",
+    "ADV": "8",
+    "EXH": "13"
+   }
+  },
+  {
+   "n": 201,
+   "title": "ワールド・ランプシェード(EXIT TUNES)",
+   "levels": {
+    "NOV": "1",
+    "ADV": "7",
+    "EXH": "12"
+   }
+  },
+  {
+   "n": 202,
+   "title": "dreamin' feat.Ryu☆(EXIT TUNES)",
+   "levels": {
+    "NOV": "5",
+    "ADV": "10",
+    "EXH": "13",
+    "XCD": "17"
+   }
+  },
+  {
+   "n": 203,
+   "title": "君にエールを・・・！ （DJ UTO REMIX）(EXIT TUNES)",
+   "levels": {
+    "NOV": "5",
+    "ADV": "10",
+    "EXH": "14"
+   }
+  },
+  {
+   "n": 204,
+   "title": "Nyan Cat(EXIT TUNES)",
+   "levels": {
+    "NOV": "2",
+    "ADV": "8",
+    "EXH": "13",
+    "INF": "16"
+   }
+  },
+  {
+   "n": 205,
+   "title": "おにゃのこ きねんび(EXIT TUNES)",
+   "levels": {
+    "NOV": "5",
+    "ADV": "9",
+    "EXH": "13"
+   }
+  },
+  {
+   "n": 206,
+   "title": "カーニバル(EXIT TUNES)",
+   "levels": {
+    "NOV": "4",
+    "ADV": "10",
+    "EXH": "14"
+   }
+  },
+  {
+   "n": 207,
+   "title": "キミノメヲ(EXIT TUNES)",
+   "levels": {
+    "NOV": "3",
+    "ADV": "9",
+    "EXH": "12"
+   }
+  },
+  {
+   "n": 208,
+   "title": "ソラヘドライブ(EXIT TUNES)",
+   "levels": {
+    "NOV": "3",
+    "ADV": "8",
+    "EXH": "12"
+   }
+  },
+  {
+   "n": 209,
+   "title": "春色ポートレート(EXIT TUNES)",
+   "levels": {
+    "NOV": "1",
+    "ADV": "4",
+    "EXH": "7"
+   }
+  },
+  {
+   "n": 210,
+   "title": "Vampire Killer scar-ed Pf rmx",
+   "levels": {
+    "NOV": "2",
+    "ADV": "6",
+    "EXH": "12"
+   }
+  },
+  {
+   "n": 211,
+   "title": "「月風魔伝」龍骨鬼戦 yks Remix",
+   "levels": {
+    "NOV": "5",
+    "ADV": "8",
+    "EXH": "13",
+    "INF": "16"
+   }
+  }
+ ]
+}

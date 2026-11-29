@@ -119,3 +119,25 @@ describe('계층 — 누가 DB 에 붙는가', () => {
     expect(offenders).toEqual([]);
   });
 });
+
+describe('서버 로그 — lib/log.ts 로만 (2026-11-29)', () => {
+  /*
+    console.* 로 찍으면 요청 ID 가 붙지 않고 운영(JSON 한 줄)에서 형식이 갈립니다 — 한 요청의 로그를
+    requestId 로 묶어 뽑을 수 없게 됩니다. 화면 쪽('use client' 파일)은 서버 로그가 아니라 제외합니다.
+
+    예외(의도적으로 console 을 씀):
+      lib/log.ts           — 기록기 자신
+      lib/chart-sources.ts — 채보 가져오기 스크립트의 진행 표시 (터미널에서 사람이 보는 출력)
+      lib/mailer.ts        — 개발 모드에서 보내지 않은 메일 본문을 터미널에 펼쳐 보이는 것
+  */
+  const ALLOWED = new Set(['lib/log.ts', 'lib/chart-sources.ts', 'lib/mailer.ts']);
+
+  it('app/api · lib 의 서버 코드는 console.* 대신 logger() 를 쓴다', () => {
+    const offenders = [...routes, ...libFiles]
+      .filter((f) => !ALLOWED.has(rel(f)))
+      .filter((f) => !/^['"]use client['"]/m.test(read(f)))
+      .filter((f) => /\bconsole\.(log|info|warn|error|debug)\s*\(/.test(read(f)))
+      .map(rel);
+    expect(offenders).toEqual([]);
+  });
+});

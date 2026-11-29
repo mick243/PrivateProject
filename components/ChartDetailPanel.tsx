@@ -257,7 +257,8 @@ export default function ChartDetailPanel({
             {chart.modeLabel === null ? '' : `${chart.modeLabel} `}
             {chart.difficultyLabel === null ? '' : `${chart.difficultyLabel} `}
             {/* 난이도 미상이면 숫자가 없다 (migrate-059) */}
-            Lv.{chart.level ?? '?'}
+            {/* 소수가 있는 채보(사볼 17~20)는 소수까지 — Lv.18.4 */}
+            Lv.{chart.level === null ? '?' : chart.levelLabel}
           </p>
         </div>
         <div className="detail-head-actions">

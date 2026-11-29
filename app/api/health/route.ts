@@ -1,6 +1,9 @@
 import { NextResponse } from 'next/server';
 import { handle } from '@/lib/api-errors';
 import { checkUploadStorage, pingDatabase } from '@/lib/health';
+import { logger } from '@/lib/log';
+
+const log = logger('health');
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -47,7 +50,7 @@ async function onGet() {
         checks.db_primary = 'ok';
       },
       (err: unknown) => {
-        console.error('[health] DB 조회 실패 —', err instanceof Error ? err.message : err);
+        log.error('DB 조회 실패', { err });
       },
     ),
     checkUploadStorage(),

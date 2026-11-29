@@ -1,8 +1,8 @@
 'use client';
 
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { UNDECIDED_CODE, UNKNOWN_LEVEL } from '@/lib/tier-types';
-import type { ChartDetail, ChartSummary, TierBoard, TierGame } from '@/lib/tier-types';
+import { UNDECIDED_CODE, UNKNOWN_LEVEL, subLabelText } from '@/lib/tier-types';
+import type { ChartDetail, ChartSummary, TierBoard, TierGame, TierLevelOption } from '@/lib/tier-types';
 import { usePlayerId } from '@/lib/use-player';
 import { parseTierQuery, sameSelection, tierQuery } from '@/lib/tier-url';
 import type { TierSelection, TierUrlState } from '@/lib/tier-url';
@@ -11,13 +11,7 @@ import TierSongSearch from './TierSongSearch';
 import ScrollStrip from './ScrollStrip';
 import ChartDetailPanel from './ChartDetailPanel';
 
-interface LevelOption {
-  /** null = 난이도 축인 게임 (사볼) → 레벨만으로 보드가 정해진다. migrate-045 */
-  mode: string | null;
-  /** null = 난이도 미상 채보들의 칸 (화면에 `?`). migrate-059 */
-  level: number | null;
-  chartCount: number;
-}
+type LevelOption = TierLevelOption;
 
 /**
  * 요청하고 싶은 조합. versionId/mode/level 이 null 이면 "그 게임의 첫 조합" 을
@@ -134,6 +128,7 @@ export default function TierBoardView() {
       if (sel.versionId !== null) params.set('versionId', String(sel.versionId));
       if (sel.mode !== null) params.set('mode', sel.mode);
       if (sel.level !== null) params.set('level', String(sel.level));
+      if (sel.sub) params.set('sub', sel.sub);
 
       const res = await fetch(`/api/tier?${params}`);
       const data = await res.json().catch(() => ({}));
@@ -185,6 +180,7 @@ export default function TierBoardView() {
           versionId: board.versionId,
           mode: board.mode,
           level: board.level === null ? UNKNOWN_LEVEL : board.level,
+          sub: board.sub,
         },
         chartId: openId,
       },
@@ -360,7 +356,13 @@ export default function TierBoardView() {
    * 모드 축이 없는 게임(사볼)은 레벨만, 레벨을 모르는 칸은 `Lv.?` 입니다.
    */
   const modeLevelLabel = (mode: string | null, level: number | null): string =>
-    [mode === null ? null : labelOf(mode), `Lv.${level ?? '?'}`].filter(Boolean).join(' ');
+    [
+      mode === null ? null : labelOf(mode),
+      // 소수 필터가 걸렸으면 제목도 소수로 — Lv.18.4
+      board?.sub && level === board.level ? `Lv.${subLabelText(board.sub)}` : `Lv.${level ?? '?'}`,
+    ]
+      .filter(Boolean)
+      .join(' ');
 
   /**
    * 제목 = 게임 · (버전) · 모드+레벨. 버전이 없는 게임은 그 자리가 통째로 빠진다.
@@ -399,6 +401,25 @@ export default function TierBoardView() {
    */
   const diffMark = (c: ChartSummary): string | null =>
     c.difficulty ?? (modeIsDifficulty ? c.mode : null);
+
+  /**
+   * 소수 필터 후보 — 지금 보는 레벨의 이름('18' · '18.1' …). 소수가 없는 레벨(사볼 1~16)은 빈 배열이라
+   * 필터를 그리지 않는다. 공식이 18 과 18.1 을 다른 레벨로 보므로 이름 하나하나가 별개의 선택지다.
+   * 17 레벨은 둘뿐('17.0' · '17.5').
+   */
+  const subLabels = levelsForMode.find((l) => l.level === (board?.level ?? null))?.labels ?? [];
+  const activeSub = board?.sub ?? '';
+  const chooseSub = (next: string) =>
+    choose({
+      machineId: board?.game.machineId ?? sel.machineId,
+      versionId: board?.versionId ?? sel.versionId,
+      mode: modeIsDifficulty ? null : activeMode,
+      level: board?.level ?? UNKNOWN_LEVEL,
+      sub: next === '' ? null : next,
+    });
+  /** 칩 · 제목에 소수를 붙일지 — 소수가 갈리는 레벨에서만 (정수 이름도 '18.0' 으로 맞춘다) */
+  const subText = (c: ChartSummary): string | null =>
+    subLabels.length > 0 ? subLabelText(c.levelLabel) : null;
 
   /**
    * 등급 색은 코드가 아니라 '위에서 몇 번째'로 정한다 (globals.css .tier-r*).
@@ -540,6 +561,52 @@ export default function TierBoardView() {
             </select>
           </ScrollStrip>
 
+          {/*
+            소수 필터 — 공식이 18 과 18.1 을 다른 레벨로 보므로, 고르면 그 소수의 채보끼리만 다시 줄을 세운다.
+            넓은 화면은 버튼 줄, 좁은 화면(≤520px)은 드롭다운 (.sub-filter-seg / .sub-filter-select).
+            '전체' 가 기본이다. 소수가 없는 레벨(사볼 1~16)에는 그리지 않는다.
+          */}
+          {subLabels.length > 0 && (
+            <div className="sub-filter">
+              <span className="sub-filter-name muted small">소수 레벨</span>
+              <div className="seg seg-sm sub-filter-seg" role="group" aria-label="소수 레벨">
+                <button
+                  type="button"
+                  className={activeSub === '' ? 'is-on' : ''}
+                  aria-pressed={activeSub === ''}
+                  onClick={() => chooseSub('')}
+                >
+                  전체
+                </button>
+                {subLabels.map((l) => (
+                  <button
+                    key={l.label}
+                    type="button"
+                    className={activeSub === l.label ? 'is-on' : ''}
+                    aria-pressed={activeSub === l.label}
+                    title={`${subLabelText(l.label)} · ${l.chartCount}곡`}
+                    onClick={() => chooseSub(l.label)}
+                  >
+                    {subLabelText(l.label)}
+                  </button>
+                ))}
+              </div>
+              <select
+                className="sub-filter-select"
+                value={activeSub}
+                onChange={(e) => chooseSub(e.target.value)}
+                aria-label="소수 레벨"
+              >
+                <option value="">소수 전체</option>
+                {subLabels.map((l) => (
+                  <option key={l.label} value={l.label}>
+                    {subLabelText(l.label)} · {l.chartCount}곡
+                  </option>
+                ))}
+              </select>
+            </div>
+          )}
+
           {/* 레벨을 몰라도 곡 이름으로 찾는다 — 이 게임의 모든 레벨에서 (T-1) */}
           {board && (
             <TierSongSearch
@@ -603,6 +670,8 @@ export default function TierBoardView() {
                         {diffMark(c) !== null && (
                           <span className="chip-diff"> [{diffMark(c)}]</span>
                         )}
+                        {/* 소수가 갈리는 레벨(사볼 17~20)은 소수까지 — 18.4 */}
+                        {subText(c) !== null && <span className="chip-sub"> {subText(c)}</span>}
                       </span>
                       {/* 칩에는 평균 투표를 띄운다 — 줄 세우기의 근거가 눈에 보여야
                           어떤 순서인지 알 수 있다. 정렬도 이 값(2자리) 기준이다.

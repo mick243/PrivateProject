@@ -16,6 +16,9 @@ import {
   OAUTH_STATE_COOKIE,
   type OAuthErrorCode,
 } from '@/lib/oauth-types';
+import { logger } from '@/lib/log';
+
+const log = logger('oauth');
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -107,7 +110,7 @@ async function onGet(request: Request, ctx: Ctx) {
     res.cookies.set(OAUTH_STATE_COOKIE, '', { path: '/', maxAge: 0 });
     return res;
   } catch (err) {
-    console.error(`[oauth] ${provider} 콜백 실패`, err);
+    log.error('콜백 실패', { provider, err });
     return fail('provider');
   }
 }

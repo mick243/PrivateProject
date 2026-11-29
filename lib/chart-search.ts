@@ -39,6 +39,7 @@ const chartSelect = {
   mode: true,
   difficulty: true,
   level: true,
+  level_label: true,
   version_id: true,
 } as const;
 
@@ -47,6 +48,7 @@ function toChart(c: {
   mode: string | null;
   difficulty: string | null;
   level: unknown;
+  level_label: string;
   version_id: number | null;
 }): ChartSearchChart {
   return {
@@ -54,6 +56,7 @@ function toChart(c: {
     mode: c.mode,
     difficulty: c.difficulty,
     level: num(c.level),
+    levelLabel: c.level_label,
     versionId: c.version_id,
   };
 }

@@ -18,6 +18,9 @@ import {
   type ReviewSummaryView,
 } from './review-summary-types';
 import { read } from './uploads';
+import { logger } from './log';
+
+const log = logger('review-summary');
 
 /**
  * 오락실 **한 곳**의 리뷰를 세 줄로 요약해 arcade_review_summaries 에 저장합니다
@@ -167,7 +170,7 @@ async function buildReviewSummaryOnce(arcadeId: number): Promise<ReviewSummaryVi
   const ai = geminiClient();
   if (!ai) {
     // 원인은 로그에, 화면에는 사람이 읽을 말만 (docs/DESIGN-GUIDE.md §6)
-    console.warn('[review-summary] GEMINI_API_KEY 가 없어 요약하지 않습니다');
+    log.warn('GEMINI_API_KEY 가 없어 요약하지 않습니다');
     throw new ReviewSummaryUnavailable('지금은 AI 요약을 만들 수 없어요');
   }
 
@@ -221,7 +224,7 @@ async function buildReviewSummaryOnce(arcadeId: number): Promise<ReviewSummaryVi
   const images = parts.filter((p) => 'inlineData' in p).length;
   // 본문은 남기지 않습니다 — 얼마나 큰 요청이었는지만 (운영에서 비용·실패를 볼 때 씁니다).
   const model = geminiModel();
-  console.info(`[review-summary] arcade ${arcadeId}: 리뷰 ${reviews.length}/${total}개 · 그림 ${images}장 → ${model}`);
+  log.info('리뷰 요약', { arcadeId, reviews: reviews.length, total, images, model });
 
   const call = (body: Part[]) =>
     ai.models.generateContent({
@@ -259,12 +262,12 @@ async function buildReviewSummaryOnce(arcadeId: number): Promise<ReviewSummaryVi
   for (let i = 0; i < attempts.length; i++) {
     try {
       res = await call(attempts[i].body);
-      if (i > 0) console.warn(`[review-summary] arcade ${arcadeId}: ${attempts[i].label} 로 성공`);
+      if (i > 0) log.warn('다른 경로로 성공', { arcadeId, via: attempts[i].label });
       break;
     } catch (err) {
       const last = i === attempts.length - 1;
       if (!isTransportError(err) || last) throw err;
-      console.warn(`[review-summary] arcade ${arcadeId}: ${attempts[i].label} 연결 실패 — ${attempts[i + 1].label} 로 다시`);
+      log.warn('연결 실패 — 다른 경로로 다시', { arcadeId, failed: attempts[i].label, next: attempts[i + 1].label });
       await new Promise((r) => setTimeout(r, 1500));
     }
   }

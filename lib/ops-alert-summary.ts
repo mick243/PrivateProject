@@ -11,6 +11,9 @@ import {
 import { buildAlertPrompt, tidyAi } from './ops-alert-input';
 import { countRecentFirings, getAlertInput, saveAlertSummary } from './ops-alerts';
 import { consume, DAY_MS, limitFromEnv } from './rate-limit';
+import { logger } from './log';
+
+const log = logger('ops-alerts');
 
 /**
  * 운영 알림 하나를 "무슨 일 · 영향 · 원인 · 먼저 볼 것" 으로 요약해 ops_alerts.ai_summary 에 적습니다.
@@ -121,7 +124,7 @@ export async function summarizeAlert(id: number): Promise<void> {
   const prompt = buildAlertPrompt(alert, { recentCount: await countRecentFirings(alert.alertname) });
   const model = geminiModel();
   // 본문은 남기지 않습니다 — 얼마나 큰 요청이었는지만 (lib/review-summary.ts 와 같은 이유)
-  console.info(`[ops-alerts] #${id} ${alert.alertname} 요약 — 입력 ${prompt.length}자 → ${model}`);
+  log.info('알림 요약', { alertId: id, alertname: alert.alertname, promptChars: prompt.length, model });
 
   const call = () =>
     ai.models.generateContent({
@@ -149,10 +152,7 @@ export async function summarizeAlert(id: number): Promise<void> {
     const summary = tidyAi(JSON.parse(res.text ?? '{}'));
     await saveAlertSummary(id, summary, summary ? null : '모델이 쓸 수 있는 요약을 주지 않았어요');
   } catch (err) {
-    console.error(
-      `[ops-alerts] #${id} 요약 실패 — ${describeGeminiFailure(classifyGeminiError(err), model)} —`,
-      err instanceof Error ? err.message : err,
-    );
+    log.error('요약 실패', { alertId: id, reason: describeGeminiFailure(classifyGeminiError(err), model), err });
     await saveAlertSummary(id, null, '요약을 만들지 못했어요');
   }
 }

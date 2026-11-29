@@ -3,6 +3,9 @@ import { geminiClient, geminiModel, geminiTimeout, GEMINI_TIMEOUT_MS } from './g
 import { listMachineGuesses, listMachines } from './arcades';
 import { getPrismaClient } from './prisma';
 import type { MachineGuess } from './types';
+import { logger } from './log';
+
+const log = logger('guess');
 
 /**
  * 오락실 **한 곳**의 보유 기종을 검색으로 추정해 arcade_machine_guesses 에 쌓습니다.
@@ -67,7 +70,7 @@ export async function guessMachines(arcadeId: number): Promise<GuessOutcome> {
   const ai = geminiClient();
   if (!ai) {
     // 원인은 로그에, 화면에는 사람이 읽을 말만 (docs/DESIGN-GUIDE.md §6 — 설정 키 이름을 내지 않는다)
-    console.warn('[guess] GEMINI_API_KEY 가 없어 검색하지 않습니다');
+    log.warn('GEMINI_API_KEY 가 없어 검색하지 않습니다');
     throw new MachineGuessUnavailable('지금은 AI로 게임을 찾을 수 없어요. 조금 뒤에 다시 시도해 주세요');
   }
 

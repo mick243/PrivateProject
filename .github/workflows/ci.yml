@@ -1,5 +1,6 @@
-# typecheck → test → 빈 DB 에 마이그레이션 → 실 DB 스모크 → build.
-# 하나라도 빨간불이면 병합 · 배포하지 않습니다.
+# check:   typecheck → test → 빈 DB 에 마이그레이션 → 실 DB 스모크 → build.
+#          하나라도 빨간불이면 병합 · 배포하지 않습니다.
+# release: master 에 push 되고 check 가 통과하면 서버에 깔 배포 묶음(.tgz)을 만들어 Artifacts 에 둡니다 (맨 아래).
 #
 # ─── 왜 이 파일이 여기 있나 (2026-11-20) ─────────────────────────────
 # 예전 ci.yml 은 바깥 저장소(개인 프로젝트/.github)에만 있었습니다. 그 저장소에는 remote 가 없고,
@@ -76,3 +77,84 @@ jobs:
           # 빌드 시점에 굽히는 공개 값. 실제 키가 아니어도 빌드는 됩니다 — 지도는 런타임에 인증합니다.
           NEXT_PUBLIC_NAVER_MAP_KEY_ID: ci-placeholder
           APP_URL: https://ci.invalid
+
+  # ─── CD 1단계 — 배포 묶음 자동 생성 (2026-11-29) ─────────────────────────
+  # master 에 들어온 커밋이 위 check 를 **통과하면** 서버에 깔 묶음(.tgz)을 만들어 Actions 의 Artifacts 에 둔다.
+  # 예전에는 PC 의 Docker 에서 손으로 만들었다(deploy/ncp/build-release.sh). 그래서 "검사를 통과한 커밋" 과
+  # "서버에 깔린 묶음" 사이에 사람 손이 끼었고, 커밋하지 않은 변경이 묶음에 실릴 틈도 있었다.
+  # 이 작업은 **검사를 통과한 그 커밋**만 묶는다. 묶는 규칙(제외 목록 · 비밀 검사 · npm ci · build)은
+  # PC 빌드와 같은 deploy/ncp/package-release.sh 하나를 쓴다.
+  #
+  # 서버에 까는 것(scp · install-release.sh)은 아직 사람이 한다 — 실서버는 1GB 한 대이고, 마이그레이션이
+  # 든 묶음은 설치 전에 DB 를 덤프해야 해서(deploy/README.md) 자동으로 밀어 넣지 않는다.
+  #
+  # 빌드 때 박히는 공개 값은 저장소 **Variables**(비밀이 아님)에서 읽는다:
+  #   Settings → Secrets and variables → Actions → Variables
+  #   APP_URL · NEXT_PUBLIC_NAVER_MAP_KEY_ID · NEXT_PUBLIC_OPERATOR_NAME · NEXT_PUBLIC_CONTACT_EMAIL
+  #   (선택) NEXT_PUBLIC_LEGAL_EFFECTIVE_DATE
+  # 비어 있으면 묶음을 만들지 않고 경고만 남긴다 — 자리표시자가 박힌 묶음이 서버로 가지 않게(build-release.sh 와 같은 규칙).
+  #
+  # 받기:  gh run download <run-id> -n <묶음 이름> -D deploy/ncp/out
+  release:
+    needs: check
+    if: github.event_name == 'push' && github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      APP_URL: ${{ vars.APP_URL }}
+      NEXT_PUBLIC_NAVER_MAP_KEY_ID: ${{ vars.NEXT_PUBLIC_NAVER_MAP_KEY_ID }}
+      NEXT_PUBLIC_OPERATOR_NAME: ${{ vars.NEXT_PUBLIC_OPERATOR_NAME }}
+      NEXT_PUBLIC_CONTACT_EMAIL: ${{ vars.NEXT_PUBLIC_CONTACT_EMAIL }}
+      NEXT_PUBLIC_LEGAL_EFFECTIVE_DATE: ${{ vars.NEXT_PUBLIC_LEGAL_EFFECTIVE_DATE }}
+      DB_FALLBACK: 'off'
+      NEXT_TELEMETRY_DISABLED: '1'
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: 빌드 값 확인
+        id: vars
+        run: |
+          missing=""
+          for k in APP_URL NEXT_PUBLIC_NAVER_MAP_KEY_ID NEXT_PUBLIC_OPERATOR_NAME NEXT_PUBLIC_CONTACT_EMAIL; do
+            [ -n "${!k}" ] || missing="$missing $k"
+          done
+          if [ -n "$missing" ]; then
+            echo "::warning title=배포 묶음을 만들지 않았어요::저장소 Variables 가 비어 있어요:$missing (Settings → Secrets and variables → Actions → Variables)"
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: 묶음 만들기
+        id: pack
+        if: steps.vars.outputs.ready == 'true'
+        run: |
+          rev="${GITHUB_SHA::7}"
+          name="release-$(TZ=Asia/Seoul date +%Y%m%d-%H%M)-$rev.tgz"
+          bash deploy/ncp/package-release.sh "$PWD" "$RUNNER_TEMP/app" "$RUNNER_TEMP/out" "$name" "$rev"
+          (cd "$RUNNER_TEMP/out" && sha256sum "$name" > "$name.sha256")
+          echo "name=$name" >> "$GITHUB_OUTPUT"
+          {
+            echo "### 배포 묶음 \`$name\`"
+            echo ""
+            echo "- 커밋: \`$GITHUB_SHA\`"
+            echo "- 크기: $(du -h "$RUNNER_TEMP/out/$name" | cut -f1) · sha256: \`$(cut -d' ' -f1 "$RUNNER_TEMP/out/$name.sha256")\`"
+            echo "- 받기: \`gh run download $GITHUB_RUN_ID -n $name -D deploy/ncp/out\`"
+            echo "- 깔기: \`scp deploy/ncp/out/$name root@<공인IP>:/root/\` → 서버에서 \`sudo bash install-release.sh $name\`"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@v4
+        if: steps.vars.outputs.ready == 'true'
+        with:
+          name: ${{ steps.pack.outputs.name }}
+          path: |
+            ${{ runner.temp }}/out/*.tgz
+            ${{ runner.temp }}/out/*.sha256
+          retention-days: 30
+          # 이미 gzip 이라 다시 압축하지 않는다
+          compression-level: 0

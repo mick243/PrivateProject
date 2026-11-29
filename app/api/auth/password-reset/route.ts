@@ -9,6 +9,9 @@ import {
   requestPasswordReset,
 } from '@/lib/password-reset';
 import { resetRequestSchema } from '@/lib/password-reset-schema';
+import { logger } from '@/lib/log';
+
+const log = logger('password-reset');
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -63,9 +66,9 @@ async function onPost(request: Request) {
     try {
       const outcome = await requestPasswordReset(identifier, origin);
       // 누구에게 보냈는지(주소 · 아이디)는 남기지 않습니다 — 결과 종류만.
-      if (outcome === 'send-failed') console.error('[password-reset] 메일을 보내지 못했습니다');
+      if (outcome === 'send-failed') log.error('메일을 보내지 못했습니다');
     } catch (err) {
-      console.error('[password-reset] 요청 처리 실패 —', err instanceof Error ? err.message : err);
+      log.error('요청 처리 실패', { err });
     }
   });
 

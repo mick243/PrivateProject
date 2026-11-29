@@ -36,6 +36,9 @@ import {
 } from '@/lib/gemini';
 import { placesInAnswer, type ChatPlace, type ChatSource } from '@/lib/chat-types';
 import { chatInputSchema } from '@/lib/validation';
+import { logger } from '@/lib/log';
+
+const log = logger('chat');
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -276,7 +279,7 @@ async function runCalls(calls: FunctionCall[], ctx: ChatToolContext): Promise<Pa
       } catch (e) {
         // 도구 하나가 죽었다고 대화까지 끊지는 않습니다. 실패를 모델에게
         // 알려서 다른 도구로 돌아가거나 "못 찾았다" 고 답하게 둡니다.
-        console.error('[chat] tool', call.name, e);
+        log.error('도구 실행 실패', { tool: call.name, err: e });
         output = { error: '조회에 실패했습니다' };
       }
     }
@@ -319,7 +322,7 @@ async function onPost(request: Request) {
   // 키 없이도 앱의 본체는 그대로 돌아갑니다.
   const ai = geminiClient();
   if (!ai) {
-    if (!isDev) console.error('[chat] GEMINI_API_KEY 가 설정되지 않았습니다');
+    if (!isDev) log.error('GEMINI_API_KEY 가 설정되지 않았습니다');
     return unavailable(
       isDev
         ? "챗봇이 아직 연결되지 않았어요 (.env.local 에 GEMINI_API_KEY 를 넣어 주세요). 오락실 찾기는 키 없이도 돼요 — '오락실 찾아줘' 라고 해 보세요."
@@ -340,7 +343,7 @@ async function onPost(request: Request) {
   }
   const all = await consume('chat:global', CHAT_DAILY_LIMIT_GLOBAL, DAY_MS);
   if (!all.allowed) {
-    console.warn(`[chat] 전체 일일 한도 ${all.limit} 도달 — ${retryAfterLabel(all.retryAfterMs)} 뒤 해제`);
+    log.warn('전체 일일 한도 도달', { limit: all.limit, retryAfter: retryAfterLabel(all.retryAfterMs) });
     return unavailable(
       "오늘은 질문이 많아 챗봇이 잠깐 쉬고 있어요. 자유 질문은 내일 다시 열리고, '오락실 찾아줘' 는 지금도 돼요.",
       all.retryAfterMs,
@@ -360,7 +363,7 @@ async function onPost(request: Request) {
       .join(', ');
     system = buildSystem(rhythmGames);
   } catch (e) {
-    console.error('[chat] machines', e);
+    log.error('기종 목록을 읽지 못함', { err: e });
     return fail(500, ANSWER_FAILED);
   }
 
@@ -437,11 +440,18 @@ async function onPost(request: Request) {
     }
 
     // 요청 하나가 쓴 토큰 — 비용과 상한이 맞는지 운영에서 보는 값입니다 (본문은 남기지 않습니다).
-    console.info(
-      `[chat] 토큰 입력 ${usage.prompt} · 출력 ${usage.output} · 생각 ${usage.thoughts} · 도구 ${usage.toolUse}` +
-        ` · 합 ${usage.total} (${response?.modelVersion ?? model} ${usage.calls}번 · 도구 결과 ${toolChars}자 · 대화 ${history.turns.length}턴` +
-        `${history.dropped ? ` · 앞 ${history.dropped}턴 생략` : ''})`,
-    );
+    log.info('토큰 사용', {
+      prompt: usage.prompt,
+      output: usage.output,
+      thoughts: usage.thoughts,
+      toolUse: usage.toolUse,
+      total: usage.total,
+      model: response?.modelVersion ?? model,
+      calls: usage.calls,
+      toolChars,
+      turns: history.turns.length,
+      droppedTurns: history.dropped || undefined,
+    });
 
     if (!response) return fail(500, ANSWER_FAILED);
 
@@ -473,18 +483,18 @@ async function onPost(request: Request) {
       case 'credit':
       case 'model':
         // 사용자가 고칠 수 없는 원인입니다 — 무엇을 고칠지는 로그에만 남깁니다.
-        console.error(`[chat] ${describeGeminiFailure(kind, model)}`, detail);
+        log.error(describeGeminiFailure(kind, model), { detail });
         return fail(502, CANNOT_ANSWER);
       case 'rate':
         return tooMany('지금 질문이 몰려 있어요. 조금 뒤에 다시 시도해 주세요');
       case 'timeout':
-        console.error(`[chat] ${describeGeminiFailure(kind, model)}`, detail);
+        log.error(describeGeminiFailure(kind, model), { detail });
         return fail(504, '답이 너무 오래 걸려서 멈췄어요. 질문을 짧게 줄여 다시 물어봐 주세요');
       case 'network':
-        console.error(`[chat] ${describeGeminiFailure(kind, model)}`, detail);
+        log.error(describeGeminiFailure(kind, model), { detail });
         return fail(504, '연결이 잠깐 끊겼어요. 다시 시도해 주세요');
       default:
-        console.error('[chat]', e);
+        log.error('답을 만들지 못함', { err: e });
         return fail(500, ANSWER_FAILED);
     }
   }

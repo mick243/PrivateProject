@@ -12,6 +12,7 @@
 | 빌드 | **PC 의 Docker(리눅스 컨테이너)** 에서. 서버에서는 하지 않습니다 — `next build` 가 3.2GB 를 씁니다 |
 | 첫 설치 | `bootstrap.sh`(한 번) → `install-release.sh` → 데이터 채우기 |
 | 이후 배포 | PC 에서 `build-release.sh` → 올리기 → 서버에서 `install-release.sh` (약 15초 끊김) |
+| 묶음 자동 생성 (CI) | GitHub master 에 들어온 커밋이 검사를 통과하면 Actions 가 같은 묶음을 만들어 둠 → §6 「CI 가 만든 묶음」 |
 | 감시 (선택) | 서버 안 수집기가 Grafana Cloud(무료)로 지표를 보냄 → 그래프 · 알림은 Grafana Cloud 에서 — §9 |
 
 **2026-09-29 리허설 결과** — 메모리 1GB · CPU 1개로 묶은 Ubuntu 24.04 + systemd 컨테이너에서 처음부터 끝까지 돌렸습니다.
@@ -163,6 +164,26 @@ scp deploy/ncp/out/release-<새것>.tgz root@$IP:/root/
 tar -xzOf /root/release-<새것>.tgz ./deploy/ncp/install-release.sh > install-release.sh   # 스크립트도 새 판으로
 sudo bash install-release.sh /root/release-<새것>.tgz
 ```
+
+### CI 가 만든 묶음 (2026-11-29)
+
+GitHub `master` 에 커밋이 들어오고 CI 의 `check`(타입 · 테스트 · 마이그레이션 · 스모크 · 빌드)가 통과하면, `release` 작업이
+**그 커밋으로** 같은 묶음을 만들어 Actions 의 Artifacts 에 30일 둡니다 (`.github/workflows/ci.yml`). PC 의 Docker 가 필요 없고,
+커밋하지 않은 변경이 실릴 수 없습니다. 묶는 규칙은 PC 빌드와 같은 `deploy/ncp/package-release.sh` 하나입니다.
+
+```bash
+# PC — 최근 master 실행에서 묶음 받기 (run 페이지 요약에 이름 · sha256 · 명령이 그대로 찍힙니다)
+gh run list --workflow ci --branch master --limit 3
+gh run download <run-id> -n release-<시각>-<커밋>.tgz -D deploy/ncp/out
+(cd deploy/ncp/out && sha256sum -c release-<시각>-<커밋>.tgz.sha256)
+# 그다음은 위와 같이 scp → install-release.sh
+```
+
+- **처음 한 번**: 저장소 Settings → Secrets and variables → Actions → **Variables** 에 `APP_URL` · `NEXT_PUBLIC_NAVER_MAP_KEY_ID` ·
+  `NEXT_PUBLIC_OPERATOR_NAME` · `NEXT_PUBLIC_CONTACT_EMAIL` 를 넣습니다(build.env 와 같은 값 · 전부 공개되는 값). 비어 있으면
+  묶음을 만들지 않고 실행 화면에 경고만 남깁니다 — 약관에 자리표시자가 박힌 묶음이 나가지 않게.
+- 묶음 이름의 커밋은 **GitHub 저장소(PrivateProject)의 커밋**입니다. PC 의 `build-release.sh` 는 바깥 저장소 커밋을 붙이므로 둘은 다른 값입니다.
+- 서버에 까는 것은 여전히 사람이 합니다 — 마이그레이션이 든 묶음은 설치 전 덤프가 필요하고 실서버가 1GB 한 대라 자동으로 밀어 넣지 않습니다.
 
 - **묶음 정리**: 설치가 끝나면 `/root` 에 올린 묶음은 지워지고, `/srv/arcade-finder/releases/` 에 지금 판과 그 전에 설치한 판
   2개만 남습니다. 2026-10-06 전 판의 스크립트는 `/root` 원본을 남겼고, 그게 `releases/` 의 묶음과 하드링크라서 `releases/` 를

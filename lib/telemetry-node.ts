@@ -2,6 +2,9 @@ import { monitorEventLoopDelay } from 'node:perf_hooks';
 import { NodeTracerProvider, type ReadableSpan, type SpanProcessor } from '@opentelemetry/sdk-trace-node';
 import { promMetrics } from './prometheus';
 import { recordHttp, startReporter } from './telemetry';
+import { logger } from './log';
+
+const log = logger('telemetry');
 
 /**
  * Next.js 가 내장으로 내보내는 OpenTelemetry 스팬을 받아 라우트별 요청 지표로 바꾼다.
@@ -89,6 +92,6 @@ export function startTelemetry(): boolean {
     pulse && `Pulse → ${process.env.PULSE_API_URL} (agent ${process.env.PULSE_AGENT_ID ?? 'arcade-finder'}) · 이벤트 루프 감시 ${LOOP_RESOLUTION_MS}ms`,
     prometheus && 'Prometheus → GET /api/metrics',
   ].filter(Boolean);
-  console.log(`[telemetry] 계측 시작 — ${sinks.join(' · ')}`);
+  log.info('계측 시작', { sinks });
   return true;
 }

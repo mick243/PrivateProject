@@ -16,6 +16,8 @@
 | 백업 | `deploy/backup.sh` (systemd timer 가 매일 04:00) |
 | 복구 | §4 |
 | 상태 | `curl -s localhost:3000/api/health` · `journalctl -u arcade-finder -f` |
+| 한 요청의 로그 (요청 ID 로) | `journalctl -u arcade-finder -o cat \| grep '^{' \| jq -c 'select(.requestId=="<ID>")'` — §2-2 |
+| 배포 묶음 받기 (CI 가 만든 것) | `gh run download <run-id> -n <묶음 이름> -D deploy/ncp/out` — `deploy/ncp/README.md` |
 
 **절대 하지 말 것**: 운영 `.env` 가 있는 디렉터리에서 `npm run db:init` / `db:reset`. 테이블을
 DROP 합니다. 개발 DB 를 그렇게 한 번 날렸습니다(2026-08-24).
@@ -152,6 +154,31 @@ journalctl -u arcade-finder -f             # "교체 끝" 줄이 나오면 끝
 - **배포 직전 덤프**: 적용할 마이그레이션이 있을 때만 `/var/backups/arcade-finder/pre-deploy-<묶음>-<시각>.dump` 로 뜹니다(최근 3개). 매일 백업(`db-*.dump`, 7일)과 따로입니다.
 - **하지 말 것**: 적용된 마이그레이션 파일을 고치기(주석 포함) · `prisma migrate dev` / `migrate reset` · `db:init` / `db:reset` · 기준점 없는 DB 에 `SKIP_MIGRATE=1` 로 우회하기(서비스가 뜨지 않은 채 끝납니다).
 - 운영 DB 상태를 재는 명령(읽기만): `sudo -u arcade -H npx prisma migrate status` · `psql -c "SELECT count(*), max(migration_name), count(*) FILTER (WHERE finished_at IS NULL) FROM _prisma_migrations"`
+
+## 2-2. 로그 읽기 — 요청 ID 로 (2026-11-29)
+
+운영(`NODE_ENV=production`)의 서버 로그는 **한 줄에 JSON 하나**입니다 (`lib/log.ts`).
+
+```json
+{"ts":"2026-11-29T13:02:11.204Z","level":"error","scope":"api","msg":"처리하지 못한 예외","requestId":"3f1c…","method":"POST","path":"/api/posts","err":{"name":"Error","message":"…","stack":"…"}}
+{"ts":"2026-11-29T13:02:11.205Z","level":"error","scope":"access","msg":"요청","requestId":"3f1c…","method":"POST","path":"/api/posts","status":500,"ms":38}
+```
+
+- **요청 ID** 는 `/api/*` 응답의 `x-request-id` 헤더와 500 본문의 `requestId` 에 있습니다. 사용자가 "오류가 났어요" 하면 그 번호를 받아 아래처럼 그 요청의 로그만 뽑습니다.
+- `scope` 는 찍은 곳(`api` · `access` · `chat` · `mail` · `prisma` …), `access` 는 요청마다 한 줄(상태 · 걸린 ms). 1초 넘게 걸린 요청은 `warn` 의 `느린 요청` 입니다. `/api/health` · `/api/metrics` 는 기록하지 않습니다.
+- 비밀처럼 보이는 키(password · token · secret · authorization · cookie · apiKey)는 값이 `[가림]` 으로 찍히고, 경로에 쿼리(검색어 등)는 남기지 않습니다.
+
+```bash
+ID=3f1c…
+journalctl -u arcade-finder -o cat --since today | grep '^{' | jq -c "select(.requestId==\"$ID\")"   # 한 요청
+journalctl -u arcade-finder -o cat --since -1h  | grep '^{' | jq -c 'select(.level=="error")'         # 최근 1시간 오류
+journalctl -u arcade-finder -o cat --since -1h  | grep '^{' | jq -r 'select(.scope=="access") | "\(.ms)\t\(.status)\t\(.method) \(.path)"' | sort -rn | head   # 느린 요청
+```
+
+| 환경변수 | 기본 | 뜻 |
+|---|---|---|
+| `LOG_LEVEL` | 운영 `info` · 개발 `warn` | 이보다 낮은 수준은 찍지 않음 (`debug` · `info` · `warn` · `error`). 개발은 Next 가 요청 줄을 이미 찍어 `info`(요청 기록)를 숨김 |
+| `LOG_FORMAT` | 운영 `json` · 개발 `pretty` | 개발에서도 JSON 으로 보려면 `json` |
 
 ## 3. 백업
 

@@ -1,0 +1,3697 @@
+{
+ "_comment": "사운드 볼텍스 곡 · 채보 레벨 — 2026-11-26 사용자가 찍어 준 게임 화면(장르 POPS&アニメ · 東方アレンジ) 351장에서 곡명 줄과 레벨 줄만 읽은 것. 아티스트 줄은 읽지 않음. levels 는 화면에 보인 값 그대로(소수 포함)이고, DB 에는 scripts/import-sdvx-screenshots.ts 가 소수를 내려서(18.2 → 18) 넣는다. title 은 arcade-songs.zetaraku.dev 의 표기와 맞춘 것(source=arcade-songs)이고 shownAs 는 화면 글씨를 내가 달리 읽었던 표기. 곡 351개 중 340곡은 arcade-songs 와 레벨이 소수까지 일치함을 확인했다.",
+ "capturedAt": "2026-11-26",
+ "songs": [
+  {
+   "n": 1,
+   "title": "かくれんぼ (胡桃のあ Cover)",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "3",
+    "ADV": "11",
+    "EXH": "14",
+    "MXM": "17"
+   }
+  },
+  {
+   "n": 2,
+   "title": "Growing Up／アニメ「この素晴らしい世界に祝福を！３」より",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "3",
+    "ADV": "10",
+    "EXH": "14",
+    "MXM": "17"
+   }
+  },
+  {
+   "n": 3,
+   "title": "ヒトガタ",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "1",
+    "ADV": "10",
+    "EXH": "14",
+    "MXM": "17"
+   }
+  },
+  {
+   "n": 4,
+   "title": "Oblivious Eutopia",
+   "source": "screenshot",
+   "levels": {
+    "NOV": "6",
+    "ADV": "13",
+    "EXH": "16",
+    "MXM": "18.2"
+   }
+  },
+  {
+   "n": 5,
+   "title": "現想",
+   "source": "screenshot",
+   "levels": {
+    "NOV": "6",
+    "ADV": "13",
+    "EXH": "16",
+    "MXM": "18.8"
+   }
+  },
+  {
+   "n": 6,
+   "title": "創造キーエデン",
+   "source": "screenshot",
+   "levels": {
+    "NOV": "6",
+    "ADV": "13",
+    "EXH": "16",
+    "MXM": "18.6"
+   }
+  },
+  {
+   "n": 7,
+   "title": "All the Deities",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "6",
+    "ADV": "13",
+    "EXH": "16",
+    "MXM": "18.6"
+   }
+  },
+  {
+   "n": 8,
+   "title": "Forgotten faith",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "6",
+    "ADV": "13",
+    "EXH": "16",
+    "MXM": "18.4"
+   }
+  },
+  {
+   "n": 9,
+   "title": "Rebellion from the Dark Side",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "7",
+    "ADV": "14",
+    "EXH": "17",
+    "MXM": "19.2"
+   }
+  },
+  {
+   "n": 10,
+   "title": "Faith of Frenzy",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "6",
+    "ADV": "13",
+    "EXH": "16",
+    "MXM": "18.5"
+   }
+  },
+  {
+   "n": 11,
+   "title": "モノノケ狂想曲",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "6",
+    "ADV": "13",
+    "EXH": "16",
+    "MXM": "18.6"
+   }
+  },
+  {
+   "n": 12,
+   "title": "Little Prana",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "5",
+    "ADV": "13",
+    "EXH": "16",
+    "MXM": "18.2"
+   }
+  },
+  {
+   "n": 13,
+   "title": "稲田姫様に叱られちゃいました＃ ～ Romantic Shortfall",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "6",
+    "ADV": "13",
+    "EXH": "16",
+    "MXM": "18.5"
+   }
+  },
+  {
+   "n": 14,
+   "title": "Celestial Conquest",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "7",
+    "ADV": "14",
+    "EXH": "17",
+    "MXM": "19.5"
+   }
+  },
+  {
+   "n": 15,
+   "title": "Necromantic",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "3",
+    "ADV": "9",
+    "EXH": "14",
+    "MXM": "17"
+   }
+  },
+  {
+   "n": 16,
+   "title": "ハートインワンダーランド",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "5",
+    "ADV": "12",
+    "EXH": "15",
+    "MXM": "17.5"
+   }
+  },
+  {
+   "n": 17,
+   "title": "Help me, ERINNNNNN!!",
+   "shownAs": "Help me, ERINNNNNNN!!",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "5",
+    "ADV": "12",
+    "EXH": "15",
+    "MXM": "18.4"
+   }
+  },
+  {
+   "n": 18,
+   "title": "ンポロロッカ",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "5",
+    "ADV": "12",
+    "EXH": "15",
+    "MXM": "17"
+   }
+  },
+  {
+   "n": 19,
+   "title": "FLOOD_FLOOR",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "6",
+    "ADV": "12",
+    "EXH": "15",
+    "MXM": "18.3"
+   }
+  },
+  {
+   "n": 20,
+   "title": "落赤",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "4",
+    "ADV": "11",
+    "EXH": "14",
+    "MXM": "17"
+   }
+  },
+  {
+   "n": 21,
+   "title": "東風に鳴き翠嵐を想う",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "5",
+    "ADV": "12",
+    "EXH": "15",
+    "MXM": "18.5"
+   }
+  },
+  {
+   "n": 22,
+   "title": "Breath of Faith",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "4",
+    "ADV": "11",
+    "EXH": "14",
+    "MXM": "17"
+   }
+  },
+  {
+   "n": 23,
+   "title": "幻想プロミネンス",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "5",
+    "ADV": "12",
+    "EXH": "15",
+    "MXM": "18.2"
+   }
+  },
+  {
+   "n": 24,
+   "title": "Misfortune Crawler",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "6",
+    "ADV": "13",
+    "EXH": "16",
+    "MXM": "18.4"
+   }
+  },
+  {
+   "n": 25,
+   "title": "千歳に泡影",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "3",
+    "ADV": "11",
+    "EXH": "14",
+    "MXM": "17"
+   }
+  },
+  {
+   "n": 26,
+   "title": "Lost Gear Syndrome",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "6",
+    "ADV": "13",
+    "EXH": "16",
+    "MXM": "18.1"
+   }
+  },
+  {
+   "n": 27,
+   "title": "残像ニ繋ガレタ追憶ノHIDEAWAY",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "3",
+    "ADV": "11",
+    "EXH": "14",
+    "MXM": "17"
+   }
+  },
+  {
+   "n": 28,
+   "title": "SUPER HEROINE!!",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "3",
+    "ADV": "12",
+    "EXH": "15",
+    "MXM": "17"
+   }
+  },
+  {
+   "n": 29,
+   "title": "弾幕信仰",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "5",
+    "ADV": "13",
+    "EXH": "16",
+    "MXM": "18.3"
+   }
+  },
+  {
+   "n": 30,
+   "title": "閉塞的フレーション",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "4",
+    "ADV": "12",
+    "EXH": "15",
+    "MXM": "18.1"
+   }
+  },
+  {
+   "n": 31,
+   "title": "無意識レクイエム (cosmobsp rmx)",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "6",
+    "ADV": "14",
+    "EXH": "16",
+    "MXM": "19.1"
+   }
+  },
+  {
+   "n": 32,
+   "title": "マツヨイナイトバグ",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "5",
+    "ADV": "13",
+    "EXH": "16",
+    "MXM": "18.1"
+   }
+  },
+  {
+   "n": 33,
+   "title": "無意識レクイエム",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "4",
+    "ADV": "12",
+    "EXH": "15",
+    "MXM": "17"
+   }
+  },
+  {
+   "n": 34,
+   "title": "Lost Emotion feat. nomico",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "3",
+    "ADV": "11",
+    "EXH": "14",
+    "MXM": "17"
+   }
+  },
+  {
+   "n": 35,
+   "title": "スカーレット警察のゲットーパトロール24時",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "4",
+    "ADV": "11",
+    "EXH": "15",
+    "MXM": "18.4"
+   }
+  },
+  {
+   "n": 36,
+   "title": "天弓天華オトハナビ",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "5",
+    "ADV": "12",
+    "EXH": "16",
+    "MXM": "18.1"
+   }
+  },
+  {
+   "n": 37,
+   "title": "デンデラパーティーナイト",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "5",
+    "ADV": "11",
+    "EXH": "15",
+    "MXM": "17"
+   }
+  },
+  {
+   "n": 38,
+   "title": "LUCKY CAT",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "3",
+    "ADV": "11",
+    "EXH": "14",
+    "MXM": "17"
+   }
+  },
+  {
+   "n": 39,
+   "title": "PRESERVED VAMPIRE",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "5",
+    "ADV": "12",
+    "EXH": "15",
+    "MXM": "17"
+   }
+  },
+  {
+   "n": 40,
+   "title": "Love Love Scarlet",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "4",
+    "ADV": "11",
+    "EXH": "14",
+    "MXM": "17"
+   }
+  },
+  {
+   "n": 41,
+   "title": "Empty Backdoor",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "4",
+    "ADV": "11",
+    "EXH": "14",
+    "MXM": "17.5"
+   }
+  },
+  {
+   "n": 42,
+   "title": "驪駒早鬼は馬並み☆プロテイン",
+   "shownAs": "驫駒早鬼は馬並み☆プロテイン",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "4",
+    "ADV": "11",
+    "EXH": "14",
+    "MXM": "17"
+   }
+  },
+  {
+   "n": 43,
+   "title": "限界突破リザレクション",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "6",
+    "ADV": "13",
+    "EXH": "16",
+    "MXM": "18.1"
+   }
+  },
+  {
+   "n": 44,
+   "title": "Jailbreaker",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "5",
+    "ADV": "12",
+    "EXH": "15",
+    "MXM": "17.5"
+   }
+  },
+  {
+   "n": 45,
+   "title": "BEAT MAGIC",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "3",
+    "ADV": "10",
+    "EXH": "13",
+    "MXM": "16"
+   }
+  },
+  {
+   "n": 46,
+   "title": "イヤホンロマンス",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "3",
+    "ADV": "12",
+    "EXH": "14",
+    "MXM": "16"
+   }
+  },
+  {
+   "n": 47,
+   "title": "Over the Border",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "2",
+    "ADV": "10",
+    "EXH": "13",
+    "MXM": "16"
+   }
+  },
+  {
+   "n": 48,
+   "title": "キャプテン・マリンのケツアンカー",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "4",
+    "ADV": "11",
+    "EXH": "14",
+    "MXM": "17"
+   }
+  },
+  {
+   "n": 49,
+   "title": "シアワセうさぎ・ぺこみこマリン",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "2",
+    "ADV": "9",
+    "EXH": "13",
+    "MXM": "16"
+   }
+  },
+  {
+   "n": 50,
+   "title": "Help me, ERINNNNNN!! #幻想郷ホロイズムver.",
+   "shownAs": "Help me, ERINNNNNNN!! #幻想郷ホロイズムver.",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "5",
+    "ADV": "12",
+    "EXH": "15",
+    "MXM": "17"
+   }
+  },
+  {
+   "n": 51,
+   "title": "ホイホイ☆幻想ホロイズム",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "5",
+    "ADV": "12",
+    "EXH": "15",
+    "MXM": "18.1"
+   }
+  },
+  {
+   "n": 52,
+   "title": "穢れなきユーフォリア",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "4",
+    "ADV": "10",
+    "EXH": "15",
+    "MXM": "17"
+   }
+  },
+  {
+   "n": 53,
+   "title": "トランスダンスアナーキー",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "5",
+    "ADV": "11",
+    "EXH": "15",
+    "MXM": "17"
+   }
+  },
+  {
+   "n": 54,
+   "title": "緋色月下、狂咲ノ絶 (nayuta 2017 ver)",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "4",
+    "ADV": "11",
+    "EXH": "15",
+    "MXM": "18.6"
+   }
+  },
+  {
+   "n": 55,
+   "title": "不可測的メトロポリス",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "3",
+    "ADV": "9",
+    "EXH": "13",
+    "MXM": "16"
+   }
+  },
+  {
+   "n": 56,
+   "title": "門門しましょ",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "4",
+    "ADV": "10",
+    "EXH": "14",
+    "MXM": "17"
+   }
+  },
+  {
+   "n": 57,
+   "title": "WARNING×WARNING×WARNING",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "3",
+    "ADV": "10",
+    "EXH": "14",
+    "MXM": "18.2"
+   }
+  },
+  {
+   "n": 58,
+   "title": "悪戯センセーション",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "6",
+    "ADV": "12",
+    "EXH": "14",
+    "MXM": "17"
+   }
+  },
+  {
+   "n": 59,
+   "title": "ΩBIRD",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "6",
+    "ADV": "12",
+    "EXH": "15",
+    "MXM": "17"
+   }
+  },
+  {
+   "n": 60,
+   "title": "Get over!!",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "3",
+    "ADV": "10",
+    "EXH": "13",
+    "MXM": "16"
+   }
+  },
+  {
+   "n": 61,
+   "title": "Sweetest Paranoia",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "4",
+    "ADV": "10",
+    "EXH": "14",
+    "MXM": "16"
+   }
+  },
+  {
+   "n": 62,
+   "title": "諏訪大信仰",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "6",
+    "ADV": "12",
+    "EXH": "15",
+    "MXM": "18.1"
+   }
+  },
+  {
+   "n": 63,
+   "title": "DESIRE",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "6",
+    "ADV": "11",
+    "EXH": "14",
+    "MXM": "17"
+   }
+  },
+  {
+   "n": 64,
+   "title": "Little Big Princess(DJ katsu EDIT)",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "4",
+    "ADV": "9",
+    "EXH": "13",
+    "MXM": "16"
+   }
+  },
+  {
+   "n": 65,
+   "title": "Addicted Moon",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "4",
+    "ADV": "10",
+    "EXH": "13",
+    "MXM": "16"
+   }
+  },
+  {
+   "n": 66,
+   "title": "ARROW RAIN feat. ayame",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "6",
+    "ADV": "13",
+    "EXH": "16",
+    "MXM": "18.6"
+   }
+  },
+  {
+   "n": 67,
+   "title": "Colors",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "4",
+    "ADV": "10",
+    "EXH": "14",
+    "MXM": "16"
+   }
+  },
+  {
+   "n": 68,
+   "title": "Colorless feat.ももかみ",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "5",
+    "ADV": "12",
+    "EXH": "14",
+    "MXM": "17.5"
+   }
+  },
+  {
+   "n": 69,
+   "title": "クレイジークレイジーダンサーズ",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "6",
+    "ADV": "12",
+    "EXH": "15",
+    "MXM": "17"
+   }
+  },
+  {
+   "n": 70,
+   "title": "全力ハッピーライフ",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "5",
+    "ADV": "11",
+    "EXH": "14",
+    "MXM": "17"
+   }
+  },
+  {
+   "n": 71,
+   "title": "Together Going My Way",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "4",
+    "ADV": "10",
+    "EXH": "13",
+    "MXM": "16"
+   }
+  },
+  {
+   "n": 72,
+   "title": "抜刀",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "4",
+    "ADV": "11",
+    "EXH": "14",
+    "MXM": "16"
+   }
+  },
+  {
+   "n": 73,
+   "title": "Princess Lily",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "5",
+    "ADV": "11",
+    "EXH": "15",
+    "MXM": "17.5"
+   }
+  },
+  {
+   "n": 74,
+   "title": "真夏の蜜と唇 fm. 希望の星は青霄に昇る",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "5",
+    "ADV": "12",
+    "EXH": "15",
+    "MXM": "17"
+   }
+  },
+  {
+   "n": 75,
+   "title": "迷夢ソウル",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "5",
+    "ADV": "10",
+    "EXH": "13",
+    "MXM": "16"
+   }
+  },
+  {
+   "n": 76,
+   "title": "零次元エクスプレス",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "5",
+    "ADV": "11",
+    "EXH": "14",
+    "MXM": "17"
+   }
+  },
+  {
+   "n": 77,
+   "title": "Invisible Bullets",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "5",
+    "ADV": "12",
+    "EXH": "15",
+    "MXM": "17"
+   }
+  },
+  {
+   "n": 78,
+   "title": "Venomous Firefly",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "6",
+    "ADV": "13",
+    "EXH": "16",
+    "MXM": "18.9"
+   }
+  },
+  {
+   "n": 79,
+   "title": "Tic Exe",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "5",
+    "ADV": "11",
+    "EXH": "14",
+    "MXM": "17"
+   }
+  },
+  {
+   "n": 80,
+   "title": "Night Rockin' Bird",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "5",
+    "ADV": "12",
+    "EXH": "14",
+    "MXM": "18.1"
+   }
+  },
+  {
+   "n": 81,
+   "title": "Nostalgic Blood of the Strife",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "6",
+    "ADV": "13",
+    "EXH": "16",
+    "MXM": "18.5"
+   }
+  },
+  {
+   "n": 82,
+   "title": "Princess K",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "4",
+    "ADV": "10",
+    "EXH": "13",
+    "MXM": "16"
+   }
+  },
+  {
+   "n": 83,
+   "title": "マイネ・クライネ・ナハトムジーク",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "4",
+    "ADV": "10",
+    "EXH": "13",
+    "MXM": "16"
+   }
+  },
+  {
+   "n": 84,
+   "title": "4NT1 D34D",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "4",
+    "ADV": "9",
+    "EXH": "13",
+    "MXM": "16"
+   }
+  },
+  {
+   "n": 85,
+   "title": "Breakin' Asia",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "6",
+    "ADV": "13",
+    "EXH": "16",
+    "MXM": "18.0"
+   }
+  },
+  {
+   "n": 86,
+   "title": "蓬莱フェスティボー",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "5",
+    "ADV": "11",
+    "EXH": "15",
+    "MXM": "17.5"
+   }
+  },
+  {
+   "n": 87,
+   "title": "Lunatic Sprinter",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "6",
+    "ADV": "12",
+    "EXH": "15",
+    "MXM": "18.3"
+   }
+  },
+  {
+   "n": 88,
+   "title": "灼熱のBlazin' Beat",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "4",
+    "ADV": "10",
+    "EXH": "13",
+    "MXM": "16"
+   }
+  },
+  {
+   "n": 89,
+   "title": "Burning Spark!",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "5",
+    "ADV": "11",
+    "EXH": "13",
+    "MXM": "16"
+   }
+  },
+  {
+   "n": 90,
+   "title": "Black night",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "6",
+    "ADV": "13",
+    "EXH": "15",
+    "MXM": "18.0"
+   }
+  },
+  {
+   "n": 91,
+   "title": "Liévre -blanche-",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "5",
+    "ADV": "12",
+    "EXH": "14",
+    "MXM": "17"
+   }
+  },
+  {
+   "n": 92,
+   "title": "Invisible Full Moon 古屋直雪 remix",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "4",
+    "ADV": "10",
+    "EXH": "13",
+    "MXM": "16"
+   }
+  },
+  {
+   "n": 93,
+   "title": "Victim of Nights",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "6",
+    "ADV": "12",
+    "EXH": "15",
+    "MXM": "18.1"
+   }
+  },
+  {
+   "n": 94,
+   "title": "少女綺想曲 -G.X.N. Remix-",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "5",
+    "ADV": "12",
+    "EXH": "14",
+    "MXM": "17"
+   }
+  },
+  {
+   "n": 95,
+   "title": "Mysterious Nights",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "4",
+    "ADV": "9",
+    "EXH": "13",
+    "MXM": "16"
+   }
+  },
+  {
+   "n": 96,
+   "title": "KIMIDORI Streak!!",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "6",
+    "ADV": "12",
+    "EXH": "15",
+    "MXM": "18.0"
+   }
+  },
+  {
+   "n": 97,
+   "title": "Secret Traveler -MeniRemix-",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "5",
+    "ADV": "10",
+    "EXH": "14",
+    "MXM": "17"
+   }
+  },
+  {
+   "n": 98,
+   "title": "プレインエイジア(MRM REMIX)",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "6",
+    "ADV": "12",
+    "EXH": "14",
+    "MXM": "17.5"
+   }
+  },
+  {
+   "n": 99,
+   "title": "ILL-STARRED Diver",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "5",
+    "ADV": "11",
+    "EXH": "13",
+    "MXM": "17"
+   }
+  },
+  {
+   "n": 100,
+   "title": "煙",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "5",
+    "ADV": "12",
+    "EXH": "14",
+    "MXM": "17.5"
+   }
+  },
+  {
+   "n": 101,
+   "title": "誰が為に兎は舞う＝狂速狂騒曲＝",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "6",
+    "ADV": "13",
+    "EXH": "16",
+    "MXM": "18.2"
+   }
+  },
+  {
+   "n": 102,
+   "title": "アワデコノヨヲ",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "5",
+    "ADV": "12",
+    "EXH": "15",
+    "MXM": "17"
+   }
+  },
+  {
+   "n": 103,
+   "title": "disordered asia",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "4",
+    "ADV": "10",
+    "EXH": "13",
+    "MXM": "16"
+   }
+  },
+  {
+   "n": 104,
+   "title": "Two of Us",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "4",
+    "ADV": "8",
+    "EXH": "12",
+    "MXM": "16"
+   }
+  },
+  {
+   "n": 105,
+   "title": "Dreaming feat. nomico",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "4",
+    "ADV": "10",
+    "EXH": "13",
+    "MXM": "17"
+   }
+  },
+  {
+   "n": 106,
+   "title": "私の恋色。",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "5",
+    "ADV": "11",
+    "EXH": "13",
+    "MXM": "16"
+   }
+  },
+  {
+   "n": 107,
+   "title": "チルノのパーフェクトさんすう教室　⑨周年バージョン",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "5",
+    "ADV": "11",
+    "EXH": "13",
+    "MXM": "16"
+   }
+  },
+  {
+   "n": 108,
+   "title": "Claidheamh Soluis-光の剣- feat.はるの",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "4",
+    "ADV": "8",
+    "EXH": "13",
+    "MXM": "16"
+   }
+  },
+  {
+   "n": 109,
+   "title": "のぼれ八坂坂！",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "4",
+    "ADV": "10",
+    "EXH": "15",
+    "MXM": "18.3"
+   }
+  },
+  {
+   "n": 110,
+   "title": "胸の中で誰かが",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "2",
+    "ADV": "9",
+    "EXH": "12",
+    "MXM": "15"
+   }
+  },
+  {
+   "n": 111,
+   "title": "SACRIFICE feat. ayame",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "5",
+    "ADV": "11",
+    "EXH": "14",
+    "MXM": "18.4"
+   }
+  },
+  {
+   "n": 112,
+   "title": "廃獄ドリームランド",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "4",
+    "ADV": "10",
+    "EXH": "14",
+    "MXM": "17"
+   }
+  },
+  {
+   "n": 113,
+   "title": "Burn everything",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "2",
+    "ADV": "8",
+    "EXH": "13",
+    "MXM": "16"
+   }
+  },
+  {
+   "n": 114,
+   "title": "冒涜的選択のアレグリア ft. Mayumi Morinaga",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "3",
+    "ADV": "7",
+    "EXH": "13",
+    "MXM": "15"
+   }
+  },
+  {
+   "n": 115,
+   "title": "Root Consciousness",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "3",
+    "ADV": "10",
+    "EXH": "13",
+    "MXM": "16"
+   }
+  },
+  {
+   "n": 116,
+   "title": "少女救世論",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "3",
+    "ADV": "7",
+    "EXH": "12",
+    "MXM": "16"
+   }
+  },
+  {
+   "n": 117,
+   "title": "Sweet Requiem",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "6",
+    "ADV": "12",
+    "EXH": "16",
+    "MXM": "18.2"
+   }
+  },
+  {
+   "n": 118,
+   "title": "つるぺったん",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "4",
+    "ADV": "10",
+    "EXH": "13",
+    "MXM": "16"
+   }
+  },
+  {
+   "n": 119,
+   "title": "Finale",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "5",
+    "ADV": "9",
+    "EXH": "14",
+    "MXM": "17.5"
+   }
+  },
+  {
+   "n": 120,
+   "title": "I feel something for you",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "2",
+    "ADV": "7",
+    "EXH": "12",
+    "MXM": "15"
+   }
+  },
+  {
+   "n": 121,
+   "title": "透明な記憶の風穴",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "4",
+    "ADV": "10",
+    "EXH": "12",
+    "MXM": "16"
+   }
+  },
+  {
+   "n": 122,
+   "title": "FIRE IN MY HEART",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "2",
+    "ADV": "8",
+    "EXH": "13",
+    "MXM": "18.2"
+   }
+  },
+  {
+   "n": 123,
+   "title": "幽玄の桜",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "5",
+    "ADV": "10",
+    "EXH": "14",
+    "MXM": "17.5"
+   }
+  },
+  {
+   "n": 124,
+   "title": "雷鼓サンダービート",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "5",
+    "ADV": "11",
+    "EXH": "15",
+    "MXM": "18.2"
+   }
+  },
+  {
+   "n": 125,
+   "title": "Regretful Flower",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "4",
+    "ADV": "11",
+    "EXH": "14",
+    "MXM": "16"
+   }
+  },
+  {
+   "n": 126,
+   "title": "私とあなたのMYOURENJI☆",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "3",
+    "ADV": "7",
+    "EXH": "12",
+    "MXM": "16"
+   }
+  },
+  {
+   "n": 127,
+   "title": "Technical Master",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "4",
+    "ADV": "8",
+    "EXH": "14",
+    "MXM": "17"
+   }
+  },
+  {
+   "n": 128,
+   "title": "Dystopia",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "2",
+    "ADV": "7",
+    "EXH": "12",
+    "MXM": "15"
+   }
+  },
+  {
+   "n": 129,
+   "title": "トーホータノシ (feat. 抹)",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "5",
+    "ADV": "10",
+    "EXH": "14",
+    "MXM": "16"
+   }
+  },
+  {
+   "n": 130,
+   "title": "NEWBORN CRYING",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "3",
+    "ADV": "9",
+    "EXH": "12",
+    "MXM": "16"
+   }
+  },
+  {
+   "n": 131,
+   "title": "物凄いスペースシャトルでこいしが物凄いうた",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "5",
+    "ADV": "11",
+    "EXH": "15",
+    "MXM": "17.5"
+   }
+  },
+  {
+   "n": 132,
+   "title": "Crystallize Forest",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "3",
+    "ADV": "8",
+    "EXH": "11",
+    "MXM": "15"
+   }
+  },
+  {
+   "n": 133,
+   "title": "Blue Fire",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "4",
+    "ADV": "8",
+    "EXH": "12",
+    "MXM": "16"
+   }
+  },
+  {
+   "n": 134,
+   "title": "Voltage Higher",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "5",
+    "ADV": "10",
+    "EXH": "14",
+    "MXM": "17"
+   }
+  },
+  {
+   "n": 135,
+   "title": "ケムマキunderground",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "6",
+    "ADV": "12",
+    "EXH": "15",
+    "MXM": "17"
+   }
+  },
+  {
+   "n": 136,
+   "title": "盗宝",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "3",
+    "ADV": "10",
+    "EXH": "13",
+    "MXM": "16"
+   }
+  },
+  {
+   "n": 137,
+   "title": "刃の如く ft. ネコメアリ",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "3",
+    "ADV": "8",
+    "EXH": "12",
+    "MXM": "15"
+   }
+  },
+  {
+   "n": 138,
+   "title": "Alice Maestera feat. nomico",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "2",
+    "ADV": "7",
+    "EXH": "10",
+    "MXM": "14"
+   }
+  },
+  {
+   "n": 139,
+   "title": "斑鳩",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "3",
+    "ADV": "8",
+    "EXH": "13",
+    "MXM": "16"
+   }
+  },
+  {
+   "n": 140,
+   "title": "Take to Lips",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "2",
+    "ADV": "7",
+    "EXH": "12",
+    "MXM": "15"
+   }
+  },
+  {
+   "n": 141,
+   "title": "トラウマ催眠少女さとり！",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "6",
+    "ADV": "11",
+    "EXH": "14",
+    "MXM": "16"
+   }
+  },
+  {
+   "n": 142,
+   "title": "Nostalgia",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "3",
+    "ADV": "8",
+    "EXH": "13",
+    "MXM": "15"
+   }
+  },
+  {
+   "n": 143,
+   "title": "LOVE EAST",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "3",
+    "ADV": "8",
+    "EXH": "12",
+    "MXM": "15"
+   }
+  },
+  {
+   "n": 144,
+   "title": "シアワセうさぎ",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "2",
+    "ADV": "8",
+    "EXH": "13"
+   }
+  },
+  {
+   "n": 145,
+   "title": "Lonly Ranunculus",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "4",
+    "ADV": "9",
+    "EXH": "15"
+   }
+  },
+  {
+   "n": 146,
+   "title": "アルティメットトゥルース -Phantasm-",
+   "shownAs": "アルティメットゥルース -Phantasm-",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "5",
+    "ADV": "10",
+    "EXH": "18.5"
+   }
+  },
+  {
+   "n": 147,
+   "title": "Issen",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "4",
+    "ADV": "9",
+    "EXH": "15"
+   }
+  },
+  {
+   "n": 148,
+   "title": "Clash of swords",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "6",
+    "ADV": "12",
+    "EXH": "17"
+   }
+  },
+  {
+   "n": 149,
+   "title": "ジャンピン・スマイル",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "5",
+    "ADV": "10",
+    "EXH": "15"
+   }
+  },
+  {
+   "n": 150,
+   "title": "Spice Road",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "3",
+    "ADV": "8",
+    "EXH": "13"
+   }
+  },
+  {
+   "n": 151,
+   "title": "東方妖々夢 ULTIMATE MEDLEY",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "6",
+    "ADV": "12",
+    "EXH": "18.2"
+   }
+  },
+  {
+   "n": 152,
+   "title": "Phantom dinning tonight!",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "4",
+    "ADV": "10",
+    "EXH": "16"
+   }
+  },
+  {
+   "n": 153,
+   "title": "lost chain",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "4",
+    "ADV": "9",
+    "EXH": "13"
+   }
+  },
+  {
+   "n": 154,
+   "title": "Shirogane",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "3",
+    "ADV": "8",
+    "EXH": "14"
+   }
+  },
+  {
+   "n": 155,
+   "title": "そして紫の幻想曲は全てを受け入れる",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "5",
+    "ADV": "11",
+    "EXH": "17.5"
+   }
+  },
+  {
+   "n": 156,
+   "title": "Fabula Nova",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "3",
+    "ADV": "9",
+    "EXH": "15"
+   }
+  },
+  {
+   "n": 157,
+   "title": "MAGATORO",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "4",
+    "ADV": "10",
+    "EXH": "16"
+   }
+  },
+  {
+   "n": 158,
+   "title": "You Know-SDVX EDIT-",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "4",
+    "ADV": "9",
+    "EXH": "16"
+   }
+  },
+  {
+   "n": 159,
+   "title": "akasha-assembly",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "5",
+    "ADV": "12",
+    "EXH": "17"
+   }
+  },
+  {
+   "n": 160,
+   "title": "Everything but the Girl",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "3",
+    "ADV": "8",
+    "EXH": "13"
+   }
+  },
+  {
+   "n": 161,
+   "title": "Death Blossom",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "5",
+    "ADV": "10",
+    "EXH": "15"
+   }
+  },
+  {
+   "n": 162,
+   "title": "Never Let It End",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "3",
+    "ADV": "9",
+    "EXH": "13"
+   }
+  },
+  {
+   "n": 163,
+   "title": "Locus of Control",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "3",
+    "ADV": "9",
+    "EXH": "13"
+   }
+  },
+  {
+   "n": 164,
+   "title": "或る春の日",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "3",
+    "ADV": "9",
+    "EXH": "14"
+   }
+  },
+  {
+   "n": 165,
+   "title": "ゲキツイムラサ",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "5",
+    "ADV": "11",
+    "EXH": "17.5"
+   }
+  },
+  {
+   "n": 166,
+   "title": "善悪の頂にある真実",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "2",
+    "ADV": "8",
+    "EXH": "13"
+   }
+  },
+  {
+   "n": 167,
+   "title": "Solitude & Nightmare",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "4",
+    "ADV": "10",
+    "EXH": "16"
+   }
+  },
+  {
+   "n": 168,
+   "title": "Discover the Life",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "4",
+    "ADV": "11",
+    "EXH": "16"
+   }
+  },
+  {
+   "n": 169,
+   "title": "ancient garden",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "4",
+    "ADV": "9",
+    "EXH": "16"
+   }
+  },
+  {
+   "n": 170,
+   "title": "Deadly Dolly Dance",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "6",
+    "ADV": "12",
+    "EXH": "17.5"
+   }
+  },
+  {
+   "n": 171,
+   "title": "花ノ下連歌",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "4",
+    "ADV": "11",
+    "EXH": "16"
+   }
+  },
+  {
+   "n": 172,
+   "title": "Ultimate Ascension",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "6",
+    "ADV": "12",
+    "EXH": "18.3"
+   }
+  },
+  {
+   "n": 173,
+   "title": "Smooth Wind",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "5",
+    "ADV": "11",
+    "EXH": "15"
+   }
+  },
+  {
+   "n": 174,
+   "title": "鳥と桜と嘴と",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "3",
+    "ADV": "8",
+    "EXH": "13"
+   }
+  },
+  {
+   "n": 175,
+   "title": "NECRO PARTY",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "5",
+    "ADV": "11",
+    "EXH": "16"
+   }
+  },
+  {
+   "n": 176,
+   "title": "ハイスピヰド・ランパンシヰ",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "5",
+    "ADV": "11",
+    "EXH": "16"
+   }
+  },
+  {
+   "n": 177,
+   "title": "Help me, ERINNNNNN!! -VENUS mix-",
+   "shownAs": "Help me, ERINNNNNNN!! -VENUS mix-",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "5",
+    "ADV": "12",
+    "EXH": "16"
+   }
+  },
+  {
+   "n": 178,
+   "title": "仙酌絶唱のファンタジア",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "5",
+    "ADV": "10",
+    "EXH": "15"
+   }
+  },
+  {
+   "n": 179,
+   "title": "碧の疾風",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "4",
+    "ADV": "9",
+    "EXH": "13"
+   }
+  },
+  {
+   "n": 180,
+   "title": "Sweet little Lily",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "3",
+    "ADV": "8",
+    "EXH": "13"
+   }
+  },
+  {
+   "n": 181,
+   "title": "Help me, ERINNNNNN!! -Cranky remix-",
+   "shownAs": "Help me, ERINNNNNNN!! -Cranky remix-",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "6",
+    "ADV": "12",
+    "EXH": "17.5"
+   }
+  },
+  {
+   "n": 182,
+   "title": "crescent moon",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "4",
+    "ADV": "9",
+    "EXH": "13"
+   }
+  },
+  {
+   "n": 183,
+   "title": "GRISAILLE",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "5",
+    "ADV": "10",
+    "EXH": "16"
+   }
+  },
+  {
+   "n": 184,
+   "title": "CENSORED!!",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "6",
+    "ADV": "12",
+    "EXH": "17.5"
+   }
+  },
+  {
+   "n": 185,
+   "title": "恋繋エピローグ",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "5",
+    "ADV": "10",
+    "EXH": "15"
+   }
+  },
+  {
+   "n": 186,
+   "title": "幻想郷DEMPASTICグリーティング",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "5",
+    "ADV": "11",
+    "EXH": "16"
+   }
+  },
+  {
+   "n": 187,
+   "title": "墨染 ft. ネコメアリ",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "3",
+    "ADV": "9",
+    "EXH": "13"
+   }
+  },
+  {
+   "n": 188,
+   "title": "断罪は遍く人間の元に",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "5",
+    "ADV": "10",
+    "EXH": "17"
+   }
+  },
+  {
+   "n": 189,
+   "title": "弾幕注意報2014",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "4",
+    "ADV": "10",
+    "EXH": "15"
+   }
+  },
+  {
+   "n": 190,
+   "title": "Prominence",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "3",
+    "ADV": "9",
+    "EXH": "13"
+   }
+  },
+  {
+   "n": 191,
+   "title": "Question.",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "4",
+    "ADV": "10",
+    "EXH": "16"
+   }
+  },
+  {
+   "n": 192,
+   "title": "人形裁判 -THIRD IMPACT-",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "5",
+    "ADV": "11",
+    "EXH": "17.5"
+   }
+  },
+  {
+   "n": 193,
+   "title": "-約束-",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "4",
+    "ADV": "9",
+    "EXH": "15"
+   }
+  },
+  {
+   "n": 194,
+   "title": "S1CK_F41RY",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "5",
+    "ADV": "11",
+    "EXH": "17.5"
+   }
+  },
+  {
+   "n": 195,
+   "title": "Phantom Ensemble (ゆんゆん Remix)",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "3",
+    "ADV": "8",
+    "EXH": "13"
+   }
+  },
+  {
+   "n": 196,
+   "title": "Russet",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "4",
+    "ADV": "10",
+    "EXH": "16"
+   }
+  },
+  {
+   "n": 197,
+   "title": "お嫁にしなさいっ！",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "4",
+    "ADV": "9",
+    "EXH": "15"
+   }
+  },
+  {
+   "n": 198,
+   "title": "響縁",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "4",
+    "ADV": "10",
+    "EXH": "16"
+   }
+  },
+  {
+   "n": 199,
+   "title": "しゅわスパ大作戦☆ (カシオれ！くーにゃんリミックス)",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "5",
+    "ADV": "10",
+    "EXH": "16"
+   }
+  },
+  {
+   "n": 200,
+   "title": "チルノとまりおのパーフェクトさんすう教室",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "5",
+    "ADV": "12",
+    "EXH": "17.5"
+   }
+  },
+  {
+   "n": 201,
+   "title": "Help me, ERINNNNNN!! - SH Style -",
+   "shownAs": "Help me, ERINNNNNNN!! - SH Style -",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "4",
+    "ADV": "9",
+    "EXH": "13",
+    "GRV": "16"
+   }
+  },
+  {
+   "n": 202,
+   "title": "Ultimate Fury",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "5",
+    "ADV": "10",
+    "EXH": "16"
+   }
+  },
+  {
+   "n": 203,
+   "title": "JEHANNEDARC",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "6",
+    "ADV": "13",
+    "EXH": "18.1"
+   }
+  },
+  {
+   "n": 204,
+   "title": "spectroscape",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "4",
+    "ADV": "10",
+    "EXH": "16"
+   }
+  },
+  {
+   "n": 205,
+   "title": "ツインソウル～輪廻する旋律～",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "3",
+    "ADV": "9",
+    "EXH": "13"
+   }
+  },
+  {
+   "n": 206,
+   "title": "常夏！！クリスタライズ・シャーベット",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "5",
+    "ADV": "11",
+    "EXH": "17.5"
+   }
+  },
+  {
+   "n": 207,
+   "title": "Angels And Demons",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "5",
+    "ADV": "10",
+    "EXH": "18.4"
+   }
+  },
+  {
+   "n": 208,
+   "title": "交渉人・西行寺幽々子 vs スカーレット警察",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "3",
+    "ADV": "8",
+    "EXH": "13"
+   }
+  },
+  {
+   "n": 209,
+   "title": "Mayohiga Spurt",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "5",
+    "ADV": "11",
+    "EXH": "17.5"
+   }
+  },
+  {
+   "n": 210,
+   "title": "Utopia",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "4",
+    "ADV": "9",
+    "EXH": "16"
+   }
+  },
+  {
+   "n": 211,
+   "title": "双翼 - Black Wings - SDVX Edit. -",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "5",
+    "ADV": "11",
+    "EXH": "16"
+   }
+  },
+  {
+   "n": 212,
+   "title": "Treasure",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "3",
+    "ADV": "8",
+    "EXH": "13"
+   }
+  },
+  {
+   "n": 213,
+   "title": "星の器 feat. らっぷびと",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "4",
+    "ADV": "9",
+    "EXH": "16"
+   }
+  },
+  {
+   "n": 214,
+   "title": "三つ数えろ",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "3",
+    "ADV": "10",
+    "EXH": "16"
+   }
+  },
+  {
+   "n": 215,
+   "title": "Starlight Dance Floor",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "2",
+    "ADV": "8",
+    "EXH": "13"
+   }
+  },
+  {
+   "n": 216,
+   "title": "Opium and Purple haze",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "5",
+    "ADV": "10",
+    "EXH": "17.5",
+    "GRV": "18.0"
+   }
+  },
+  {
+   "n": 217,
+   "title": "シャ ビ ドゥ 素敵な恋の魔法",
+   "shownAs": "シャビ ドゥ 素敵な恋の魔法",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "4",
+    "ADV": "10",
+    "EXH": "15"
+   }
+  },
+  {
+   "n": 218,
+   "title": "Innocent Eyes",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "3",
+    "ADV": "8",
+    "EXH": "13"
+   }
+  },
+  {
+   "n": 219,
+   "title": "感情の魔天楼 ～ Arr.Demetori",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "5",
+    "ADV": "11",
+    "EXH": "17.5"
+   }
+  },
+  {
+   "n": 220,
+   "title": "妖隠し -あやかしかくし-",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "4",
+    "ADV": "9",
+    "EXH": "16"
+   }
+  },
+  {
+   "n": 221,
+   "title": "千年ノ理",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "3",
+    "ADV": "8",
+    "EXH": "14"
+   }
+  },
+  {
+   "n": 222,
+   "title": "竹取飛翔 ～ Lunatic Princess (Ryu☆Remix)",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "4",
+    "ADV": "10",
+    "EXH": "16"
+   }
+  },
+  {
+   "n": 223,
+   "title": "ほおずき程度には赤い頭髪",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "5",
+    "ADV": "11",
+    "EXH": "17.5"
+   }
+  },
+  {
+   "n": 224,
+   "title": "Scarlet Moon",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "4",
+    "ADV": "10",
+    "EXH": "16"
+   }
+  },
+  {
+   "n": 225,
+   "title": "Struggle",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "3",
+    "ADV": "8",
+    "EXH": "13"
+   }
+  },
+  {
+   "n": 226,
+   "title": "取り残された美術(Arranged:HiZuMi)",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "2",
+    "ADV": "7",
+    "EXH": "13"
+   }
+  },
+  {
+   "n": 227,
+   "title": "NEON WORLD",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "3",
+    "ADV": "10",
+    "EXH": "17.5"
+   }
+  },
+  {
+   "n": 228,
+   "title": "BEAT-NEW-WORLD",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "4",
+    "ADV": "11",
+    "EXH": "17.5",
+    "XCD": "19.2"
+   }
+  },
+  {
+   "n": 229,
+   "title": "プレインエイジア -PHQ remix-",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "4",
+    "ADV": "10",
+    "EXH": "16"
+   }
+  },
+  {
+   "n": 230,
+   "title": "ホメ猫☆センセーション",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "4",
+    "ADV": "9",
+    "EXH": "16"
+   }
+  },
+  {
+   "n": 231,
+   "title": "Russian Caravan Rhapsody",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "4",
+    "ADV": "9",
+    "EXH": "15"
+   }
+  },
+  {
+   "n": 232,
+   "title": "Scream out! (SDVX EDIT)",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "5",
+    "ADV": "12",
+    "EXH": "16"
+   }
+  },
+  {
+   "n": 233,
+   "title": "Paranoia",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "4",
+    "ADV": "9",
+    "EXH": "16"
+   }
+  },
+  {
+   "n": 234,
+   "title": "囲い無き世は一期の月影",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "5",
+    "ADV": "10",
+    "EXH": "16"
+   }
+  },
+  {
+   "n": 235,
+   "title": "君色サブリミナル(Arranged: Iceon)",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "3",
+    "ADV": "9",
+    "EXH": "14"
+   }
+  },
+  {
+   "n": 236,
+   "title": "THUNDERCRACK",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "5",
+    "ADV": "11",
+    "EXH": "17.5"
+   }
+  },
+  {
+   "n": 237,
+   "title": "The Starry true",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "2",
+    "ADV": "7",
+    "EXH": "12"
+   }
+  },
+  {
+   "n": 238,
+   "title": "メイガスナイト ～ Arr.Demetori",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "5",
+    "ADV": "10",
+    "EXH": "16"
+   }
+  },
+  {
+   "n": 239,
+   "title": "Liminality",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "4",
+    "ADV": "9",
+    "EXH": "16"
+   }
+  },
+  {
+   "n": 240,
+   "title": "最速最高シャッターガール",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "5",
+    "ADV": "11",
+    "EXH": "16"
+   }
+  },
+  {
+   "n": 241,
+   "title": "しゅわスパ大作戦☆ - SDVX Edit. -",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "2",
+    "ADV": "9",
+    "EXH": "13"
+   }
+  },
+  {
+   "n": 242,
+   "title": "Jump!",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "4",
+    "ADV": "10",
+    "EXH": "13"
+   }
+  },
+  {
+   "n": 243,
+   "title": "SkyDrive!",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "3",
+    "ADV": "9",
+    "EXH": "15",
+    "XCD": "17"
+   }
+  },
+  {
+   "n": 244,
+   "title": "Pieces",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "1",
+    "ADV": "8",
+    "EXH": "12"
+   }
+  },
+  {
+   "n": 245,
+   "title": "物凄い狂っとるフランちゃんが物凄いうた",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "5",
+    "ADV": "11",
+    "EXH": "17.5"
+   }
+  },
+  {
+   "n": 246,
+   "title": "Attack on Dwarf",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "4",
+    "ADV": "10",
+    "EXH": "14"
+   }
+  },
+  {
+   "n": 247,
+   "title": "werewolf howls.",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "6",
+    "ADV": "12",
+    "EXH": "18.5",
+    "XCD": "19.2"
+   }
+  },
+  {
+   "n": 248,
+   "title": "Pristine Bigband",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "5",
+    "ADV": "10",
+    "EXH": "15"
+   }
+  },
+  {
+   "n": 249,
+   "title": "Mist Tek",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "4",
+    "ADV": "9",
+    "EXH": "16"
+   }
+  },
+  {
+   "n": 250,
+   "title": "Little princess has no identity.",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "5",
+    "ADV": "11",
+    "EXH": "17.5"
+   }
+  },
+  {
+   "n": 251,
+   "title": "コミカルなミシャグジとラジエーション(PUNK IT ver.)",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "4",
+    "ADV": "10",
+    "EXH": "15"
+   }
+  },
+  {
+   "n": 252,
+   "title": "最果てのコトバ",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "2",
+    "ADV": "8",
+    "EXH": "12"
+   }
+  },
+  {
+   "n": 253,
+   "title": "sweet dream",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "2",
+    "ADV": "9",
+    "EXH": "13"
+   }
+  },
+  {
+   "n": 254,
+   "title": "Wave of Craze",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "5",
+    "ADV": "11",
+    "EXH": "15"
+   }
+  },
+  {
+   "n": 255,
+   "title": "幻想浄瑠璃-Aya2g Tech Dance Remix-",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "3",
+    "ADV": "9",
+    "EXH": "15"
+   }
+  },
+  {
+   "n": 256,
+   "title": "Flying!",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "3",
+    "ADV": "10",
+    "EXH": "13"
+   }
+  },
+  {
+   "n": 257,
+   "title": "柳の下のデュラハン hard chaos mix",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "6",
+    "ADV": "12",
+    "EXH": "17.5"
+   }
+  },
+  {
+   "n": 258,
+   "title": "wander+wonder+wand",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "5",
+    "ADV": "9",
+    "EXH": "15"
+   }
+  },
+  {
+   "n": 259,
+   "title": "Get out of my sight",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "4",
+    "ADV": "11",
+    "EXH": "15"
+   }
+  },
+  {
+   "n": 260,
+   "title": "SPARKING 2012",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "4",
+    "ADV": "10",
+    "EXH": "15"
+   }
+  },
+  {
+   "n": 261,
+   "title": "ゼンマイ恋時計（T.E.B Summer Mix)",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "4",
+    "ADV": "11",
+    "EXH": "15"
+   }
+  },
+  {
+   "n": 262,
+   "title": "#FairyJoke #SDVX_Edit",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "3",
+    "ADV": "11",
+    "EXH": "17"
+   }
+  },
+  {
+   "n": 263,
+   "title": "マスパでシュッ☆メイドウィッチまりさちゃん",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "3",
+    "ADV": "9",
+    "EXH": "13"
+   }
+  },
+  {
+   "n": 264,
+   "title": "Lemures Prelude",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "3",
+    "ADV": "9",
+    "EXH": "14"
+   }
+  },
+  {
+   "n": 265,
+   "title": "患部で止まってすぐ溶ける ～ 狂気の優曇華院",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "5",
+    "ADV": "10",
+    "EXH": "15",
+    "INF": "17.5"
+   }
+  },
+  {
+   "n": 266,
+   "title": "ってゐ！ ～えいえんてゐVer～",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "3",
+    "ADV": "8",
+    "EXH": "12",
+    "INF": "15"
+   }
+  },
+  {
+   "n": 267,
+   "title": "Mami Mami Zone",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "4",
+    "ADV": "10",
+    "EXH": "16"
+   }
+  },
+  {
+   "n": 268,
+   "title": "八雲藍の唯心論",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "3",
+    "ADV": "9",
+    "EXH": "14"
+   }
+  },
+  {
+   "n": 269,
+   "title": "信仰は儚き人間の為に ～ Arr.Demetori",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "5",
+    "ADV": "11",
+    "EXH": "17.5"
+   }
+  },
+  {
+   "n": 270,
+   "title": "竹取飛翔",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "3",
+    "ADV": "9",
+    "EXH": "15",
+    "HVN": "17"
+   }
+  },
+  {
+   "n": 271,
+   "title": "NEXT BILLIONAIRE",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "4",
+    "ADV": "10",
+    "EXH": "15"
+   }
+  },
+  {
+   "n": 272,
+   "title": "Phantasm Brigade",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "2",
+    "ADV": "8",
+    "EXH": "13"
+   }
+  },
+  {
+   "n": 273,
+   "title": "夕立、君と隠れ処",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "2",
+    "ADV": "9",
+    "EXH": "13"
+   }
+  },
+  {
+   "n": 274,
+   "title": "WAVE WAVE WAVE",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "3",
+    "ADV": "10",
+    "EXH": "13"
+   }
+  },
+  {
+   "n": 275,
+   "title": "KiLLeR MeRMaiD",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "6",
+    "ADV": "12",
+    "EXH": "17.5"
+   }
+  },
+  {
+   "n": 276,
+   "title": "Frantic Wolf",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "4",
+    "ADV": "10",
+    "EXH": "14"
+   }
+  },
+  {
+   "n": 277,
+   "title": "Mist In Hell",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "6",
+    "ADV": "11",
+    "EXH": "17"
+   }
+  },
+  {
+   "n": 278,
+   "title": "REVERSE LIMITED!(SDVX Edit)",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "5",
+    "ADV": "11",
+    "EXH": "16"
+   }
+  },
+  {
+   "n": 279,
+   "title": "おお われら喜び讃うべし、主よ",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "4",
+    "ADV": "10",
+    "EXH": "16",
+    "VVD": "18.3"
+   }
+  },
+  {
+   "n": 280,
+   "title": "上海紅茶館 ～ Chinese Tea Orchid Remix",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "5",
+    "ADV": "10",
+    "EXH": "16",
+    "VVD": "18.4"
+   }
+  },
+  {
+   "n": 281,
+   "title": "U.N.オーエンは彼女なのか？haru_naba Remix",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "5",
+    "ADV": "11",
+    "EXH": "17.5",
+    "XCD": "19.3"
+   }
+  },
+  {
+   "n": 282,
+   "title": "Lunatic Rough Party!!",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "4",
+    "ADV": "10",
+    "EXH": "15"
+   }
+  },
+  {
+   "n": 283,
+   "title": "We Are The Scarlet (SDVX Edit)",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "4",
+    "ADV": "10",
+    "EXH": "15"
+   }
+  },
+  {
+   "n": 284,
+   "title": "Devotion",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "3",
+    "ADV": "7",
+    "EXH": "12"
+   }
+  },
+  {
+   "n": 285,
+   "title": "ルーネイトエルフ(Riz Mix)",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "3",
+    "ADV": "10",
+    "EXH": "14"
+   }
+  },
+  {
+   "n": 286,
+   "title": "Electric \"Sister\" Bitch",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "4",
+    "ADV": "10",
+    "EXH": "16"
+   }
+  },
+  {
+   "n": 287,
+   "title": "桜華月想-SDVX EDIT-",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "2",
+    "ADV": "8",
+    "EXH": "12"
+   }
+  },
+  {
+   "n": 288,
+   "title": "やばいつよくてあたまいいあたいのうた",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "5",
+    "ADV": "10",
+    "EXH": "15"
+   }
+  },
+  {
+   "n": 289,
+   "title": "赤より紅い夢-Aya2g Tech Dance Remix-",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "4",
+    "ADV": "9",
+    "EXH": "16"
+   }
+  },
+  {
+   "n": 290,
+   "title": "Indomitable Spirit",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "3",
+    "ADV": "8",
+    "EXH": "13"
+   }
+  },
+  {
+   "n": 291,
+   "title": "Catadioptric",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "3",
+    "ADV": "7",
+    "EXH": "13"
+   }
+  },
+  {
+   "n": 292,
+   "title": "夢の空、約束の場所",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "2",
+    "ADV": "7",
+    "EXH": "11"
+   }
+  },
+  {
+   "n": 293,
+   "title": "ワヴル魔法図書館",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "5",
+    "ADV": "10",
+    "EXH": "15"
+   }
+  },
+  {
+   "n": 294,
+   "title": "最終鬼畜妹フランドール・S",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "5",
+    "ADV": "12",
+    "EXH": "16",
+    "GRV": "18.1"
+   }
+  },
+  {
+   "n": 295,
+   "title": "Shiny Up!",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "2",
+    "ADV": "7",
+    "EXH": "12"
+   }
+  },
+  {
+   "n": 296,
+   "title": "Hail Storm",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "2",
+    "ADV": "7",
+    "EXH": "12"
+   }
+  },
+  {
+   "n": 297,
+   "title": "Over the Starlit sky",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "4",
+    "ADV": "9",
+    "EXH": "15"
+   }
+  },
+  {
+   "n": 298,
+   "title": "Darkness Pleasure",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "2",
+    "ADV": "7",
+    "EXH": "12"
+   }
+  },
+  {
+   "n": 299,
+   "title": "魔法少女達の百年祭(masty core remix)",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "4",
+    "ADV": "10",
+    "EXH": "15"
+   }
+  },
+  {
+   "n": 300,
+   "title": "ウサテイ",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "4",
+    "ADV": "8",
+    "EXH": "15",
+    "XCD": "18.0"
+   }
+  },
+  {
+   "n": 301,
+   "title": "Starlight Vision",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "2",
+    "ADV": "7",
+    "EXH": "12"
+   }
+  },
+  {
+   "n": 302,
+   "title": "愛くるしフール -Not EASY!!-",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "4",
+    "ADV": "10",
+    "EXH": "15"
+   }
+  },
+  {
+   "n": 303,
+   "title": "赤より紅い夢 -lucid dream Mix-",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "3",
+    "ADV": "9",
+    "EXH": "13"
+   }
+  },
+  {
+   "n": 304,
+   "title": "太陽はやめて！ぼくらのスカーレット警察",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "3",
+    "ADV": "8",
+    "EXH": "13"
+   }
+  },
+  {
+   "n": 305,
+   "title": "U.N. Owen was her? (Hyuji Remix)",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "4",
+    "ADV": "9",
+    "EXH": "15"
+   }
+  },
+  {
+   "n": 306,
+   "title": "Lunartic Dial",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "4",
+    "ADV": "10",
+    "EXH": "16",
+    "NBL": "18.6"
+   }
+  },
+  {
+   "n": 307,
+   "title": "Venona",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "3",
+    "ADV": "10",
+    "EXH": "15"
+   }
+  },
+  {
+   "n": 308,
+   "title": "Silver Impact",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "4",
+    "ADV": "8",
+    "EXH": "13"
+   }
+  },
+  {
+   "n": 309,
+   "title": "Cirno Break",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "5",
+    "ADV": "10",
+    "EXH": "16"
+   }
+  },
+  {
+   "n": 310,
+   "title": "#Fairy_dancing_in_lake",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "3",
+    "ADV": "11",
+    "EXH": "16",
+    "VVD": "18.6"
+   }
+  },
+  {
+   "n": 311,
+   "title": "モモンが門番ばんっ☆",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "5",
+    "ADV": "9",
+    "EXH": "15"
+   }
+  },
+  {
+   "n": 312,
+   "title": "U.N.オーエンは彼女なのか？(TO-HOlic mix)",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "5",
+    "ADV": "11",
+    "EXH": "16"
+   }
+  },
+  {
+   "n": 313,
+   "title": "Antinomie (SDVX EDIT)",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "5",
+    "ADV": "10",
+    "EXH": "13"
+   }
+  },
+  {
+   "n": 314,
+   "title": "Keep Going!",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "3",
+    "ADV": "9",
+    "EXH": "13"
+   }
+  },
+  {
+   "n": 315,
+   "title": "天狗の落とし文 (feat. ｙｔｒ)",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "2",
+    "ADV": "9",
+    "EXH": "13"
+   }
+  },
+  {
+   "n": 316,
+   "title": "Two Fates",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "2",
+    "ADV": "6",
+    "EXH": "11"
+   }
+  },
+  {
+   "n": 317,
+   "title": "Power of Battle (SDVX EDIT)",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "4",
+    "ADV": "10",
+    "EXH": "13"
+   }
+  },
+  {
+   "n": 318,
+   "title": "魔境堕天録サリエル",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "3",
+    "ADV": "9",
+    "EXH": "14",
+    "HVN": "18.7"
+   }
+  },
+  {
+   "n": 319,
+   "title": "アノ華咲クヤ",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "3",
+    "ADV": "11",
+    "EXH": "14"
+   }
+  },
+  {
+   "n": 320,
+   "title": "エピクロスの虹はもう見えない",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "1",
+    "ADV": "7",
+    "EXH": "12"
+   }
+  },
+  {
+   "n": 321,
+   "title": "神々の祈り",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "1",
+    "ADV": "7",
+    "EXH": "10"
+   }
+  },
+  {
+   "n": 322,
+   "title": "げきオコスティックファイナリアリティぷんぷんマスタースパーク",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "3",
+    "ADV": "11",
+    "EXH": "14"
+   }
+  },
+  {
+   "n": 323,
+   "title": "SCAPEGOAT BOY - SDVX Edit. -",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "2",
+    "ADV": "8",
+    "EXH": "14"
+   }
+  },
+  {
+   "n": 324,
+   "title": "星霜輪廻～Repeat～",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "2",
+    "ADV": "8",
+    "EXH": "13"
+   }
+  },
+  {
+   "n": 325,
+   "title": "蒼空に舞え、墨染の桜",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "1",
+    "ADV": "6",
+    "EXH": "11"
+   }
+  },
+  {
+   "n": 326,
+   "title": "東方妖々夢 ～the maximum moving about～",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "2",
+    "ADV": "8",
+    "EXH": "13"
+   }
+  },
+  {
+   "n": 327,
+   "title": "待チ人ハ来ズ。",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "3",
+    "ADV": "7",
+    "EXH": "12",
+    "XCD": "17"
+   }
+  },
+  {
+   "n": 328,
+   "title": "Strawberry Crisis",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "4",
+    "ADV": "10",
+    "EXH": "16"
+   }
+  },
+  {
+   "n": 329,
+   "title": "秘封倶楽部の未踏世界",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "2",
+    "ADV": "9",
+    "EXH": "12"
+   }
+  },
+  {
+   "n": 330,
+   "title": "Wheel",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "3",
+    "ADV": "11",
+    "EXH": "16",
+    "HVN": "17.5"
+   }
+  },
+  {
+   "n": 331,
+   "title": "Earthquake Super Shock - SDVX Edit. -",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "4",
+    "ADV": "10",
+    "EXH": "15",
+    "NBL": "18.3"
+   }
+  },
+  {
+   "n": 332,
+   "title": "泡沫、哀のまほろば",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "2",
+    "ADV": "8",
+    "EXH": "13"
+   }
+  },
+  {
+   "n": 333,
+   "title": "究極焼肉レストラン！お燐の地獄亭！",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "5",
+    "ADV": "10",
+    "EXH": "13"
+   }
+  },
+  {
+   "n": 334,
+   "title": "Silent Story",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "2",
+    "ADV": "8",
+    "EXH": "11"
+   }
+  },
+  {
+   "n": 335,
+   "title": "DesireDrive",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "5",
+    "ADV": "10",
+    "EXH": "13"
+   }
+  },
+  {
+   "n": 336,
+   "title": "ナイト・オブ・ナイツ",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "5",
+    "ADV": "11",
+    "EXH": "15",
+    "INF": "17.5"
+   }
+  },
+  {
+   "n": 337,
+   "title": "-Rayrain-",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "3",
+    "ADV": "9",
+    "EXH": "12"
+   }
+  },
+  {
+   "n": 338,
+   "title": "色は匂へど散りぬるを",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "2",
+    "ADV": "8",
+    "EXH": "12",
+    "XCD": "17"
+   }
+  },
+  {
+   "n": 339,
+   "title": "ケロ⑨destiny",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "4",
+    "ADV": "10",
+    "EXH": "15",
+    "HVN": "17.5"
+   }
+  },
+  {
+   "n": 340,
+   "title": "Help me, ERINNNNNN!!（2004 ver.）",
+   "shownAs": "Help me, ERINNNNNNN!!（2004 ver.)",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "5",
+    "ADV": "10",
+    "EXH": "13"
+   }
+  },
+  {
+   "n": 341,
+   "title": "魔理沙は大変なものを盗んでいきました",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "4",
+    "ADV": "9",
+    "EXH": "15",
+    "GRV": "18.7"
+   }
+  },
+  {
+   "n": 342,
+   "title": "物凄い勢いでけーねが物凄いうた",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "5",
+    "ADV": "10",
+    "EXH": "15",
+    "XCD": "18.6"
+   }
+  },
+  {
+   "n": 343,
+   "title": "Rot in hell！！",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "3",
+    "ADV": "8",
+    "EXH": "13"
+   }
+  },
+  {
+   "n": 344,
+   "title": "明星ロケット",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "3",
+    "ADV": "8",
+    "EXH": "13"
+   }
+  },
+  {
+   "n": 345,
+   "title": "幻想のサテライト",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "5",
+    "ADV": "11",
+    "EXH": "16",
+    "HVN": "18.1"
+   }
+  },
+  {
+   "n": 346,
+   "title": "月に叢雲華に風",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "5",
+    "ADV": "9",
+    "EXH": "13",
+    "INF": "15"
+   }
+  },
+  {
+   "n": 347,
+   "title": "Runway Drive",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "2",
+    "ADV": "7",
+    "EXH": "11"
+   }
+  },
+  {
+   "n": 348,
+   "title": "Grip & Break down !! - SDVX Edit. -",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "5",
+    "ADV": "10",
+    "EXH": "15",
+    "XCD": "17"
+   }
+  },
+  {
+   "n": 349,
+   "title": "taboo tears you up 2008",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "4",
+    "ADV": "10",
+    "EXH": "15"
+   }
+  },
+  {
+   "n": 350,
+   "title": "チルノのパーフェクトさんすう教室",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "5",
+    "ADV": "10",
+    "EXH": "13",
+    "INF": "16"
+   }
+  },
+  {
+   "n": 351,
+   "title": "Bad Apple!! feat. nomico",
+   "source": "arcade-songs",
+   "levels": {
+    "NOV": "2",
+    "ADV": "7",
+    "EXH": "12",
+    "INF": "16"
+   }
+  }
+ ]
+}

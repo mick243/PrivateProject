@@ -2,6 +2,9 @@ import { NextResponse } from 'next/server';
 import { fail, handle, unavailable } from '@/lib/api-errors';
 import { NaverLocalError, searchLocal } from '@/lib/naver-local';
 import { isPlaceQuery, pickPlace } from '@/lib/place-search';
+import { logger } from '@/lib/log';
+
+const log = logger('places');
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -29,7 +32,7 @@ async function onGet(request: Request) {
       // 자격증명 미설정 — 배포 환경 문제지 사용자의 검색어 문제가 아닙니다.
       return unavailable('지금은 지역 검색을 쓸 수 없어요. 오락실 이름으로 찾아 주세요');
     }
-    console.error('[places] 지역 검색 실패', err);
+    log.error('지역 검색 실패', { err });
     return fail(502, '지역을 찾지 못했어요. 조금 뒤에 다시 시도해 주세요');
   }
 }
