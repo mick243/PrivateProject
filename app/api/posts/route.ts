@@ -27,11 +27,10 @@ export const dynamic = 'force-dynamic';
  */
 async function onGet(request: Request) {
   const { searchParams } = new URL(request.url);
-  const result = await listPosts({
-    ...parsePostQuery(searchParams),
-    playerId: await sessionPlayerId(request),
-  });
-  return json(request, result);
+  const query = parsePostQuery(searchParams);
+  const result = await listPosts({ ...query, playerId: await sessionPlayerId(request) });
+  // 다듬은 limit · offset 을 함께 돌려준다 — 모든 쪽 나눈 목록의 같은 응답 모양 (lib/paging.ts)
+  return json(request, { ...result, limit: query.limit, offset: query.offset });
 }
 
 /** POST /api/posts — 글 작성 (로그인 필요) */

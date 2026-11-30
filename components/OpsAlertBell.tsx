@@ -116,7 +116,11 @@ function Bell() {
   useEffect(() => {
     if (!open || !unreadIds) return;
     setFresh((prev) => new Set([...prev, ...unreadIds.split(',').map(Number)]));
-    void fetch('/api/ops/alerts/read', { method: 'PUT' }).then((res) => {
+    void fetch('/api/ops/alerts', {
+      method: 'PATCH',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ read: true }),
+    }).then((res) => {
       if (res.ok) {
         setData((d) => d && { ...d, unread: 0, alerts: d.alerts.map((a) => ({ ...a, read: true })) });
       }
@@ -155,10 +159,11 @@ function Bell() {
 
   /** 목록에서 지우기 — 되면 화면에서 먼저 빼고, 다시 읽어 서버와 맞춥니다 */
   const dismiss = useCallback(
-    async (query: string, gone: (a: OpsAlertView) => boolean): Promise<void> => {
+    async (path: string, gone: (a: OpsAlertView) => boolean): Promise<void> => {
       setActionError(null);
       try {
-        const res = await fetch(`/api/ops/alerts?${query}`, { method: 'DELETE' });
+        // 하나는 /api/ops/alerts/:id, 풀린 것 전부는 /api/ops/alerts?status=resolved (2026-11-30)
+        const res = await fetch(`/api/ops/alerts${path}`, { method: 'DELETE' });
         if (!res.ok) {
           setActionError(await errorOf(res, '알림을 지우지 못했어요. 다시 시도해 주세요'));
           return;
@@ -188,7 +193,7 @@ function Bell() {
       ) {
         return;
       }
-      await dismiss(`id=${a.id}`, (x) => x.id === a.id);
+      await dismiss(`/${a.id}`, (x) => x.id === a.id);
     },
     [dismiss],
   );
@@ -196,7 +201,7 @@ function Bell() {
   const clearResolved = async () => {
     if (!window.confirm('풀린 알림을 모두 목록에서 지울까요? 울리는 중인 알림은 남아요.')) return;
     setClearing(true);
-    await dismiss('status=resolved', (a) => a.status === 'resolved');
+    await dismiss('?status=resolved', (a) => a.status === 'resolved');
     setClearing(false);
   };
 
