@@ -503,7 +503,7 @@ export default function AccountForm() {
               보던 화면으로 돌아가기
             </Link>
             {/* 관리 페이지는 링크 하나라 비밀번호를 다시 물을 이유가 없고, 그 페이지가 서버에서
-                다시 판정합니다 (app/api/emoticons/admin requireAdmin). */}
+                다시 판정합니다 (app/api/admin/emoticons requireAdmin). */}
             {isAdmin && (
               <Link className="btn-link" href="/admin">
                 관리 화면

@@ -68,7 +68,8 @@ vi.mock('@/lib/rate-limit', async (importOriginal) => ({
 }));
 
 const alertsRoute = await import('@/app/api/ops/alerts/route');
-const readRoute = await import('@/app/api/ops/alerts/read/route');
+const oneAlert = await import('@/app/api/ops/alerts/[id]/route');
+const idCtx = (id: string) => ({ params: Promise.resolve({ id }) });
 const testRoute = await import('@/app/api/ops/alerts/test/route');
 const pushRoute = await import('@/app/api/ops/push/route');
 
@@ -170,34 +171,34 @@ describe('POST /api/ops/alerts — Grafana 웹훅', () => {
   });
 });
 
-describe('DELETE /api/ops/alerts — 목록에서 지우기', () => {
-  const del = (admin: boolean, query: string) => alertsRoute.DELETE(as(admin, `/api/ops/alerts${query}`, { method: 'DELETE' }));
+describe('DELETE — 목록에서 지우기', () => {
+  const delAll = (admin: boolean, query: string) => alertsRoute.DELETE(as(admin, `/api/ops/alerts${query}`, { method: 'DELETE' }));
+  const delOne = (admin: boolean, id: string) => oneAlert.DELETE(as(admin, `/api/ops/alerts/${id}`, { method: 'DELETE' }), idCtx(id));
 
   it('비로그인은 401, 일반 사용자는 403 — 지우지 않는다', async () => {
-    expect((await alertsRoute.DELETE(new Request(`${URL_BASE}/api/ops/alerts?id=1`, { method: 'DELETE' }))).status).toBe(401);
-    expect((await del(false, '?id=1')).status).toBe(403);
-    expect((await del(false, '?status=resolved')).status).toBe(403);
+    expect((await oneAlert.DELETE(new Request(`${URL_BASE}/api/ops/alerts/1`, { method: 'DELETE' }), idCtx('1'))).status).toBe(401);
+    expect((await delOne(false, '1')).status).toBe(403);
+    expect((await delAll(false, '?status=resolved')).status).toBe(403);
     expect(calls).toEqual([]);
   });
 
-  it('?id= 하나를 지운다', async () => {
-    const res = await del(true, '?id=12');
+  it('/api/ops/alerts/:id 는 하나를 지운다', async () => {
+    const res = await delOne(true, '12');
     expect(res.status).toBe(200);
     expect(await res.json()).toEqual({ dismissed: 1 });
     expect(calls).toEqual([{ fn: 'dismiss', args: [12] }]);
   });
 
   it('?status=resolved 는 풀린 것 전부', async () => {
-    const res = await del(true, '?status=resolved');
+    const res = await delAll(true, '?status=resolved');
     expect(res.status).toBe(200);
     expect(await res.json()).toEqual({ dismissed: 3 });
     expect(calls).toEqual([{ fn: 'dismissResolved', args: [] }]);
   });
 
-  it('무엇을 지울지 모호하면 400 — 아무것도 지우지 않는다', async () => {
-    for (const q of ['', '?id=abc', '?id=0', '?id=-3', '?id=1.5', '?status=firing', '?status=', '?id=1&status=resolved']) {
-      expect((await del(true, q)).status, q).toBe(400);
-    }
+  it('이상한 id · 무엇을 지울지 모르는 요청은 400 — 아무것도 지우지 않는다', async () => {
+    for (const id of ['abc', '0', '-3', '1.5']) expect((await delOne(true, id)).status, id).toBe(400);
+    for (const q of ['', '?id=1', '?status=firing', '?status=']) expect((await delAll(true, q)).status, q).toBe(400);
     expect(calls).toEqual([]);
   });
 });
@@ -206,7 +207,7 @@ describe('관리자 전용 — 목록 · 읽음 · 시험 알림', () => {
   it('비로그인은 401, 일반 사용자는 403 — DB 를 묻지 않는다', async () => {
     expect((await alertsRoute.GET(new Request(`${URL_BASE}/api/ops/alerts`))).status).toBe(401);
     expect((await alertsRoute.GET(as(false, '/api/ops/alerts'))).status).toBe(403);
-    expect((await readRoute.PUT(as(false, '/api/ops/alerts/read', { method: 'PUT' }))).status).toBe(403);
+    expect((await alertsRoute.PATCH(as(false, '/api/ops/alerts', { method: 'PATCH', headers: { 'content-type': 'application/json' }, body: '{"read":true}' }))).status).toBe(403);
     expect((await testRoute.POST(as(false, '/api/ops/alerts/test', { method: 'POST' }))).status).toBe(403);
     expect(calls).toEqual([]);
   });
@@ -222,10 +223,14 @@ describe('관리자 전용 — 목록 · 읽음 · 시험 알림', () => {
     expect((await res.json()).pushReady).toBe(true);
   });
 
-  it('읽음은 PUT — 원하는 상태를 받는다', async () => {
-    const res = await readRoute.PUT(as(true, '/api/ops/alerts/read', { method: 'PUT' }));
+  it('모두 읽음은 PATCH {read: true} — 원하는 상태를 받는다', async () => {
+    const patch = (body: string) =>
+      alertsRoute.PATCH(as(true, '/api/ops/alerts', { method: 'PATCH', headers: { 'content-type': 'application/json' }, body }));
+    const res = await patch('{"read":true}');
     expect(res.status).toBe(200);
     expect(await res.json()).toEqual({ updated: 2 });
+    expect((await patch('{"read":false}')).status).toBe(400);
+    expect((await patch('{}')).status).toBe(400);
   });
 
   it('시험 알림은 같은 길(적기 → after 로 요약 · 푸시)을 탄다', async () => {

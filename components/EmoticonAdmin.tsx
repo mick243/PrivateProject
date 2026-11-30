@@ -22,7 +22,7 @@ import Pagination from './Pagination';
  * 403 이 아니라 **없는 주소와 같은 화면**을 보여 줍니다(app/not-found.tsx 와 같은
  * 문구). "관리자 전용입니다" 는 그 자리에 무엇이 있는지를 알려 주는 말입니다.
  *
- * 목록은 서버가 페이지를 나눠 줍니다(GET /api/emoticons/admin → { rows, total }).
+ * 목록은 서버가 쪽을 나눠 줍니다(GET /api/admin/emoticons?limit=&offset= → { rows, total, hasMore }).
  * 고르는 칸(EmoticonPicker)이 전체를 한 번에 받는 것과 다른 이유는 여기서는
  * 지운 것까지 보고, 줄마다 미리보기 그림이 뜨기 때문입니다.
  *
@@ -82,12 +82,13 @@ export default function EmoticonAdmin() {
     setList({ kind: 'loading' });
     const sp = new URLSearchParams({
       status,
-      page: String(page),
-      pageSize: String(EMOTICON_ADMIN_PAGE_SIZE),
+      // 화면은 쪽 번호로 움직이고, 서버에는 limit · offset 으로 묻는다 (lib/paging.ts)
+      limit: String(EMOTICON_ADMIN_PAGE_SIZE),
+      offset: String((page - 1) * EMOTICON_ADMIN_PAGE_SIZE),
     });
     if (q.trim() !== '') sp.set('q', q.trim());
     try {
-      const res = await fetch(`/api/emoticons/admin?${sp}`, { cache: 'no-store' });
+      const res = await fetch(`/api/admin/emoticons?${sp}`, { cache: 'no-store' });
       if (!res.ok) {
         setList({ kind: 'failed', message: await errorOf(res, '목록을 불러오지 못했어요.') });
         return;

@@ -13,6 +13,7 @@ import { REPORT_DETAIL_MAX, REPORT_REASONS, REPORT_TARGETS } from './moderation-
 import { isKnownPushEndpoint } from './ops-alert-input';
 import { MAX_QUERY_RADIUS_KM } from './geo';
 import { normalizeDoc, toPlainText } from './rich-text';
+import { parsePaging } from './paging';
 
 /**
  * **`playerId` 는 어느 스키마에도 없습니다.**
@@ -432,7 +433,6 @@ export function parsePostQuery(searchParams: URLSearchParams) {
   };
 
   const rawSort = searchParams.get('sort') ?? '';
-  const rawOffset = Number(searchParams.get('offset'));
 
   return {
     // machineId 없음 = '전체' 탭
@@ -442,8 +442,8 @@ export function parsePostQuery(searchParams: URLSearchParams) {
     // playerId(= 내 추천 여부 표시용)는 쿼리스트링이 아니라 세션에서 옵니다.
     // 라우트가 붙입니다 — 받아 주면 남이 무엇을 추천했는지 훑을 수 있습니다.
     q: searchTerm(searchParams),
-    limit: Math.min(int('limit') ?? POSTS_PAGE_SIZE, 100),
-    offset: Number.isInteger(rawOffset) && rawOffset > 0 ? rawOffset : 0,
+    // 쪽 나누기는 모든 목록이 같은 규칙 (lib/paging.ts · 2026-11-30)
+    ...parsePaging(searchParams, { defaultLimit: POSTS_PAGE_SIZE, maxLimit: 100 }),
   };
 }
 
@@ -609,6 +609,9 @@ export const contentReportInputSchema = z.object({
 
 /** 신고 대상 종류 — 경로 /api/admin/reports/:targetType/:targetId 의 앞 칸 */
 export const reportTargetSchema = reportTarget;
+
+/** PATCH /api/ops/alerts — 지금 바꿀 수 있는 것은 '모두 읽음' 하나 (2026-11-30 에 PUT /api/ops/alerts/read 에서 옮김) */
+export const opsAlertsPatchSchema = z.object({ read: z.literal(true, { message: '바꿀 것을 {"read": true} 로 알려 주세요' }) });
 
 /** PATCH /api/admin/reports/:targetType/:targetId — 한 대상에 모인 신고 처리 (2026-11-29 에 PUT {targetType, targetId, action} 에서 옮김) */
 export const reportResolveSchema = z.object({

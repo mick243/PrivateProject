@@ -1,6 +1,6 @@
 # 오락실 파인더 — API 명세
 
-> 작성일: 2026-08-25 · **2026-11-29 갱신 — 라우트 68개 / 핸들러 101개 전부**(RESTful 점검 · 빠졌던 21개 채움 · 경로 바꿈 반영)
+> 작성일: 2026-08-25 · **2026-11-30 갱신 — 라우트 68개 / 핸들러 102개 전부**(RESTful 점검 — 11-29 빠졌던 21개 채움 · 경로 바꿈, 11-30 쪽 나누기 규칙 · 운영 알림 · 이모티콘 관리 경로)
 > 라우트를 더하면 이 문서에도 적으세요 — `tests/api-spec-coverage.test.ts` 가 빠진 경로를 잡습니다.
 > 출처: `app/api/` 전 라우트 전수 조사, [오락실파인더_기획서.html](../../오락실파인더_기획서.html)
 
@@ -80,6 +80,8 @@ if (!res.ok) setError(data.error ?? '기본 문구');
 - **GET 은 아무것도 바꾸지 않습니다**: 미리 불러오기 · 메일 보안 검사 · 로봇이 마음대로 보내는 요청이라, 쓰기나 비용(모델 호출)은 POST 로만.
   2026-11-29 에 메일 인증(`GET` 이 토큰을 쓰던 것)과 리뷰 AI 요약(`GET` 이 모델을 부르던 것)을 나눴습니다.
 - **관리자 처리는 `PATCH {action}`** 을 그 항목 경로에 — 신고 묶음 · 정보 고침 제보 · AI 추정. 버리기만 하는 것은 `DELETE`.
+- **쪽 나누기는 한 가지** (2026-11-30 · `lib/paging.ts`): 쪽으로 나눠 주는 목록은 `?limit=&offset=`(limit 은 상한이 있고 offset 은 0 부터)을 받고 `{<목록>, total, hasMore, limit, offset}` 으로 답합니다(limit · offset 은 서버가 다듬은 값). 지금 이 모양인 것: `GET /api/posts` · `GET /api/admin/emoticons`.
+  일부러 다른 것 — **최근 N건 피드**(`/api/reports` · `/api/arcades/:id/reports`)는 `limit` + `sinceHours` 만(4시간이면 사라지는 값이라 다음 쪽이 없음) · **통째로 주는 목록**(오락실 — 지도에 전부 그림 · 참조 목록 · 관리자 검수 목록은 상한만) · **글 안의 댓글 쪽**은 `commentOffset`(글 자체 필드와 갈라 읽으려고 이름에 comment). 잘못된 값은 400 이 아니라 기본값입니다 — 목록 화면은 늘 떠야 합니다.
 - **DELETE 의 응답**: 지운 뒤 화면이 다시 그릴 것이 있으면 `200` + 그 상태(`{post}` · `{reviews, arcade}` · `{arcadeIds}`), 없으면 `204`.
 - **신원은 오직 세션**: 쓰기는 `requirePlayer(request)`(비로그인 `401 {error: '로그인한 뒤 다시 시도해 주세요'}`), 개인 표시가 섞인 읽기는 `sessionPlayerId(request)`(비로그인 = `null`). **본문·쿼리의 `playerId` 는 어디서도 읽지 않습니다** — 스키마에 없어 zod 가 버립니다(`lib/validation.ts` 머리말). 제보만 로그인 없이 받고 그때 `playerId = null` 입니다.
 
@@ -213,7 +215,7 @@ if (!res.ok) setError(data.error ?? '기본 문구');
 
 ### `GET /api/posts`
 `machineId`(없음 = 전체 탭) · `category` · `sort=recent|popular`(popular = 추천 ≥ 5) · `limit`(기본 20, 상한 100) · `offset`. 내 추천 여부는 세션에서 옵니다.
-`200 {posts, notices, total, hasMore}` — `notices`는 탭·말머리·정렬과 무관하게 고정(최신 5), `posts`와 중복 없고 `total`에 **불포함**.
+`200 {posts, notices, total, hasMore, limit, offset}` — `notices`는 탭·말머리·정렬과 무관하게 고정(최신 5), `posts`와 중복 없고 `total`에 **불포함**.
 
 ### `POST /api/posts`
 `postInputSchema`: `{machineId|null, category, title, body?, bodyDoc?}` (로그인 필요 `401`) — `bodyDoc`은 zod가 아닌 `normalizeDoc`이 단독 검증(재귀 화이트리스트 중복 방지). **`noticeGuard`** 통과 필요. `201 {post}` · FK 위반 → `400 {error: '말머리 또는 게임을 다시 확인해 주세요'}`(500 아님).
@@ -305,7 +307,7 @@ multipart: `file`(레거시 별칭 `image` 허용). 로그인 필요 — **본�
 - `PATCH /api/emoticons/[id]` `{name}` 이름 바꾸기 · `{restore: true}` 되살리기 — 관리자 전용
 - `DELETE /api/emoticons/[id]` — 관리자 전용 · 목록에서 뺌(soft delete · 이미 쓴 글의 그림은 그대로)
 - `GET /api/emoticons/[id]/image` — 그림 바이트 · 오래 캐시(내용이 바뀌지 않음)
-- `GET /api/emoticons/admin?status=live|deleted|all&q=&page=&pageSize=` — 관리자 전용 관리 목록
+- `GET /api/admin/emoticons?status=live|deleted|all&q=&limit=&offset=` — 관리자 전용 관리 목록 → `{rows, total, hasMore, limit, offset}` (2026-11-30 에 옛 주소 `emoticons/admin?page=&pageSize=` 에서 옮김 — 관리자 목록은 모두 `admin/` 경로 아래로 · 공개 목록과는 주소를 갈라 둠: 지운 것이 고르는 칸에 새지 않게)
 
 ## 10. 지역 검색 (Places)
 
@@ -371,8 +373,10 @@ AI 보유 기종 추정 검수(추정은 (오락실, 기종) 짝이라 둘 다 �
 ### `POST /api/ops/alerts` — Grafana Cloud 알림 웹훅
 `OPS_ALERT_TOKEN` 이 없으면 `404` · 틀리면 `401`. 적고 바로 응답한 뒤 Gemini 로 요약 · 관리자 기기에 웹 푸시. 외부 도구가 정한 모양이라 REST 모양으로 바꾸지 않습니다.
 ### `GET /api/ops/alerts` → `200 {alerts, unread, pushReady}` — 관리자 전용 (종 아이콘이 1분마다)
-### `DELETE /api/ops/alerts?id=` · `DELETE /api/ops/alerts?status=resolved`(풀린 것 전부) — 관리자 전용
-### `PUT /api/ops/alerts/read` — 안 읽은 알림을 모두 읽음으로 — 관리자 전용
+### `DELETE /api/ops/alerts/[id]` — 알림 하나 · `DELETE /api/ops/alerts?status=resolved` — 풀린 것 전부 — 관리자 전용
+줄은 남기고 지운 시각만 찍음(반복 · 풀림이 와도 다시 안 뜸). 2026-11-30 에 `?id=` 를 경로로 옮김 · `?status=` 는 목록 전체를 거르는 것이라 쿼리.
+### `PATCH /api/ops/alerts` `{read: true}` — 안 읽은 알림을 모두 읽음으로 — 관리자 전용 → `200 {updated}`
+2026-11-30 에 옛 `PUT …/ops/alerts/read`(동사 경로)에서 옮김 — 목록 전체의 상태 일부를 바꾸는 것이라 컬렉션에 PATCH.
 ### `POST /api/ops/alerts/test` — 시험 알림 하나를 만들어 요약 · 푸시까지 — 관리자 전용 · `202` · `429`
 
 ### `GET /api/ops/push` → `200 {publicKey, devices}` · `PUT /api/ops/push`(본문 = `PushSubscription.toJSON()`) · `DELETE /api/ops/push?endpoint=` — 관리자 전용
