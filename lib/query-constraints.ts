@@ -176,6 +176,22 @@ const NON_PLACE_STEMS = [
 const NON_PLACE_ENDINGS = /(은|는|을|를|한|던|고|게|다|요|까|야|아서|어서|해서|가서|와서|면서)$/;
 
 /**
+ * 지역도 상호도 아닌 **군말**인가 — 장소 말(오락실) · 위치 말(근처) · 행동·꾸밈 말(찾아줘 · 있는).
+ *
+ * 파인더 검색칸이 "지명 해석에서 빠진 낱말" 중 상호 조각만 골라낼 때 씁니다
+ * (lib/finder-search.ts nameHints). '서울대입구 오락실' 의 '오락실' 은 상호 조각이 아닙니다.
+ */
+export function isFillerToken(raw: string): boolean {
+  const token = raw.toLowerCase();
+  if (token === '') return true;
+  if (GENERIC_STARTS.includes(token)) return true;
+  if (PLACE_SUFFIXES.includes(token)) return true;
+  if (NON_PLACE_WORDS.has(token)) return true;
+  if (NON_PLACE_STEMS.some((s) => token.startsWith(s))) return true;
+  return NON_PLACE_ENDINGS.test(token);
+}
+
+/**
  * 탐색 문장에서 **지역 이름**으로 보이는 부분 — "홍대 근처에 사볼 있는 오락실" 의 '홍대'.
  *
  * 2026-10-26 베타 QA 에서 "홍대 근처에 사볼 있는 오락실" 이 홍대를 버리고 지금 지도
