@@ -15,7 +15,7 @@
 import type { LatLngBox } from './geo';
 import { cleanPlaceQuery } from './chat-intent';
 import { machineTerms } from './machine-aliases';
-import { findPlaceQuery } from './query-constraints';
+import { findPlaceQuery, isFillerToken } from './query-constraints';
 import type { Machine } from './types';
 
 type Named = Pick<Machine, 'id' | 'name' | 'shortName'>;
@@ -28,6 +28,11 @@ export interface SearchReading {
   textQuery: string | null;
   /** 지명으로 물어볼 말 ('홍대 근처 사볼' → '홍대'). 없으면 null */
   placeQuery: string | null;
+  /**
+   * 지명으로 읽히지 않은 **상호 조각** ('서울대 짱' → ['짱']). 군말(오락실 · 근처)은 뺀다.
+   * 비어 있으면 지명만 친 것이다 ('서울대입구' → 그 주변, F-5).
+   */
+  nameHints: string[];
 }
 
 /**
@@ -60,17 +65,49 @@ export function readSearch(text: string, machines: readonly Named[]): SearchRead
   const placeQuery = textQuery
     ? cleanPlaceQuery(findPlaceQuery(textQuery, machines as Machine[]))
     : null;
+  // 지명에 들어간 낱말('서울대근처' → '서울대')과 군말을 빼고 남는 것이 상호 조각이다
+  const placeTokens = placeQuery ? placeQuery.split(' ') : [];
+  const nameHints = rest.filter((token) => {
+    const t = token.toLowerCase();
+    if (placeTokens.some((p) => t.startsWith(p))) return false;
+    return !isFillerToken(t);
+  });
   return {
     machineIds: hit.map((m) => m.id),
     machineNames: hit.map((m) => m.shortName),
     textQuery: textQuery || null,
     placeQuery,
+    nameHints,
   };
+}
+
+const squash = (s: string): string => s.toLowerCase().replace(/\s+/g, '');
+
+/**
+ * 상호 조각까지 **이름에** 다 든 곳이 딱 한 곳이면 그곳 ('서울대 짱' → 짱오락실 서울대입구점).
+ *
+ * 이름 · 주소 검색은 낱말마다 이름이나 주소에 걸리면 맞다고 보므로, '짱' 이 주소에만 든 곳도
+ * 결과에 섞일 수 있다. 상호 조각은 이름에서 다시 확인한다. 둘 이상이면(같은 상호의 지점들)
+ * 고르지 않는다 — 아무나 고르느니 모두 보여 준다.
+ */
+export function pickNamedMatch<T extends { id: number; name: string }>(
+  matches: readonly T[],
+  nameHints: readonly string[],
+): T | null {
+  if (nameHints.length === 0) return null;
+  const hints = nameHints.map(squash);
+  const named = matches.filter((a) => {
+    const n = squash(a.name);
+    return hints.every((h) => n.includes(h));
+  });
+  return named.length === 1 ? named[0] : null;
 }
 
 /**
  * 무엇을 할지.
- *  - `fit`   이름 · 주소로 찾은 곳이 여럿 — 모두 지도에 맞춘다 ('부천' → 부천의 13곳)
+ *  - `pick`  상호 조각까지 이름에 든 곳이 딱 한 곳 — 그곳을 고른다 ('서울대 짱').
+ *            지명이 섞여 있어도 동네보다 앞선다: 지명만으로는 쓰지 않을 낱말을 더 쳤기 때문이다
+ *  - `fit`  이름 · 주소로 찾은 곳이 여럿 — 모두 지도에 맞춘다 ('부천' → 부천의 13곳)
  *  - `place` 찾은 곳이 한 곳 이하인데 지명으로 읽힌다 — 그 위치 주변을 보여 준다
  *            ('서울대입구' 는 이름에 그 말이 든 1곳보다 역 주변이 답이다)
  *  - `none`  찾은 것도 지명도 없다
@@ -80,10 +117,14 @@ export function readSearch(text: string, machines: readonly Named[]): SearchRead
 export function chooseSearchAction({
   textMatches,
   placeQuery,
+  namedPick = false,
 }: {
   textMatches: number;
   placeQuery: string | null;
-}): { action: 'fit' | 'place' | 'none'; fallbackFit: boolean } {
+  /** pickNamedMatch 가 한 곳을 골랐나 */
+  namedPick?: boolean;
+}): { action: 'pick' | 'fit' | 'place' | 'none'; fallbackFit: boolean } {
+  if (namedPick) return { action: 'pick', fallbackFit: false };
   if (textMatches >= 2) return { action: 'fit', fallbackFit: false };
   if (placeQuery) return { action: 'place', fallbackFit: textMatches === 1 };
   if (textMatches === 1) return { action: 'fit', fallbackFit: false };

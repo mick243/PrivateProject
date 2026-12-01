@@ -42,6 +42,7 @@ import {
   boxOf,
   chooseSearchAction,
   favoritesPool,
+  pickNamedMatch,
   readSearch,
 } from '@/lib/finder-search';
 import { provinceOf } from '@/lib/region-cluster';
@@ -1135,6 +1136,23 @@ export default function ArcadeFinder() {
   };
 
   /**
+   * 상호 조각까지 맞는 **한 곳**을 고른다 ('서울대 짱' → 짱오락실 서울대입구점).
+   * 목록에서 그 줄을 누른 것과 같다 — 선택하고 상세를 연다. 지도는 그곳으로 옮기되
+   * fitResults 처럼 둘레가 보이는 줌에 둔다. 검색어는 남긴다.
+   */
+  const pickResult = (raw: string, text: string, arcade: Arcade) => {
+    setInterp({ raw, textQ: text, placeLabel: null });
+    setPlaceNotice(null);
+    setFocusPoint((prev) => ({
+      lat: arcade.lat,
+      lng: arcade.lng,
+      zoom: SPOT_ZOOM - 2,
+      nonce: (prev?.nonce ?? 0) + 1,
+    }));
+    openDetail(arcade.id);
+  };
+
+  /**
    * 검색칸 Enter (와 옆 단추). 친 말을 도우미와 같은 규칙으로 읽는다 (lib/finder-search.ts, F-5).
    *
    *  - 게임 이름('사볼' · '투덱')은 게임 칩을 켠다
@@ -1214,11 +1232,17 @@ export default function ArcadeFinder() {
       const matches = (data.arcades as Arcade[]) ?? [];
       const placeQuery =
         reading.placeQuery && isPlaceQuery(reading.placeQuery) ? reading.placeQuery : null;
+      const picked = pickNamedMatch(matches, reading.nameHints);
       const { action, fallbackFit } = chooseSearchAction({
         textMatches: matches.length,
         placeQuery,
+        namedPick: picked !== null,
       });
 
+      if (action === 'pick' && picked) {
+        pickResult(raw, text, picked);
+        return;
+      }
       if (action === 'fit') {
         fitResults(raw, text, matches);
         return;
