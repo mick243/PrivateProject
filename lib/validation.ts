@@ -657,3 +657,11 @@ export const arcadeInfoResolveSchema = z.object({
   action: z.enum(['apply', 'dismiss']),
   hoursText: boundedOptionalText(INFO_HOURS_MAX, '영업시간은'),
 });
+
+/** POST /api/usage/views — 화면에 머문 시간 (이용 통계 · migrate-089). 주소는 목록에 있는 것만 셉니다 (lib/usage-stats.ts) */
+export const usageViewSchema = z.object({
+  page: z.string().min(1).max(200),
+  // 브라우저가 30분 넘게 보내지 않지만, 서버도 한 번 더 자릅니다 (DWELL_MAX_MS)
+  ms: z.number().int().min(0).max(24 * 3_600_000),
+  view: z.boolean(),
+});

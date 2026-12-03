@@ -4,6 +4,7 @@ import HistoryBar from '@/components/HistoryBar';
 import OpsAlertBell from '@/components/OpsAlertBell';
 import PwaSetup from '@/components/PwaSetup';
 import TopNav from '@/components/TopNav';
+import UsageBeacon from '@/components/UsageBeacon';
 import ZoomReset from '@/components/ZoomReset';
 import { THEME_INIT_SCRIPT } from '@/lib/theme';
 import { publicAppUrl } from '@/lib/app-url';
@@ -91,6 +92,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <PwaSetup />
         {/* 로그인처럼 화면만 바꾸는 이동에서 iOS 확대가 다음 화면까지 남지 않게 (components/ZoomReset.tsx) */}
         <ZoomReset />
+        {/* 화면에 머문 시간 — 관리자 이용 통계(/admin/stats)용. 누구인지는 보내지 않습니다 (components/UsageBeacon.tsx) */}
+        <UsageBeacon />
       </body>
     </html>
   );

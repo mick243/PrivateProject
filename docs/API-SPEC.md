@@ -1,6 +1,6 @@
 # 오락실 파인더 — API 명세
 
-> 작성일: 2026-08-25 · **2026-11-30 갱신 — 라우트 68개 / 핸들러 102개 전부**(RESTful 점검 — 11-29 빠졌던 21개 채움 · 경로 바꿈, 11-30 쪽 나누기 규칙 · 운영 알림 · 이모티콘 관리 경로)
+> 작성일: 2026-08-25 · **2026-12-03 갱신 — 라우트 70개 / 핸들러 104개 전부**(12-03 이용 통계 2개 · RESTful 점검 — 11-29 빠졌던 21개 채움 · 경로 바꿈, 11-30 쪽 나누기 규칙 · 운영 알림 · 이모티콘 관리 경로)
 > 라우트를 더하면 이 문서에도 적으세요 — `tests/api-spec-coverage.test.ts` 가 빠진 경로를 잡습니다.
 > 출처: `app/api/` 전 라우트 전수 조사, [오락실파인더_기획서.html](../../오락실파인더_기획서.html)
 
@@ -381,6 +381,12 @@ AI 보유 기종 추정 검수(추정은 (오락실, 기종) 짝이라 둘 다 �
 
 ### `GET /api/ops/push` → `200 {publicKey, devices}` · `PUT /api/ops/push`(본문 = `PushSubscription.toJSON()`) · `DELETE /api/ops/push?endpoint=` — 관리자 전용
 이 기기의 웹 푸시 켜기 · 끄기. 구독은 브라우저가 준 `endpoint`(긴 URL)로 가려서 경로가 아니라 쿼리로 받습니다 — 클라이언트는 우리 쪽 id 를 모릅니다.
+
+### `POST /api/usage/views {page, ms, view}` → `204` — 화면에 머문 시간 (이용 통계 · migrate-089 · 2026-12-03)
+로그인 필요 없음. 브라우저(`components/UsageBeacon.tsx`)가 화면을 떠날 때 `sendBeacon` 으로 보내므로 늘 `204`(본문이 틀리면 `400`). `view: true` 는 방문 1회 + 시간, `false` 는 같은 방문의 이어진 시간만. 앱이 아는 화면(`lib/usage-routes-list.ts`)이 아니면 조용히 버리고, 한 번에 30분까지만 셉니다. 계정 · IP 를 기록하지 않고, 프로세스 메모리에 더했다가 1분마다 DB 에 씁니다.
+
+### `GET /api/admin/stats?days=1|7|30` → `200 {from, to, pages, apis}` — 관리자 전용 (화면 `/admin/stats`)
+오늘(한국 날짜)을 포함한 최근 n일 합계(기본 7). `pages: [{page, views, dwellMs, avgDwellMs}]` · `apis: [{method, route, calls, errors(5xx), avgMs}]`. 앱의 모든 화면 · API 를 기록이 없어도 0 으로 넣어 줍니다 — 한 번도 안 불린 API 를 보려고요(`/api/health` · `/api/metrics` 와 관리 화면은 뺍니다). 다른 `days` 는 `400`. 최근 1분 몫은 아직 없을 수 있습니다.
 
 ---
 

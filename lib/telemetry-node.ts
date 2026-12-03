@@ -2,6 +2,7 @@ import { monitorEventLoopDelay } from 'node:perf_hooks';
 import { NodeTracerProvider, type ReadableSpan, type SpanProcessor } from '@opentelemetry/sdk-trace-node';
 import { promMetrics } from './prometheus';
 import { recordHttp, startReporter } from './telemetry';
+import { recordApiCall, startUsageFlusher, usageEnabled } from './usage-stats';
 import { logger } from './log';
 
 const log = logger('telemetry');
@@ -21,6 +22,12 @@ const log = logger('telemetry');
 const IGNORE = [/^\/_next\//, /^\/api\/health$/, /^\/api\/metrics$/, /^\/favicon/, /^\/__nextjs/, /^\/\.well-known\//];
 
 class PulseSpanProcessor implements SpanProcessor {
+  /** Pulse · Prometheus 가 둘 다 꺼져 있으면 recordHttp 는 부르지 않습니다 (이용 통계만 셉니다) */
+  private readonly http: boolean;
+  constructor(http: boolean) {
+    this.http = http;
+  }
+
   onStart(): void {}
 
   onEnd(span: ReadableSpan): void {
@@ -34,7 +41,10 @@ class PulseSpanProcessor implements SpanProcessor {
 
     const status = Number(a['http.status_code'] ?? a['http.response.status_code'] ?? 0);
     const [sec, nanos] = span.duration;
-    recordHttp(`${method} ${route}`, status, sec * 1000 + nanos / 1e6);
+    const ms = sec * 1000 + nanos / 1e6;
+    if (this.http) recordHttp(`${method} ${route}`, status, ms);
+    // 이용 통계(/admin/stats) — 앱이 아는 API 만 셉니다 (lib/usage-stats.ts)
+    recordApiCall(method, route, status, ms);
   }
 
   shutdown(): Promise<void> {
@@ -79,18 +89,22 @@ export function startTelemetry(): boolean {
   const pulse = startReporter();
   // 레지스트리를 만들면서 lib/telemetry.ts 의 기록 지점에 싱크를 단다
   const prometheus = promMetrics() !== null;
-  // 둘 다 꺼져 있으면 OTel 도 켜지 않는다 — 스팬을 만드는 비용조차 들이지 않는다
-  if (!pulse && !prometheus) return false;
+  // 이용 통계(lib/usage-stats.ts)는 기본으로 켜져 있다 — USAGE_STATS=off 면 꺼진다
+  const usage = usageEnabled();
+  if (usage) startUsageFlusher();
+  // 셋 다 꺼져 있으면 OTel 도 켜지 않는다 — 스팬을 만드는 비용조차 들이지 않는다
+  if (!pulse && !prometheus && !usage) return false;
 
   // Prometheus 는 기본 지표(nodejs_eventloop_lag_*)가 따로 잰다. 이 히스토그램은 Pulse 의 창 단위 값용
   if (pulse) startLoopLagMonitor();
-  const provider = new NodeTracerProvider({ spanProcessors: [new PulseSpanProcessor()] });
+  const provider = new NodeTracerProvider({ spanProcessors: [new PulseSpanProcessor(pulse || prometheus)] });
   provider.register();
   g.__telemetryStarted = true;
 
   const sinks = [
     pulse && `Pulse → ${process.env.PULSE_API_URL} (agent ${process.env.PULSE_AGENT_ID ?? 'arcade-finder'}) · 이벤트 루프 감시 ${LOOP_RESOLUTION_MS}ms`,
     prometheus && 'Prometheus → GET /api/metrics',
+    usage && '이용 통계 → DB (1분마다 · /admin/stats)',
   ].filter(Boolean);
   log.info('계측 시작', { sinks });
   return true;
