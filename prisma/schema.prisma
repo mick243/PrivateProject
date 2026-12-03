@@ -647,3 +647,27 @@ model player_blocks {
 
   @@id([blocker_id, blocked_id])
 }
+
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+/// 이용 통계 — 화면별 하루 합계 (db/migrate-089-usage-stats.sql). 사람을 가리키는 칸이 없다.
+model usage_page_daily {
+  day      DateTime @db.Date
+  page     String
+  views    Int      @default(0)
+  dwell_ms BigInt   @default(0)
+
+  @@id([day, page])
+}
+
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+/// 이용 통계 — API 별 하루 합계 (db/migrate-089-usage-stats.sql). errors 는 5xx 만 센다.
+model usage_api_daily {
+  day      DateTime @db.Date
+  method   String
+  route    String
+  calls    Int      @default(0)
+  errors   Int      @default(0)
+  total_ms BigInt   @default(0)
+
+  @@id([day, method, route])
+}

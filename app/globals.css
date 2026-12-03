@@ -6281,3 +6281,20 @@ a.row-title:hover {
     display: inline-block;
   }
 }
+
+/* ── 이용 통계 (/admin/stats · components/UsageStatsPanel.tsx) ── */
+.usage-range {
+  margin: 0 0 8px;
+}
+.usage-unseen {
+  margin-top: 12px;
+}
+.usage-unseen summary {
+  cursor: pointer;
+  color: var(--muted);
+}
+.usage-never {
+  margin: 8px 0 0;
+  padding-left: 18px;
+  columns: 2 280px;
+}

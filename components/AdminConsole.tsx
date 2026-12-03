@@ -651,6 +651,9 @@ export default function AdminConsole() {
           <p className="muted small">사용자가 낸 신고 · 정보 고침 제보, 계정 정지, AI 가 찾은 보유 기종을 처리해요.</p>
         </div>
         <div className="form-actions">
+          <Link className="btn btn-sm" href="/admin/stats">
+            이용 통계
+          </Link>
           <Link className="btn btn-sm" href="/admin/emoticons">
             이모티콘 관리
           </Link>
