@@ -164,7 +164,7 @@ if (!res.ok) setError(data.error ?? '기본 문구');
 `{nickname, password, passwordConfirm}`. 레이트리밋 키를 로그인과 **분리**(`signup:` 접두 — 남의 가입 실패가 기존 사용자를 잠그면 안 됨). 중복 닉네임·이메일 → `409 {error, field}`(의도적으로 숨기지 않음 — 숨기면 가입 자체가 불가능). 400·409 의 `field`(`nickname` · `email` · `password` · `passwordConfirm` · `termsAccepted`)는 가입 화면이 **그 칸을 묻는 단계로 되돌아가는** 데 씁니다(가입은 4단계 — `components/SignupForm.tsx`). 성공 → `201 {user}` + 세션 쿠키(가입 즉시 로그인).
 
 ### `POST /api/auth/logout` → `200 {user: null}` + 쿠키 삭제
-세션이 있으면 계정의 세대 번호(`token_epoch`)를 올려 **그 계정의 모든 기기를 함께 로그아웃**합니다. 쿠키만 지우면 그 값을 복사해 둔 쪽이 7일 동안 그대로 통했습니다 (2026-12-14 QA F5). 로그인하지 않은 채 불러도 `200`.
+쿠키의 세션 번호(`sid`)를 `revoked_sessions`(migrate-090)에 적어 **이 기기의 세션만** 끊습니다 — 같은 계정의 다른 기기는 그대로입니다. 쿠키만 지우던 때는 그 값을 복사해 둔 쪽이 7일 동안 그대로 통했습니다 (2026-12-14 QA F5). 세션 번호가 없는 옛 쿠키(2026-12-14 전 발급)는 고를 수 없어 계정 세대 번호(`token_epoch`)를 올립니다 — 그 계정의 모든 기기가 함께 끊깁니다. 전부 끊기는 `DELETE /api/account/sessions`(다른 기기 모두 로그아웃)의 몫입니다. 로그인하지 않은 채 불러도 `200`.
 
 ### `GET /api/auth/session`
 쿠키를 읽고 DB에서 닉네임·`is_admin`을 재조회. `200 {user}` | `{user: null}`. 계정이 사라졌으면 쿠키도 삭제.
