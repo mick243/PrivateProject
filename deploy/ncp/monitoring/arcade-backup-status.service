@@ -1,0 +1,25 @@
+# /etc/systemd/system/arcade-backup-status.service — install-monitoring.sh 가 넣는다
+#
+# 백업 폴더와 백업 · 복구 리허설 작업의 마지막 결과를 재서 node_exporter 의 textfile 폴더에 쓴다.
+# arcade-backup-status.timer 가 5분마다 부른다. 알림 규칙은 rules.yml 의 Backup* · RestoreRehearsal*.
+[Unit]
+Description=오락실 파인더 감시 — 백업 상태 재기
+
+[Service]
+Type=oneshot
+ExecStart=/opt/arcade-monitoring/bin/backup-status /var/lib/arcade-monitoring/textfile/backup.prom
+# 백업 폴더(arcade 소유)를 읽기만 한다. 권한을 떼면 root 도 파일 권한을 따르므로 읽기 권한 하나만 남긴다
+CapabilityBoundingSet=CAP_DAC_READ_SEARCH
+# 상위 폴더 /var/lib/arcade-monitoring(750 arcade-monitor)을 지나가려면 그 그룹이 필요하다 (process-memory 와 같음)
+SupplementaryGroups=arcade-monitor
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=/var/lib/arcade-monitoring/textfile
+ProtectHome=true
+PrivateTmp=true
+Nice=10
+IOSchedulingClass=idle
+MemoryMax=32M
+# 5분마다 도는 일이라 "Started · Finished" 를 저널에 쌓지 않는다 — 실패(경고 이상)는 남는다
+LogLevelMax=warning
+SyslogLevel=err

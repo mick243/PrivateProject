@@ -25,6 +25,13 @@ mkdir -p "$BACKUP_DIR"
 
 # 1. DB — custom 형식(-Fc)은 압축되고 pg_restore 로 테이블 단위 복구가 됩니다
 pg_dump -w -Fc --no-owner --dbname="$DATABASE_URL" --file="$BACKUP_DIR/db-$STAMP.dump.tmp"
+# 목차를 읽을 수 있어야 복구할 수 있는 덤프다 — 디스크가 차서 잘린 파일이 db-*.dump 이름을 달지 못하게 한다.
+# (이름이 붙은 덤프의 시각과 크기를 arcade-backup-status 가 지표로 낸다)
+if ! pg_restore --list "$BACKUP_DIR/db-$STAMP.dump.tmp" >/dev/null; then
+  rm -f "$BACKUP_DIR/db-$STAMP.dump.tmp"
+  echo "덤프의 목차를 읽지 못했습니다 — 잘렸거나 깨진 덤프라 버렸습니다" >&2
+  exit 1
+fi
 mv "$BACKUP_DIR/db-$STAMP.dump.tmp" "$BACKUP_DIR/db-$STAMP.dump"
 
 # 2. 첨부 — DB 밖 파일 (lib/uploads.ts). 없으면 건너뜁니다

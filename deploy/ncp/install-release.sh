@@ -176,9 +176,12 @@ step "5. systemd unit"
 install -m 644 "$APP/deploy/arcade-finder.service" /etc/systemd/system/arcade-finder.service
 install -m 644 "$APP/deploy/arcade-finder-backup.service" /etc/systemd/system/arcade-finder-backup.service
 install -m 644 "$APP/deploy/arcade-finder-backup.timer" /etc/systemd/system/arcade-finder-backup.timer
+# 달마다 복구 리허설 (1일 05:00 · 앱 띄우기는 건너뜀). 결과는 arcade-backup-status 가 지표로 낸다(감시를 깐 서버)
+install -m 644 "$APP/deploy/ncp/arcade-restore-rehearsal.service" /etc/systemd/system/arcade-restore-rehearsal.service
+install -m 644 "$APP/deploy/ncp/arcade-restore-rehearsal.timer" /etc/systemd/system/arcade-restore-rehearsal.timer
 systemctl daemon-reload
-systemctl enable arcade-finder arcade-finder-backup.timer >/dev/null 2>&1
-systemctl start arcade-finder-backup.timer
+systemctl enable arcade-finder arcade-finder-backup.timer arcade-restore-rehearsal.timer >/dev/null 2>&1
+systemctl start arcade-finder-backup.timer arcade-restore-rehearsal.timer
 
 if [[ "${SKIP_MIGRATE:-}" == "1" ]]; then
   step "6. 마이그레이션 건너뜀 (SKIP_MIGRATE=1) — 서비스도 띄우지 않습니다"
