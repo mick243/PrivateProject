@@ -8,7 +8,13 @@ import { promisify } from 'node:util';
 import { NextResponse } from 'next/server';
 import { SESSION_COOKIE, type SessionUser } from './auth-types';
 import { emailForStorage, isEmailMaskingOn, maskEmail } from './email-mask';
-import { noteLoginFailure as noteLoginFailureSql, takeLoginAttempt as takeLoginAttemptSql } from './typed-sql';
+import {
+  noteLoginFailure as noteLoginFailureSql,
+  recalcArcadeRating,
+  recalcChartStats,
+  recalcPostStats,
+  takeLoginAttempt as takeLoginAttemptSql,
+} from './typed-sql';
 import { isUniqueViolation, violatedConstraint } from './pg-errors';
 import { getPrismaClient } from './prisma';
 import { logger } from './log';
@@ -803,14 +809,48 @@ export async function verifyPlayerPassword(
  * 첨부 **파일**은 디스크에 남습니다 (post_images 행만 사라짐). 고아 파일 정리는
  * 배치의 몫입니다 (docs/QA-LAUNCH-READINESS.md M2).
  *
+ * 남의 오락실 · 채보 · 글에 쌓여 있던 **집계(평점 · 투표 수 · 특수 표시 · 댓글 · 추천 수)는
+ * 같은 트랜잭션에서 다시 셉니다.** CASCADE 는 행만 지우고 캐시 칸은 그대로 두므로, 가만두면
+ * 가입 → 투표 → 탈퇴를 되풀이해 서열표를 틀어 놓을 수 있었습니다 (2026-12-14 QA F1).
+ *
  * 지운 계정의 쿠키는 **다음 요청부터 통하지 않습니다** — getSession 이 players 를
  * 보고 줄이 없으면 세션도 없는 것으로 봅니다. 서명은 7일간 유효한 채로 남지만
  * 가리키는 곳이 사라졌습니다. 쿠키 자체는 라우트가 지웁니다.
  */
 export async function deleteAccount(playerId: number): Promise<boolean> {
   const prisma = await getPrismaClient();
-  const { count } = await prisma.players.deleteMany({ where: { id: playerId, is_admin: false } });
-  return count > 0;
+  return prisma.$transaction(async (tx) => {
+    // CASCADE 로 사라질 행이 **남의 것**에 쌓아 둔 집계를 먼저 모읍니다. 지운 뒤에는 어디를
+    // 다시 세야 할지 알 길이 없습니다. 본인 글은 글째 사라지므로 셀 필요가 없습니다.
+    const [reviews, clears, specials, comments, likes] = await Promise.all([
+      tx.arcade_reviews.findMany({ where: { player_id: playerId }, select: { arcade_id: true } }),
+      tx.clear_records.findMany({ where: { player_id: playerId }, select: { chart_id: true } }),
+      tx.special_marks.findMany({ where: { player_id: playerId }, select: { chart_id: true } }),
+      tx.post_comments.findMany({
+        where: { player_id: playerId, posts: { player_id: { not: playerId } } },
+        select: { post_id: true },
+      }),
+      tx.post_likes.findMany({
+        where: { player_id: playerId, posts: { player_id: { not: playerId } } },
+        select: { post_id: true },
+      }),
+    ]);
+
+    const { count } = await tx.players.deleteMany({ where: { id: playerId, is_admin: false } });
+    if (count === 0) return false;
+
+    // 같은 트랜잭션에서 다시 셉니다 — 탈퇴만 반영되고 숫자는 옛것인 순간이 밖에 보이지 않게.
+    for (const id of new Set(reviews.map((r) => r.arcade_id))) {
+      await tx.$queryRawTyped(recalcArcadeRating(id));
+    }
+    for (const id of new Set([...clears, ...specials].map((r) => r.chart_id))) {
+      await tx.$queryRawTyped(recalcChartStats(id));
+    }
+    for (const id of new Set([...comments, ...likes].map((r) => r.post_id))) {
+      await tx.$queryRawTyped(recalcPostStats(id));
+    }
+    return true;
+  });
 }
 
 /**
@@ -886,6 +926,12 @@ export async function nicknameStatus(
  * 제한이 없는 것과 같습니다.
  */
 const MAX_FAILURES = 8;
+/**
+ * IP 키의 한도. 계정 키보다 넉넉합니다 — 한 주소 뒤에 여러 사람(PC방 · 학교 · 통신사 NAT)이
+ * 있을 수 있고, 이 키는 그 사람들의 실패를 **함께** 셉니다. 성공은 refundLoginAttempt 로 돌려주므로
+ * 이 수는 "10분 동안 이 주소에서 틀린 횟수" 입니다.
+ */
+export const MAX_IP_FAILURES = 20;
 const LOCK_MINUTES = 10;
 
 /**
@@ -938,22 +984,38 @@ export async function noteLoginFailure(key: string): Promise<void> {
  * (로그인 · /account 본인 확인)은 이쪽을 씁니다. 가입처럼 **실패만** 세는 곳은
  * 대조가 없어 틈이 문제 되지 않으므로 앞의 두 함수를 그대로 씁니다.
  */
-export async function takeLoginAttempt(key: string): Promise<number> {
+export async function takeLoginAttempt(key: string, maxFailures = MAX_FAILURES): Promise<number> {
   const prisma = await getPrismaClient();
   // 원자적 UPSERT 한 문장 — prisma/sql/takeLoginAttempt.sql
-  const [row] = await prisma.$queryRawTyped(takeLoginAttemptSql(key, LOCK_MINUTES, MAX_FAILURES));
+  const [row] = await prisma.$queryRawTyped(takeLoginAttemptSql(key, LOCK_MINUTES, maxFailures));
 
   // 낡은 줄 청소는 noteLoginFailure 와 같습니다.
   await prisma.login_failures.deleteMany({
     where: { until: { lt: new Date(Date.now() - 24 * 60 * 60 * 1000) } },
   });
 
-  if (!row || row.count <= MAX_FAILURES) return 0;
+  if (!row || row.count <= maxFailures) return 0;
   const left = row.until.getTime() - Date.now();
   return left > 0 ? Math.ceil(left) : 0;
 }
 
-/** 성공했으니 카운터를 비웁니다 */
+/**
+ * 성공한 시도 **한 번만** 돌려줍니다 — 미리 센 것(takeLoginAttempt)을 하나 뺍니다.
+ *
+ * IP 키에 씁니다. 예전에는 성공하면 IP 키도 통째로 비웠는데, 그러면 남의 계정에 7번 틀리고
+ * 자기 계정으로 한 번 맞히는 것만으로 횟수가 0 이 되어 IP 제한이 없는 것과 같았습니다
+ * (2026-12-14 QA S1). 하나만 빼면 성공은 세지 않고 실패는 그대로 쌓입니다.
+ * 이미 잠긴 키는 건드리지 않습니다(잠긴 동안에는 대조까지 오지 않으므로 생길 일도 없습니다).
+ */
+export async function refundLoginAttempt(key: string): Promise<void> {
+  const prisma = await getPrismaClient();
+  await prisma.login_failures.updateMany({
+    where: { key, count: { gt: 0 }, until: { gt: new Date() } },
+    data: { count: { decrement: 1 } },
+  });
+}
+
+/** 성공했으니 카운터를 비웁니다 (계정 키) */
 export async function clearLoginFailures(key: string): Promise<void> {
   const prisma = await getPrismaClient();
   await prisma.login_failures.deleteMany({ where: { key } });

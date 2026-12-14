@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { badId, handle, notFound, parseId } from '@/lib/api-errors';
 import { getArcade } from '@/lib/arcades';
+import { recordAdminAction, reviewSnapshot } from '@/lib/admin-audit';
 import { requireAdmin } from '@/lib/auth';
 import { deleteReviewById, listReviews } from '@/lib/reviews';
 
@@ -25,8 +26,10 @@ async function onDelete(request: Request, ctx: Ctx) {
   const admin = await requireAdmin(request);
   if (!admin.ok) return admin.response;
 
+  const snapshot = await reviewSnapshot(reviewId);
   const deleted = await deleteReviewById(arcadeId, reviewId);
   if (!deleted) return notFound('지울 리뷰가 없어요');
+  await recordAdminAction(admin.user.playerId, 'review.delete', reviewId, snapshot ?? { arcadeId });
 
   return NextResponse.json({
     reviews: await listReviews(arcadeId),

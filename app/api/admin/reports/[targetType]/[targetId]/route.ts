@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { badId, handle, parseBody, parseId } from '@/lib/api-errors';
+import { recordAdminAction } from '@/lib/admin-audit';
 import { requireAdmin } from '@/lib/auth';
 import { resolveReports } from '@/lib/moderation';
 import { reportResolveSchema, reportTargetSchema } from '@/lib/validation';
@@ -33,6 +34,10 @@ async function onPatch(request: Request, ctx: Ctx) {
     targetId,
     action: body.value.action,
     adminId: guard.user.playerId,
+  });
+  await recordAdminAction(guard.user.playerId, 'content_report.resolve', targetId, {
+    targetType: targetType.data,
+    action: body.value.action,
   });
   return NextResponse.json(result);
 }

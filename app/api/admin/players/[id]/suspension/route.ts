@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { z } from 'zod';
 import { badId, fail, handle, notFound, parseBody, parseId } from '@/lib/api-errors';
+import { recordAdminAction } from '@/lib/admin-audit';
 import { requireAdmin } from '@/lib/auth';
 import { suspendPlayer, SuspendError, unsuspendPlayer } from '@/lib/moderation';
 import { suspendInputSchema } from '@/lib/validation';
@@ -45,6 +46,10 @@ async function onPut(request: Request, ctx: Ctx) {
       days: body.value.days,
       reason: body.value.reason,
     });
+    await recordAdminAction(guard.user.playerId, 'player.suspend', id, {
+      days: body.value.days,
+      reason: body.value.reason ?? null,
+    });
     return NextResponse.json(result);
   } catch (err) {
     if (err instanceof SuspendError) return fail(err.status, err.message);
@@ -57,9 +62,9 @@ async function onDelete(request: Request, ctx: Ctx) {
   if (!guard.ok) return guard.response;
   const id = parseId((await ctx.params).id);
   if (id === null) return badId();
-  return (await unsuspendPlayer(id))
-    ? NextResponse.json({ suspended: false })
-    : notFound('계정을 찾을 수 없어요. 탈퇴했을 수 있어요');
+  if (!(await unsuspendPlayer(id))) return notFound('계정을 찾을 수 없어요. 탈퇴했을 수 있어요');
+  await recordAdminAction(guard.user.playerId, 'player.unsuspend', id);
+  return NextResponse.json({ suspended: false });
 }
 
 export const PUT = handle(onPut);

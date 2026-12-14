@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { badId, forbidden, handle, needLogin, notFound, parseId } from '@/lib/api-errors';
-import { isAdminRequest, sessionPlayerId } from '@/lib/auth';
+import { commentSnapshot, recordAdminAction } from '@/lib/admin-audit';
+import { getSession } from '@/lib/auth';
 import { deleteComment, deleteCommentAsAdmin, getPost } from '@/lib/board';
 
 export const runtime = 'nodejs';
@@ -21,16 +22,21 @@ async function onDelete(request: Request, ctx: Ctx) {
   const commentId = parseId(params.commentId);
   if (postId === null || commentId === null) return badId();
 
-  const playerId = await sessionPlayerId(request);
-  const isAdmin = await isAdminRequest(request);
+  const session = await getSession(request);
+  const playerId = session?.playerId ?? null;
+  const isAdmin = session?.isAdmin === true;
   if (!isAdmin && playerId === null) return needLogin();
 
   const rawOffset = Number(new URL(request.url).searchParams.get('commentOffset'));
   const commentOffset = Number.isInteger(rawOffset) && rawOffset > 0 ? rawOffset : 0;
 
+  const snapshot = isAdmin ? await commentSnapshot(commentId) : null;
   const removedFrom = isAdmin
     ? await deleteCommentAsAdmin(commentId)
     : await deleteComment(commentId, playerId!);
+  if (isAdmin && removedFrom !== null && snapshot) {
+    await recordAdminAction(playerId!, 'comment.delete', commentId, snapshot);
+  }
 
   if (removedFrom === null) {
     // 관리자에게는 "없는 댓글", 그 외에는 "남의 댓글" — 관리자는 소유자 검사를

@@ -1,7 +1,8 @@
 import { NextResponse } from 'next/server';
 import { json } from '@/lib/http';
 import { badId, fail, forbidden, handle, notFound, parseBody, parseId } from '@/lib/api-errors';
-import { isAdminRequest, requirePlayer, sessionPlayerId } from '@/lib/auth';
+import { recordAdminAction } from '@/lib/admin-audit';
+import { getSession, requirePlayer, sessionPlayerId } from '@/lib/auth';
 import { deletePost, deletePostAsAdmin, getPost, updatePost } from '@/lib/board';
 import { isForeignKeyViolation } from '@/lib/pg-errors';
 import { postInputSchema } from '@/lib/validation';
@@ -90,8 +91,13 @@ async function onDelete(request: Request, ctx: Ctx) {
   const existing = await getPost(id, null);
   if (!existing) return NOT_FOUND();
 
-  if (await isAdminRequest(request)) {
+  const session = await getSession(request);
+  if (session?.isAdmin) {
     await deletePostAsAdmin(id);
+    await recordAdminAction(session.playerId, 'post.delete', id, {
+      title: existing.title,
+      author: existing.nickname,
+    });
     return new NextResponse(null, { status: 204 });
   }
 

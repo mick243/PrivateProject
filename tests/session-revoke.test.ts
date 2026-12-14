@@ -172,3 +172,22 @@ describe('가드', () => {
     expect(await getSession(request(null))).toBeNull();
   });
 });
+
+describe('로그아웃 (2026-12-14 QA F5)', () => {
+  it('로그아웃한 쿠키를 복사해 둬도 다시 통하지 않는다 — 쿠키만 지우던 때는 7일을 살았다', async () => {
+    const { POST } = await import('@/app/api/auth/logout/route');
+    const token = await freshToken();
+    const copied = token;
+
+    const res = await POST(request(token));
+    expect(res.status).toBe(200);
+    expect(res.headers.get('set-cookie')).toMatch(new RegExp(`^${SESSION_COOKIE}=;`));
+    expect(await getSession(request(copied))).toBeNull();
+  });
+
+  it('로그인하지 않은 채 눌러도 200 — 지울 쿠키만 지운다', async () => {
+    const { POST } = await import('@/app/api/auth/logout/route');
+    expect((await POST(request(null))).status).toBe(200);
+    expect(players.get(PID)!.token_epoch).toBe(0);
+  });
+});

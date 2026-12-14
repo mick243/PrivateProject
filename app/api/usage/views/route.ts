@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { handle, parseBody } from '@/lib/api-errors';
-import { recordPageView } from '@/lib/usage-stats';
+import { clientKey } from '@/lib/auth';
+import { recordPageView, takeBeaconBudget } from '@/lib/usage-stats';
 import { usageViewSchema } from '@/lib/validation';
 
 export const runtime = 'nodejs';
@@ -16,11 +17,15 @@ export const dynamic = 'force-dynamic';
  * 로그인이 필요 없고 누구인지 보지 않습니다. 계정 · IP 를 기록하지 않습니다.
  *
  * DB 에 바로 쓰지 않습니다 — 프로세스 메모리에 더해 두었다가 1분마다 한꺼번에 씁니다.
+ *
+ * 주소마다 30분에 더할 수 있는 양이 정해져 있습니다(lib/usage-stats.ts takeBeaconBudget). 주소는
+ * 한도를 세는 데만 쓰고 기록하지 않습니다.
  */
 async function onPost(request: Request) {
   const body = await parseBody(request, usageViewSchema);
   if (!body.ok) return body.response;
-  recordPageView(body.value.page, body.value.ms, body.value.view);
+  const { page, ms, view } = body.value;
+  if (takeBeaconBudget(clientKey(request), ms, view)) recordPageView(page, ms, view);
   return new NextResponse(null, { status: 204 });
 }
 

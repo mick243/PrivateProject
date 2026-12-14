@@ -158,11 +158,13 @@ if (!res.ok) setError(data.error ?? '기본 문구');
 ### `POST /api/auth/login`
 `{nickname, password}`. 순서: 레이트리밋(`429`, 남은 분 포함) → 파싱 → 관리자 비밀번호 미설정 `503` → `ensureAdminAccount()` → `authenticate()`.
 실패 → `401 {error: '아이디나 비밀번호가 맞지 않아요. 다시 확인해 주세요'}` — 닉네임 존재 여부를 탐지할 수 없게 단일 메시지. 성공 → `200 {user}` + 세션 쿠키.
+레이트리밋 키는 둘입니다 — 계정(8회/10분)과 IP(20회/10분, 신뢰 프록시가 있을 때만). 성공하면 계정 키는 비우고 **IP 키는 그 시도 하나만** 돌려줍니다. 자기 계정 로그인 한 번으로 남의 계정에 틀린 횟수가 지워지지 않게 (2026-12-14 QA S1).
 
 ### `POST /api/auth/signup`
 `{nickname, password, passwordConfirm}`. 레이트리밋 키를 로그인과 **분리**(`signup:` 접두 — 남의 가입 실패가 기존 사용자를 잠그면 안 됨). 중복 닉네임·이메일 → `409 {error, field}`(의도적으로 숨기지 않음 — 숨기면 가입 자체가 불가능). 400·409 의 `field`(`nickname` · `email` · `password` · `passwordConfirm` · `termsAccepted`)는 가입 화면이 **그 칸을 묻는 단계로 되돌아가는** 데 씁니다(가입은 4단계 — `components/SignupForm.tsx`). 성공 → `201 {user}` + 세션 쿠키(가입 즉시 로그인).
 
 ### `POST /api/auth/logout` → `200 {user: null}` + 쿠키 삭제
+세션이 있으면 계정의 세대 번호(`token_epoch`)를 올려 **그 계정의 모든 기기를 함께 로그아웃**합니다. 쿠키만 지우면 그 값을 복사해 둔 쪽이 7일 동안 그대로 통했습니다 (2026-12-14 QA F5). 로그인하지 않은 채 불러도 `200`.
 
 ### `GET /api/auth/session`
 쿠키를 읽고 DB에서 닉네임·`is_admin`을 재조회. `200 {user}` | `{user: null}`. 계정이 사라졌으면 쿠키도 삭제.
@@ -383,7 +385,7 @@ AI 보유 기종 추정 검수(추정은 (오락실, 기종) 짝이라 둘 다 �
 이 기기의 웹 푸시 켜기 · 끄기. 구독은 브라우저가 준 `endpoint`(긴 URL)로 가려서 경로가 아니라 쿼리로 받습니다 — 클라이언트는 우리 쪽 id 를 모릅니다.
 
 ### `POST /api/usage/views {page, ms, view}` → `204` — 화면에 머문 시간 (이용 통계 · migrate-089 · 2026-12-03)
-로그인 필요 없음. 브라우저(`components/UsageBeacon.tsx`)가 화면을 떠날 때 `sendBeacon` 으로 보내므로 늘 `204`(본문이 틀리면 `400`). `view: true` 는 방문 1회 + 시간, `false` 는 같은 방문의 이어진 시간만. 앱이 아는 화면(`lib/usage-routes-list.ts`)이 아니면 조용히 버리고, 한 번에 30분까지만 셉니다. 계정 · IP 를 기록하지 않고, 프로세스 메모리에 더했다가 1분마다 DB 에 씁니다.
+로그인 필요 없음. 브라우저(`components/UsageBeacon.tsx`)가 화면을 떠날 때 `sendBeacon` 으로 보내므로 늘 `204`(본문이 틀리면 `400`). `view: true` 는 방문 1회 + 시간, `false` 는 같은 방문의 이어진 시간만. 앱이 아는 화면(`lib/usage-routes-list.ts`)이 아니면 조용히 버리고, 한 번에 30분까지만 셉니다. 보내는 주소 하나가 30분 동안 더할 수 있는 양은 머문 시간 90분 · 방문 900회까지이고, 넘치면 조용히 버립니다(응답은 그대로 `204` · 2026-12-14 QA S5). 주소는 한도를 세는 데만 쓰고 기록하지 않습니다. 계정 · IP 를 기록하지 않고, 프로세스 메모리에 더했다가 1분마다 DB 에 씁니다.
 
 ### `GET /api/admin/stats?days=1|7|30` → `200 {from, to, pages, apis}` — 관리자 전용 (화면 `/admin/stats`)
 오늘(한국 날짜)을 포함한 최근 n일 합계(기본 7). `pages: [{page, views, dwellMs, avgDwellMs}]` · `apis: [{method, route, calls, errors(5xx), avgMs}]`. 앱의 모든 화면 · API 를 기록이 없어도 0 으로 넣어 줍니다 — 한 번도 안 불린 API 를 보려고요(`/api/health` · `/api/metrics` 와 관리 화면은 뺍니다). 다른 `days` 는 `400`. 최근 1분 몫은 아직 없을 수 있습니다.
