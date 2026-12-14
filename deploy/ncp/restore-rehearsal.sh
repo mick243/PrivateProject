@@ -188,3 +188,14 @@ cat <<EOF
   ── 실제 복구라면 여기에 서비스 정지 · DB 이름 교체 · 첨부 교체 · 서비스 시작(약 30초)이 더해집니다 (README §4 의 4단계)
   기록: $LOG
 EOF
+
+# 사람 없이 도는 판(arcade-restore-rehearsal.timer)은 종료 코드로만 말한다 — 빠진 첨부 · 앱 확인 실패도 실패로 친다
+FAIL=""
+if (( UPL_MISSING > 0 )); then FAIL="DB 가 가리키는 첨부 ${UPL_MISSING}개가 묶음에 없음"; fi
+if [[ "$APP_OK" == ✗* ]]; then FAIL="${FAIL:+$FAIL · }앱 확인 $APP_OK"; fi
+if [[ -n "$FAIL" ]]; then echo "✗ 리허설 실패 — $FAIL" >&2; exit 1; fi
+# 통과 표시 — arcade-backup-status 가 이 파일의 시각을 지표로 낸다. 파일을 골라 준 판(옛 덤프 시험)은 표시하지 않는다
+if [[ $# -eq 0 ]]; then touch "$BACKUP_DIR/restore-rehearsal.ok"; fi
+# 리허설 기록은 달마다 하나 — 반년 넘은 것만 지운다
+find "$BACKUP_DIR" -maxdepth 1 -name 'restore-rehearsal-*.log' -mtime +180 -delete 2>/dev/null || true
+echo "✔ 리허설 통과"

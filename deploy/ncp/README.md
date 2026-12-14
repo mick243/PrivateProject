@@ -200,8 +200,9 @@ gh run download <run-id> -n release-<시각>-<커밋>.tgz -D deploy/ncp/out
 | 상태 | `curl -s localhost:3000/api/health` · `systemctl status arcade-finder` |
 | 로그 | `journalctl -u arcade-finder -f` · Caddy: `/var/log/caddy/arcade-finder.log` |
 | 메모리 · 디스크 | `free -m` · `df -h /` |
-| 백업 (매일 04:00 자동) | `/var/backups/arcade-finder/` — **PC 로도 받아 두세요**: `scp root@$IP:/var/backups/arcade-finder/db-*.dump .` |
+| 백업 (매일 04:00 자동) | `/var/backups/arcade-finder/` — **PC 로도 받아 두세요**: `scp root@$IP:/var/backups/arcade-finder/db-*.dump .` · 감시를 깐 서버는 26시간 넘게 새 덤프가 없거나 작업이 실패하면 메일이 옵니다(`BackupStale` · `BackupJobFailed`) |
 | 복구 리허설 (운영은 안 건드림) | `sudo bash /srv/arcade-finder/app/arcade-finder/deploy/ncp/restore-rehearsal.sh` — 최근 백업을 임시 DB 에 복원해 확인하고 지움 ([deploy/README.md §4](../README.md#4-복구-리허설-포함)). 백업이 아직 없으면 먼저 `sudo systemctl start arcade-finder-backup` |
+| 복구 리허설 (달마다 자동) | 1일 05:00 에 `arcade-restore-rehearsal.timer` 가 앱 띄우기를 뺀 판(`NO_APP=1`)을 돌립니다. 통과하면 `/var/backups/arcade-finder/restore-rehearsal.ok` 시각이 새로 되고, 실패하면 `RestoreRehearsalFailed` 메일. **설치한 날 한 번 손으로**: `sudo systemctl start arcade-restore-rehearsal` → `journalctl -u arcade-restore-rehearsal -n 40` (안 돌리면 40일 알림이 지표가 없어 울리지 않습니다) |
 | 부하 시험 (PC 에서) | [load-test/README.md §7](../../load-test/README.md#7-실서버에-걸기) — 반드시 `-e VIEW=0` |
 | 관리자 비밀번호 | `/root/arcade-finder-secrets.env` (바꾸려면 `.env.local` 의 `ADMIN_PASSWORD` 수정 후 재시작) |
 | 패키지 업데이트 | `apt upgrade` 는 해도 되지만 **커널은 bootstrap 이 고정**해 둡니다 — NCP 가 Ubuntu 커널 업데이트를 지원하지 않습니다. `apt-mark unhold` 하지 마세요 |
@@ -274,7 +275,7 @@ rm /root/grafana-cloud.env                                                      
 `install-monitoring.sh` 가 하는 일: 바이너리 셋을 GitHub 릴리스에서 받아 sha256 을 맞춰 보고 → 앱 지표 토큰(`METRICS_TOKEN`)을
 **서버에서** 만들어 `.env.local` 에 넣고 → DB 에 읽기 전용 감시 계정(`arcade_monitor`, `pg_monitor` 역할)을 만들고 →
 Caddyfile 을 묶음의 새 판으로 바꾸고(옛 판은 `/etc/caddy/Caddyfile.bak-*`) → 서비스 셋과, 프로세스별 메모리를 1분마다 재는
-timer(`arcade-process-memory`)를 띄우고 → 앱을 한 번 다시 띄운 뒤 → Grafana Cloud 가 받았는지, 밖에서 `/api/metrics` 가
+timer(`arcade-process-memory`)와 백업 폴더 · 백업 · 리허설 작업 결과를 5분마다 재는 timer(`arcade-backup-status`)를 띄우고 → 앱을 한 번 다시 띄운 뒤 → Grafana Cloud 가 받았는지, 밖에서 `/api/metrics` 가
 막혔는지 확인합니다. 알림 규칙은 올리지 않습니다(9-4 에서 화면으로).
 
 **이미 설치된 서버를 새 판으로 바꿀 때**는 `grafana-cloud.env` 가 없어도 됩니다. 인자 없이 돌리면 서버에 있는 설정

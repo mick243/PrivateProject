@@ -1,0 +1,23 @@
+# /etc/systemd/system/arcade-restore-rehearsal.service — install-release.sh 가 넣는다
+#
+# 복구 리허설(restore-rehearsal.sh)을 사람 없이 돌린다. arcade-restore-rehearsal.timer 가 달마다 부른다.
+# 운영 DB · 첨부 · 서비스는 건드리지 않는다 — 임시 DB(arcade_finder_rehearsal)에 되살려 보고 지운다.
+# 통과하면 /var/backups/arcade-finder/restore-rehearsal.ok 의 시각을 새로 하고, 실패하면 이 서비스가 failed 로 남는다.
+# 둘 다 arcade-backup-status 가 지표로 내고 rules.yml 의 RestoreRehearsal* 가 알린다.
+#
+# 손으로 한 번 돌려 보기:  sudo systemctl start arcade-restore-rehearsal  (기록: journalctl -u arcade-restore-rehearsal)
+[Unit]
+Description=오락실 파인더 복구 리허설 (임시 DB 에 최근 백업 복원 · 확인 · 지우기)
+After=postgresql.service
+# 백업과 겹치지 않게 — 같은 시각에 걸리면 백업이 먼저 끝나기를 기다린다
+After=arcade-finder-backup.service
+
+[Service]
+Type=oneshot
+# 사람 없이 도는 판은 앱을 하나 더 띄우는 4단계를 건너뛴다 — 1GB 서버에서 새벽에 운영 앱을 밀어내지 않게.
+# 앱까지 띄워 보는 판은 한가할 때 손으로: sudo bash …/deploy/ncp/restore-rehearsal.sh
+Environment=NO_APP=1
+ExecStart=/usr/bin/env bash /srv/arcade-finder/app/arcade-finder/deploy/ncp/restore-rehearsal.sh
+TimeoutStartSec=30min
+Nice=10
+IOSchedulingClass=idle

@@ -101,3 +101,51 @@ groups:
         labels: { severity: warning }
         annotations:
           summary: '디스크 여유가 15% 아래입니다 — 다 쓴 배포 묶음(/root · /srv/arcade-finder/releases)부터 지우세요'
+
+      # ─── 백업 · 복구 리허설 (2026-12-08) ─────────────────────────────────────────────────
+      # 값은 backup-status.sh 가 5분마다 백업 폴더와 systemd 작업 결과에서 잰다(node_exporter textfile).
+      # 사본이 서버 디스크 하나에만 있어서(OFFSITE 꺼짐) 백업이 멈추면 되돌릴 길이 없다 — 그래서 critical.
+      - alert: BackupStale
+        expr: time() - max(arcade_backup_last_success_timestamp_seconds{kind="db"}) > 26 * 3600
+        for: 15m
+        labels: { severity: critical }
+        annotations:
+          summary: '26시간 넘게 새 DB 덤프가 없습니다 — systemctl list-timers arcade-finder-backup.timer · journalctl -u arcade-finder-backup -n 50'
+
+      - alert: BackupJobFailed
+        expr: max(arcade_backup_job_success{job="backup"}) == 0
+        for: 5m
+        labels: { severity: critical }
+        annotations:
+          summary: '마지막 백업 작업이 실패했습니다 — journalctl -u arcade-finder-backup -n 50 (디스크 여유 · pg_dump 접속 · OFFSITE 복사부터)'
+
+      # 운영 덤프는 MB 단위다. 100KB 아래면 빈 DB 를 떴거나 다른 DB 를 뜬 것이다
+      - alert: BackupTooSmall
+        expr: max(arcade_backup_size_bytes{kind="db"}) > 0 and max(arcade_backup_size_bytes{kind="db"}) < 100 * 1024
+        for: 15m
+        labels: { severity: warning }
+        annotations:
+          summary: '가장 새 DB 덤프가 100KB 도 안 됩니다 — 빈 DB 나 다른 DB 를 뜬 것은 아닌지 .env.local 의 DATABASE_URL 을 보세요'
+
+      # 재는 쪽이 멈추면 위 규칙들은 값이 없어 조용해진다. 그것을 잡는 규칙
+      - alert: BackupStatusSilent
+        expr: absent_over_time(arcade_backup_files{kind="db"}[30m])
+        for: 10m
+        labels: { severity: warning }
+        annotations:
+          summary: '백업 상태 지표가 30분째 없습니다 — systemctl status arcade-backup-status.timer (install-monitoring.sh 를 새 판으로 다시 돌렸는지)'
+
+      - alert: RestoreRehearsalFailed
+        expr: max(arcade_backup_job_success{job="restore_rehearsal"}) == 0
+        for: 5m
+        labels: { severity: warning }
+        annotations:
+          summary: '달마다 도는 복구 리허설이 실패했습니다 — 백업으로 되살릴 수 없을 수 있습니다. journalctl -u arcade-restore-rehearsal -n 80'
+
+      # 리허설이 한 번도 통과하지 않은 서버는 이 지표가 없다 — 설치한 날 손으로 한 번 돌린다(README 운영 표)
+      - alert: RestoreRehearsalStale
+        expr: time() - max(arcade_restore_rehearsal_last_success_timestamp_seconds) > 40 * 86400
+        for: 1h
+        labels: { severity: warning }
+        annotations:
+          summary: '복구 리허설이 40일 넘게 통과하지 않았습니다 — systemctl list-timers arcade-restore-rehearsal.timer'

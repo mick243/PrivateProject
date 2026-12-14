@@ -17,6 +17,7 @@
 #   5. Caddyfile 을 묶음의 새 판으로 — Caddy 지표를 켜고 /api/metrics 를 밖에서 막는다
 #   6. systemd 서비스 셋. 전부 127.0.0.1 에만 열고 메모리 상한을 건다 (1GB 서버)
 #      + 프로세스 이름별 메모리를 1분마다 재는 timer (node_exporter 의 textfile 수집기로 나간다)
+#      + 백업 · 복구 리허설 상태를 5분마다 재는 timer (같은 textfile 수집기 · rules.yml 의 Backup* 알림)
 #   7. 토큰을 새로 넣었을 때만 앱을 다시 띄운다 — 10~20초 끊긴다
 #   8. Grafana Cloud 가 첫 지표를 받았는지 확인한다
 #
@@ -49,6 +50,8 @@ if [[ "${1:-}" == "--remove" ]]; then
   done
   systemctl disable --now arcade-process-memory.timer >/dev/null 2>&1 || true
   rm -f /etc/systemd/system/arcade-process-memory.service /etc/systemd/system/arcade-process-memory.timer
+  systemctl disable --now arcade-backup-status.timer >/dev/null 2>&1 || true
+  rm -f /etc/systemd/system/arcade-backup-status.service /etc/systemd/system/arcade-backup-status.timer
   systemctl daemon-reload
   rm -rf "$OPT" "$DATA" "$ETC"
   sudo -u postgres psql -qc "DROP ROLE IF EXISTS arcade_monitor" || true
@@ -100,7 +103,8 @@ fi
 systemctl cat arcade-finder >/dev/null 2>&1 || { echo "arcade-finder 서비스가 없습니다 — install-release.sh 를 먼저 돌리세요" >&2; exit 2; }
 command -v caddy >/dev/null || { echo "Caddy 가 없습니다 — bootstrap.sh 를 먼저 돌리세요" >&2; exit 2; }
 [[ "$(uname -m)" == "x86_64" ]] || { echo "x86_64 서버만 됩니다 (지금: $(uname -m))" >&2; exit 2; }
-for f in prometheus-agent.yml "${UNITS[@]/%/.service}" process-memory.sh arcade-process-memory.service arcade-process-memory.timer; do
+for f in prometheus-agent.yml "${UNITS[@]/%/.service}" process-memory.sh arcade-process-memory.service arcade-process-memory.timer \
+         backup-status.sh arcade-backup-status.service arcade-backup-status.timer; do
   [[ -f "$HERE/$f" ]] || { echo "$HERE/$f 가 없습니다 — 배포 묶음 안의 install-monitoring.sh 를 그 자리에서 돌려 주세요" >&2; exit 2; }
 done
 FREE_MB="$(df -Pm / | awk 'NR == 2 {print $4}')"
@@ -246,11 +250,16 @@ echo "앱 대상: $targets (인스턴스 $INSTANCES개)"
 for u in "${UNITS[@]}"; do install -m 644 "$HERE/$u.service" "/etc/systemd/system/$u.service"; done
 install -m 755 "$HERE/process-memory.sh" "$OPT/bin/process-memory"
 install -m 644 "$HERE/arcade-process-memory.service" "$HERE/arcade-process-memory.timer" /etc/systemd/system/
+install -m 755 "$HERE/backup-status.sh" "$OPT/bin/backup-status"
+install -m 644 "$HERE/arcade-backup-status.service" "$HERE/arcade-backup-status.timer" /etc/systemd/system/
 systemctl daemon-reload
 # 프로세스별 메모리는 node_exporter 가 처음 긁을 때부터 값이 있게 한 번 먼저 잰다
 systemctl start arcade-process-memory.service \
   || { echo "✗ 프로세스별 메모리를 재지 못했습니다:" >&2; journalctl -u arcade-process-memory -n 20 --no-pager >&2; exit 1; }
 systemctl enable --now arcade-process-memory.timer >/dev/null 2>&1
+systemctl start arcade-backup-status.service \
+  || { echo "✗ 백업 상태를 재지 못했습니다:" >&2; journalctl -u arcade-backup-status -n 20 --no-pager >&2; exit 1; }
+systemctl enable --now arcade-backup-status.timer >/dev/null 2>&1
 for u in "${UNITS[@]}"; do systemctl enable "$u" >/dev/null 2>&1; systemctl restart "$u"; done
 sleep 3
 for u in "${UNITS[@]}"; do
@@ -283,6 +292,10 @@ for t in 9100 9187 2019; do
 done
 n="$(curl -s http://127.0.0.1:9100/metrics | grep -c '^arcade_process_memory_bytes{' || true)"
 echo "  프로세스별 메모리 시계열           $n개 — 0 이면 node_exporter 가 textfile 을 못 읽음"
+n="$(curl -s http://127.0.0.1:9100/metrics | grep -c '^arcade_backup_' || true)"
+echo "  백업 상태 시계열                   $n개 — 0 이면 backup.prom 을 못 읽음"
+n="$(curl -s http://127.0.0.1:9100/metrics | awk '$1 == "arcade_backup_offsite_configured" {print $2}')"
+[[ "$n" == "1" ]] || echo "  ⚠ 서버 밖 사본(OFFSITE)이 꺼져 있습니다 — 백업이 이 디스크에만 있습니다 (deploy/arcade-finder-backup.service)"
 # 운영 알림 웹훅 — 토큰 없이 부르면 401 이어야 켜진 것이다 (404 면 앱이 OPS_ALERT_TOKEN 을 못 읽음). 알림은 만들지 않는다
 code="$(curl -sk -o /dev/null -w '%{http_code}' -X POST --resolve "$SITE_DOMAIN:443:127.0.0.1" "https://$SITE_DOMAIN/api/ops/alerts" || true)"
 echo "  https://$SITE_DOMAIN/api/ops/alerts $code   — 401 이어야 함 (운영 알림 웹훅이 켜져 있고 토큰을 요구함)"
