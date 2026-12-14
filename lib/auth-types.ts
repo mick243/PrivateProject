@@ -11,6 +11,11 @@ export interface SessionUser {
   playerId: number;
   nickname: string;
   isAdmin: boolean;
+  /**
+   * 가입 24시간 제한(lib/account-age.ts)이 풀리는 시각(ISO). 아직 제한 안에 있는 계정만 있고,
+   * 관리자는 제한이 없어 늘 없습니다. 화면은 리뷰 · 투표 칸 대신 안내를 먼저 보여 줍니다.
+   */
+  newUntil?: string;
 }
 
 /** 세션 쿠키 이름. 미들웨어나 테스트에서도 같은 값을 봐야 합니다 */

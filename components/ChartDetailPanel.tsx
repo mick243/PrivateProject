@@ -14,6 +14,8 @@ import type { ChartDetail, TierGame, TierGrade } from '@/lib/tier-types';
 import { chartStepLabel } from '@/lib/chart-search-types';
 import type { ChartSearchChart, SongCharts } from '@/lib/chart-search-types';
 import ChartComments from './ChartComments';
+import { newAccountMessage } from '@/lib/new-account-note';
+import { useNewAccountWaitMs } from '@/lib/use-session';
 
 interface Props {
   chart: ChartDetail;
@@ -116,6 +118,8 @@ export default function ChartDetailPanel({
   // 눈금은 tier_step(등급 간격)이 아니라 vote_step 을 따른다. 등급 판정은
   // anchor 최근접이라 눈금을 잘게 해도 판정 구간은 그대로다.
   const step = settings.voteStep;
+  /** 막 만든 계정이면 투표 · 특수 패턴 칸 대신 언제부터 되는지를 먼저 보여 줍니다 (2026-12-14 QA) */
+  const newAccountWait = useNewAccountWaitMs();
 
   const [draft, setDraft] = useState<number>(chart.myVote ?? 0);
   const [busy, setBusy] = useState(false);
@@ -400,6 +404,8 @@ export default function ChartDetailPanel({
                 클리어한 채보만 체감 난이도에 투표할 수 있어요. 나중에 체크를 풀면 남긴 투표도
                 함께 지워져요.
               </p>
+            ) : chart.myVote === null && newAccountWait > 0 ? (
+              <p className="hint">{newAccountMessage('투표할', '서열이', newAccountWait)}</p>
             ) : (
               <div className="vote-box">
                 <div className="vote-head">
@@ -463,6 +469,8 @@ export default function ChartDetailPanel({
         <h3>특수 패턴</h3>
         {!playerId ? (
           <p className="muted small">로그인하면 특수 패턴으로 표시할 수 있어요.</p>
+        ) : !chart.mySpecial && newAccountWait > 0 ? (
+          <p className="muted small">{newAccountMessage('특수 패턴으로 표시할', '서열이', newAccountWait)}</p>
         ) : (
           <>
             <label className="check">

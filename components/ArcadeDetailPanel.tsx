@@ -124,6 +124,40 @@ function ArcadeDetailPanel({
   const [draftWait, setDraftWait] = useState<number | null>(null);
   const [busy, setBusy] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
+
+  /**
+   * 이 오락실 링크 보내기 (2026-12-14 QA: 공유 단추가 없었다). 주소는 /finder?arcade=ID —
+   * 열면 이 상세가 열린다. 폰(손가락 화면)에서는 OS 공유 창(카톡 · 디스코드 …)을 띄우고,
+   * 그 밖에서는 링크를 복사한다. 단추 이름도 그 차이를 그대로 말한다 (DESIGN-GUIDE §1-3).
+   * 공유 창은 서버 렌더에서 알 수 없어 마운트 뒤에 정한다.
+   */
+  const [canShare, setCanShare] = useState(false);
+  useEffect(() => {
+    setCanShare(typeof navigator.share === 'function' && window.matchMedia('(pointer: coarse)').matches);
+  }, []);
+  const [shared, setShared] = useState<'ok' | 'fail' | null>(null);
+  useEffect(() => {
+    if (shared === null) return;
+    const t = window.setTimeout(() => setShared(null), 3000);
+    return () => window.clearTimeout(t);
+  }, [shared]);
+  const shareArcade = async () => {
+    const url = `${window.location.origin}/finder?arcade=${arcade.id}`;
+    if (canShare) {
+      try {
+        await navigator.share({ title: arcade.name, text: `${arcade.name} · ${arcade.address}`, url });
+      } catch {
+        // 공유 창을 닫은 것도 여기로 온다 — 알릴 일이 아니다
+      }
+      return;
+    }
+    try {
+      await navigator.clipboard.writeText(url);
+      setShared('ok');
+    } catch {
+      setShared('fail');
+    }
+  };
   /**
    * AI 가 찾아낸 보유 기종 추정 (migrate-061). 확정이 아니라 "이거 맞나요?" 를
    * 물을 재료입니다. 상세를 열었을 때만 부릅니다 — 목록 쿼리에 얹으면 상세를
@@ -422,6 +456,9 @@ function ArcadeDetailPanel({
               {favorites.isFavorite(arcade.id) ? '★' : '☆'}
             </button>
           )}
+          <button type="button" className="btn btn-sm" onClick={() => void shareArcade()}>
+            {canShare ? '공유하기' : '링크 복사'}
+          </button>
           <button type="button" className="btn btn-sm" onClick={onClose} title="상세 닫기 (Esc)">
             닫기
           </button>
@@ -516,6 +553,13 @@ function ArcadeDetailPanel({
         </div>
       </div>
 
+      {shared && (
+        <p className="chart-copy-note small" role="status">
+          {shared === 'ok'
+            ? '링크를 복사했어요. 붙여 넣으면 이 오락실이 열려요'
+            : '복사하지 못했어요. 주소창의 주소를 복사해 주세요'}
+        </p>
+      )}
       {notice && <p className="notice">{notice}</p>}
       {error && <p className="warn">{error}</p>}
 

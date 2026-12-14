@@ -1,5 +1,6 @@
 'use client';
 
+import { newAccountWaitMs } from './new-account-note';
 import { useEffect, useSyncExternalStore } from 'react';
 import type { SessionUser } from './auth-types';
 
@@ -112,4 +113,12 @@ export function useSession(): SessionUser | null {
 /** 관리자 전용 UI 의 표시 조건 */
 export function useIsAdmin(): boolean {
   return useSession()?.isAdmin === true;
+}
+
+/**
+ * 막 만든 계정이 리뷰 · 투표를 하려면 남은 시간(ms). 제한이 없으면 0.
+ * 쓰는 칸을 열기 전에 알려 주려고 씁니다 — 막는 것은 여전히 서버입니다 (lib/account-age.ts).
+ */
+export function useNewAccountWaitMs(): number {
+  return newAccountWaitMs(useSession()?.newUntil);
 }

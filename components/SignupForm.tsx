@@ -2,8 +2,9 @@
 
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { MIN_PASSWORD_LENGTH, safeNext, type SessionUser } from '@/lib/auth-types';
+import { MIN_ACCOUNT_AGE_HOURS } from '@/lib/new-account-note';
 import { setSession, useSession } from '@/lib/use-session';
 import OAuthButtons from './OAuthButtons';
 
@@ -102,6 +103,26 @@ export default function SignupForm() {
     null,
   );
 
+  /**
+   * 메일로 비밀번호를 찾을 수 있는가 (GET /api/auth/password-reset). 모르는 동안은 null.
+   * 운영의 시험 기간에는 이메일을 가려 저장하고 메일도 못 보내서(lib/password-reset.ts
+   * isPasswordResetAvailable) 찾기 화면이 문의 주소로 안내합니다. 그런데 이 화면은 늘
+   * "비밀번호를 잊었을 때 쓰여요" 라고 약속했습니다 (2026-12-14 QA). 이제 실제 길에 맞춰 말합니다.
+   */
+  const [resetByMail, setResetByMail] = useState<boolean | null>(null);
+  useEffect(() => {
+    let alive = true;
+    fetch('/api/auth/password-reset', { cache: 'no-store' })
+      .then((r) => (r.ok ? (r.json() as Promise<{ available?: boolean }>) : null))
+      .then((d) => {
+        if (alive && d) setResetByMail(d.available === true);
+      })
+      .catch(() => {});
+    return () => {
+      alive = false;
+    };
+  }, []);
+
   const goTo = (target: Step) => {
     setError(null);
     setStep(target);
@@ -186,7 +207,11 @@ export default function SignupForm() {
         <section className="login-card">
           <h1>가입했어요!</h1>
           <p className="notice" role="status">
-            &apos;{joined.nickname}&apos;(으)로 로그인했어요. 이제 글 · 댓글 · 리뷰를 남길 수 있어요.
+            &apos;{joined.nickname}&apos;(으)로 로그인했어요. 이제 글과 댓글을 남길 수 있어요.
+          </p>
+          {/* 리뷰 · 투표는 하루 뒤부터 — 처음 해 보는 기여가 막혀서 끝나지 않게 여기서 먼저 말합니다 (2026-12-14 QA) */}
+          <p className="muted small">
+            리뷰와 서열표 투표는 가입하고 {MIN_ACCOUNT_AGE_HOURS}시간 뒤부터 할 수 있어요.
           </p>
           <p className="muted small">
             {joined.mail === 'sent'
@@ -303,7 +328,9 @@ export default function SignupForm() {
               />
             </label>
             <p id="signup-hint" className="muted small">
-              다른 사람에게는 보이지 않고, 비밀번호를 잊었을 때 쓰여요.
+              {resetByMail === false
+                ? '다른 사람에게는 보이지 않아요. 비밀번호를 잊으면 이 주소로 문의 메일을 보내 본인인지 확인해요.'
+                : '다른 사람에게는 보이지 않고, 비밀번호를 잊었을 때 쓰여요.'}
             </p>
           </>
         )}

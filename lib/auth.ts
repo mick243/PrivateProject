@@ -7,6 +7,7 @@ import {
 import { promisify } from 'node:util';
 import { NextResponse } from 'next/server';
 import { SESSION_COOKIE, type SessionUser } from './auth-types';
+import { accountAgeWaitMs } from './account-age';
 import { emailForStorage, isEmailMaskingOn, maskEmail } from './email-mask';
 import {
   noteLoginFailure as noteLoginFailureSql,
@@ -250,7 +251,13 @@ export async function getSession(request: Request): Promise<SessionUser | null> 
   // 정지 중인 계정은 로그인이 아닙니다 (db/migrate-083). 요청마다 DB 를 보므로 정지는 즉시 통합니다.
   if (row.suspendedUntil !== null && row.suspendedUntil.getTime() > Date.now()) return null;
 
-  return { playerId: token.playerId, nickname: row.nickname, isAdmin: row.isAdmin };
+  const user: SessionUser = { playerId: token.playerId, nickname: row.nickname, isAdmin: row.isAdmin };
+  // 막 만든 계정이면 제한이 풀리는 시각을 함께 — 화면이 쓰기 전에 알려 줍니다 (lib/new-account-note.ts)
+  if (!row.isAdmin && row.createdAt) {
+    const wait = accountAgeWaitMs(row.createdAt);
+    if (wait > 0) user.newUntil = new Date(Date.now() + wait).toISOString();
+  }
+  return user;
 }
 
 /**
@@ -266,6 +273,7 @@ async function playerRow(
   epoch: number;
   suspendedUntil: Date | null;
   loggedOut: boolean;
+  createdAt: Date | null;
 } | null> {
   const prisma = await getPrismaClient();
   const row = await prisma.players.findUnique({
@@ -275,6 +283,7 @@ async function playerRow(
       is_admin: true,
       token_epoch: true,
       suspended_until: true,
+      created_at: true,
       ...(sid ? { revoked_sessions: { where: { sid }, select: { sid: true }, take: 1 } } : {}),
     },
   });
@@ -286,6 +295,7 @@ async function playerRow(
     epoch: Number(row.token_epoch),
     suspendedUntil: row.suspended_until ?? null,
     loggedOut: Array.isArray(revoked) && revoked.length > 0,
+    createdAt: row.created_at instanceof Date ? row.created_at : null,
   };
 }
 

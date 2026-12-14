@@ -98,7 +98,7 @@ describe('POST /api/arcades/:id/reviews — 막 만든 계정', () => {
   it('가입 하루 전이면 403 과 남은 시간을 돌려주고 저장하지 않는다', async () => {
     const res = await post(NEW);
     expect(res.status).toBe(403);
-    expect((await res.json()).error).toMatch(/24시간이 지나야 리뷰를 남길 수 있습니다/);
+    expect((await res.json()).error).toMatch(/24시간이 지나면 리뷰를 남길 수 있어요/);
     expect(calls.find((c) => c.fn === 'upsert')).toBeUndefined();
   });
 
@@ -162,7 +162,7 @@ describe('PUT /api/charts/:id/vote — 막 만든 계정', () => {
   it('가입 하루 전이면 403 이고 표를 남기지 않는다', async () => {
     const res = await put(NEW);
     expect(res.status).toBe(403);
-    expect((await res.json()).error).toMatch(/투표할 수 있습니다/);
+    expect((await res.json()).error).toMatch(/투표할 수 있어요/);
     expect(calls).toHaveLength(0);
   });
 
