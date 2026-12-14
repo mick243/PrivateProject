@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { badId, handle, notFound, parseId } from '@/lib/api-errors';
+import { recordAdminAction } from '@/lib/admin-audit';
 import { requireAdmin } from '@/lib/auth';
 import { deleteReport } from '@/lib/reports';
 
@@ -24,6 +25,7 @@ async function onDelete(request: Request, ctx: Ctx) {
   if (id === null) return badId();
 
   const deleted = await deleteReport(id);
+  if (deleted) await recordAdminAction(guard.user.playerId, 'machine_report.delete', id);
   return deleted ? new NextResponse(null, { status: 204 }) : notFound('제보를 찾을 수 없어요. 이미 지워졌을 수 있어요');
 }
 

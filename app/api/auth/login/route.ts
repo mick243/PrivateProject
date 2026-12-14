@@ -7,6 +7,8 @@ import {
   clientKey,
   configuredAdminPassword,
   ensureAdminAccount,
+  MAX_IP_FAILURES,
+  refundLoginAttempt,
   setSessionCookie,
   suspensionMessage,
   takeLoginAttempt,
@@ -37,12 +39,17 @@ async function onPost(request: Request) {
    * IP 는 **신뢰하는 프록시가 있을 때만** 함께 셉니다(`TRUSTED_PROXY_HOPS`).
    * 여러 계정을 훑는 공격은 계정 키로는 안 걸리기 때문입니다.
    */
-  const keys = [accountKey(body.value.nickname), clientKey(request)].filter(
-    (k): k is string => k !== null,
-  );
+  const account = accountKey(body.value.nickname);
+  const ip = clientKey(request);
   // 대조하기 전에 시도부터 셉니다 (lib/auth.ts takeLoginAttempt — 동시 요청이 한도를
-  // 함께 넘지 못하게). 키가 둘이라 병렬로 — 순서가 없습니다.
-  const lockedFor = Math.max(0, ...(await Promise.all(keys.map(takeLoginAttempt))));
+  // 함께 넘지 못하게). 키가 둘이라 병렬로 — 순서가 없습니다. IP 쪽 한도가 더 넉넉합니다.
+  const lockedFor = Math.max(
+    0,
+    ...(await Promise.all([
+      takeLoginAttempt(account),
+      ip === null ? 0 : takeLoginAttempt(ip, MAX_IP_FAILURES),
+    ])),
+  );
   if (lockedFor > 0) {
     return tooMany(`여러 번 틀려서 잠깐 잠갔어요. ${Math.ceil(lockedFor / 60000)}분 뒤에 다시 시도해 주세요`, lockedFor);
   }
@@ -59,7 +66,9 @@ async function onPost(request: Request) {
   // 틀렸으면 따로 기록하지 않습니다 — 위에서 이미 셌습니다.
   if (!user) return fail(401, '아이디나 비밀번호가 맞지 않아요. 다시 확인해 주세요');
 
-  await Promise.all(keys.map(clearLoginFailures));
+  // 계정 키는 비우고, IP 키는 이번 시도 하나만 돌려줍니다 — 비우면 자기 계정 로그인 한 번으로
+  // 남의 계정에 틀린 횟수까지 지워집니다 (2026-12-14 QA S1).
+  await Promise.all([clearLoginFailures(account), ip === null ? null : refundLoginAttempt(ip)]);
   // 비밀번호가 맞은 **뒤에** 정지를 알립니다 — 먼저 알리면 남의 아이디가 정지됐는지 캐 볼 수 있습니다.
   const suspended = await suspensionMessage(user.playerId);
   if (suspended) return forbidden(suspended);

@@ -22,18 +22,32 @@ import { SESSION_COOKIE } from '@/lib/auth-types';
 type Row = { nickname: string; is_admin: boolean; token_epoch: number };
 
 const players = new Map<number, Row>();
+/** revoked_sessions 대역 — 로그아웃한 세션 번호 → 계정 */
+const revoked = new Map<string, number>();
 
 /**
  * Prisma 대역 — 이 파일이 쓰는 두 모양만 알아봅니다.
  *   players.findUnique   세션 판정이 읽는 한 줄 (lib/auth.ts playerRow)
  *   players.updateMany   회수·비밀번호 변경이 세대 번호를 올리는 자리 (`token_epoch: { increment }`)
+ *   revoked_sessions     로그아웃이 세션 번호를 적는 자리. findUnique 는 select 에 붙은 조회를 흉내 냅니다
  */
 vi.mock('@/lib/prisma', () => ({
   getPrismaClient: async () => ({
     players: {
-      findUnique: async ({ where }: { where: { id: number } }) => {
+      findUnique: async ({
+        where,
+        select,
+      }: {
+        where: { id: number };
+        select?: { revoked_sessions?: { where: { sid: string } } };
+      }) => {
         const row = players.get(where.id);
-        return row ? { ...row } : null;
+        if (!row) return null;
+        const sid = select?.revoked_sessions?.where.sid;
+        return {
+          ...row,
+          ...(sid ? { revoked_sessions: revoked.get(sid) === where.id ? [{ sid }] : [] } : {}),
+        };
       },
       updateMany: async ({
         where,
@@ -47,10 +61,18 @@ vi.mock('@/lib/prisma', () => ({
         return { count: row ? 1 : 0 };
       },
     },
+    revoked_sessions: {
+      createMany: async ({ data }: { data: { sid: string; player_id: number }[] }) => {
+        for (const d of data) if (!revoked.has(d.sid)) revoked.set(d.sid, d.player_id);
+        return { count: data.length };
+      },
+      deleteMany: async () => ({ count: 0 }),
+    },
   }),
 }));
 
 const {
+  sealPayload,
   createSessionToken,
   getSession,
   requireAdmin,
@@ -77,6 +99,7 @@ const freshToken = async (): Promise<string> => {
 
 beforeEach(() => {
   players.clear();
+  revoked.clear();
   players.set(PID, { nickname: '테스터', is_admin: false, token_epoch: 0 });
 });
 
@@ -170,5 +193,51 @@ describe('가드', () => {
 
   it('쿠키가 없으면 DB 를 보지도 않는다 — 둘러보기만 하는 사람은 그대로', async () => {
     expect(await getSession(request(null))).toBeNull();
+  });
+});
+
+describe('로그아웃 — 그 기기만 끊는다 (2026-12-14 QA F5)', () => {
+  it('로그아웃한 쿠키를 복사해 둬도 다시 통하지 않는다 — 쿠키만 지우던 때는 7일을 살았다', async () => {
+    const { POST } = await import('@/app/api/auth/logout/route');
+    const token = await freshToken();
+    const copied = token;
+
+    const res = await POST(request(token));
+    expect(res.status).toBe(200);
+    expect(res.headers.get('set-cookie')).toMatch(new RegExp(`^${SESSION_COOKIE}=;`));
+    expect(await getSession(request(copied))).toBeNull();
+  });
+
+  it('같은 계정의 다른 기기는 그대로 로그인돼 있다 — PC방에서 로그아웃해도 휴대폰은 안 끊긴다', async () => {
+    const { POST } = await import('@/app/api/auth/logout/route');
+    const pc = await freshToken();
+    const phone = await freshToken();
+    expect(pc).not.toBe(phone);
+
+    await POST(request(pc));
+    expect(await getSession(request(pc))).toBeNull();
+    expect((await getSession(request(phone)))?.playerId).toBe(PID);
+    expect(players.get(PID)!.token_epoch).toBe(0);
+  });
+
+  it('세션 번호가 없는 옛 쿠키는 고를 수 없어 계정 전체를 끊는다 — 사본이 남는 것보다 낫다', async () => {
+    const { POST } = await import('@/app/api/auth/logout/route');
+    const old = sealPayload({ pid: PID, ep: 0 }, 3600);
+    expect((await getSession(request(old)))?.playerId).toBe(PID);
+
+    await POST(request(old));
+    expect(await getSession(request(old))).toBeNull();
+    expect(players.get(PID)!.token_epoch).toBe(1);
+  });
+
+  it('세션 번호 칸이 이상한 쿠키는 서명이 맞아도 받지 않는다', async () => {
+    expect(await getSession(request(sealPayload({ pid: PID, ep: 0, sid: '<x>' }, 3600)))).toBeNull();
+    expect(await getSession(request(sealPayload({ pid: PID, ep: 0, sid: 42 }, 3600)))).toBeNull();
+  });
+
+  it('로그인하지 않은 채 눌러도 200 — 지울 쿠키만 지운다', async () => {
+    const { POST } = await import('@/app/api/auth/logout/route');
+    expect((await POST(request(null))).status).toBe(200);
+    expect(players.get(PID)!.token_epoch).toBe(0);
   });
 });

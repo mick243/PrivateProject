@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import { json } from '@/lib/http';
 import { handle, parseBody } from '@/lib/api-errors';
 import { createArcade, listArcades } from '@/lib/arcades';
+import { recordAdminAction } from '@/lib/admin-audit';
 import { requireAdmin } from '@/lib/auth';
 import { arcadeInputSchema, parseListQuery } from '@/lib/validation';
 
@@ -36,6 +37,7 @@ async function onPost(request: Request) {
   if (!body.ok) return body.response;
 
   const arcade = await createArcade(body.value);
+  await recordAdminAction(guard.user.playerId, 'arcade.create', arcade.id, { name: arcade.name });
   return NextResponse.json({ arcade }, { status: 201 });
 }
 

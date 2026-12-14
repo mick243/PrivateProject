@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { badId, handle, notFound, parseBody, parseId } from '@/lib/api-errors';
+import { recordAdminAction } from '@/lib/admin-audit';
 import { requireAdmin } from '@/lib/auth';
 import { approveGuess, rejectGuess } from '@/lib/moderation';
 import { guessResolveSchema } from '@/lib/validation';
@@ -30,9 +31,11 @@ async function onPatch(request: Request, ctx: Ctx) {
   if (!guard.ok) return guard.response;
   const body = await parseBody(request, guessResolveSchema);
   if (!body.ok) return body.response;
-  return (await approveGuess(key.arcadeId, key.machineId))
-    ? NextResponse.json({ approved: true })
-    : notFound('그 추정을 찾지 못했어요. 이미 처리됐을 수 있어요');
+  if (!(await approveGuess(key.arcadeId, key.machineId))) {
+    return notFound('그 추정을 찾지 못했어요. 이미 처리됐을 수 있어요');
+  }
+  await recordAdminAction(guard.user.playerId, 'guess.approve', key.arcadeId, { machineId: key.machineId });
+  return NextResponse.json({ approved: true });
 }
 
 /** DELETE — 버리기 (이미 없어도 200) */
@@ -42,6 +45,7 @@ async function onDelete(request: Request, ctx: Ctx) {
   const guard = await requireAdmin(request);
   if (!guard.ok) return guard.response;
   await rejectGuess(key.arcadeId, key.machineId);
+  await recordAdminAction(guard.user.playerId, 'guess.reject', key.arcadeId, { machineId: key.machineId });
   return NextResponse.json({ rejected: true });
 }
 

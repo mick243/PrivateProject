@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import { json } from '@/lib/http';
 import { badId, handle, notFound, parseBody, parseId } from '@/lib/api-errors';
 import { deleteArcade, getArcade, updateArcade } from '@/lib/arcades';
+import { recordAdminAction } from '@/lib/admin-audit';
 import { requireAdmin } from '@/lib/auth';
 import { arcadeInputSchema } from '@/lib/validation';
 
@@ -36,7 +37,14 @@ async function onPut(request: Request, ctx: Ctx) {
   const body = await parseBody(request, arcadeInputSchema);
   if (!body.ok) return body.response;
 
+  const before = await getArcade(id);
   const arcade = await updateArcade(id, body.value);
+  if (arcade) {
+    await recordAdminAction(guard.user.playerId, 'arcade.update', id, {
+      before: before ? { name: before.name, address: before.address } : null,
+      after: { name: arcade.name, address: arcade.address },
+    });
+  }
   return arcade ? NextResponse.json({ arcade }) : NOT_FOUND();
 }
 
@@ -48,7 +56,14 @@ async function onDelete(request: Request, ctx: Ctx) {
   const id = parseId((await ctx.params).id);
   if (id === null) return badId();
 
+  const before = await getArcade(id);
   const deleted = await deleteArcade(id);
+  if (deleted) {
+    await recordAdminAction(guard.user.playerId, 'arcade.delete', id, {
+      name: before?.name ?? null,
+      address: before?.address ?? null,
+    });
+  }
   return deleted ? new NextResponse(null, { status: 204 }) : NOT_FOUND();
 }
 

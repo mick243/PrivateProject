@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { badId, handle, notFound, parseBody, parseId } from '@/lib/api-errors';
 import { resolveInfoReport } from '@/lib/arcade-info-reports';
+import { recordAdminAction } from '@/lib/admin-audit';
 import { requireAdmin } from '@/lib/auth';
 import { arcadeInfoResolveSchema } from '@/lib/validation';
 
@@ -28,6 +29,7 @@ async function onPatch(request: Request, ctx: Ctx) {
   if (!body.ok) return body.response;
 
   const done = await resolveInfoReport({ ...body.value, id, adminId: guard.user.playerId });
+  if (done) await recordAdminAction(guard.user.playerId, 'info_report.resolve', id, { action: body.value.action });
   return done
     ? NextResponse.json({ resolved: body.value.action })
     : notFound('그 제보를 찾지 못했어요. 이미 처리됐을 수 있어요');

@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { conflict, fail, handle } from '@/lib/api-errors';
+import { recordAdminAction } from '@/lib/admin-audit';
 import { requireAdmin } from '@/lib/auth';
 import { EMOTICON_EXTS, EMOTICON_MAX_BYTES } from '@/lib/community-types';
 import {
@@ -69,6 +70,7 @@ async function onPost(request: Request) {
   try {
     const saved = await save(buffer);
     const emoticon = await createEmoticon({ ...saved, name, playerId: guard.user.playerId });
+    await recordAdminAction(guard.user.playerId, 'emoticon.create', emoticon.id, { name });
     return NextResponse.json({ emoticon }, { status: 201 });
   } catch (err) {
     if (err instanceof EmoticonNameTakenError) return conflict(err.message);

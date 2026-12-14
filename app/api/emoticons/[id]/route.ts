@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { badId, conflict, fail, handle, notFound, parseId, readJson } from '@/lib/api-errors';
+import { recordAdminAction } from '@/lib/admin-audit';
 import { requireAdmin } from '@/lib/auth';
 import {
   deleteEmoticon,
@@ -30,6 +31,7 @@ async function onDelete(request: Request, ctx: Ctx) {
   if (id === null) return badId();
 
   if (!(await deleteEmoticon(id))) return notFound('이모티콘을 찾을 수 없어요');
+  await recordAdminAction(guard.user.playerId, 'emoticon.delete', id);
   return NextResponse.json({ ok: true });
 }
 
@@ -56,6 +58,7 @@ async function onPatch(request: Request, ctx: Ctx) {
   try {
     if (body.restore === true) {
       if (!(await restoreEmoticon(id))) return notFound('되살릴 이모티콘이 없어요');
+      await recordAdminAction(guard.user.playerId, 'emoticon.restore', id);
       return NextResponse.json({ ok: true });
     }
 
@@ -63,6 +66,7 @@ async function onPatch(request: Request, ctx: Ctx) {
       const name = normalizeName(body.name);
       if (name === '') return fail(400, '이모티콘 이름을 입력해 주세요');
       if (!(await renameEmoticon(id, name))) return notFound('이모티콘을 찾을 수 없어요');
+      await recordAdminAction(guard.user.playerId, 'emoticon.rename', id, { name });
       return NextResponse.json({ ok: true, name });
     }
   } catch (err) {

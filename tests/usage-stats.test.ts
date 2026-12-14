@@ -273,3 +273,51 @@ describe('화면 · API 목록 (lib/usage-routes-list.ts)', () => {
     expect(API_ROUTES).toContain('GET /api/admin/stats');
   });
 });
+
+describe('비콘 한도 — 주소 하나가 30분에 더할 수 있는 양 (2026-12-14 QA S5 · D3)', () => {
+  const IP = '203.0.113.7';
+
+  it('같은 주소가 30분짜리를 계속 보내도 창 하나에 90분까지만 더한다', () => {
+    const taken = Array.from({ length: 20 }, () => usage.takeBeaconBudget(IP, usage.DWELL_MAX_MS, true, NOW));
+    expect(taken.filter(Boolean)).toHaveLength(usage.BEACON_MAX_DWELL_MS / usage.DWELL_MAX_MS);
+  });
+
+  it('창이 지나면 다시 받는다 · 다른 주소는 따로 센다', () => {
+    for (let i = 0; i < 3; i++) usage.takeBeaconBudget(IP, usage.DWELL_MAX_MS, true, NOW);
+    expect(usage.takeBeaconBudget(IP, 1_000, true, NOW)).toBe(false);
+    expect(usage.takeBeaconBudget('198.51.100.1', 1_000, true, NOW)).toBe(true);
+    expect(usage.takeBeaconBudget(IP, 1_000, true, NOW + usage.BEACON_WINDOW_MS)).toBe(true);
+  });
+
+  it('화면 열기 수에도 상한이 있다 — 머문 시간 0 짜리로 views 만 불릴 수 없다', () => {
+    let ok = 0;
+    for (let i = 0; i < usage.BEACON_MAX_VIEWS + 50; i++) if (usage.takeBeaconBudget(IP, 0, true, NOW)) ok++;
+    expect(ok).toBe(usage.BEACON_MAX_VIEWS);
+  });
+
+  it('주소를 모르면(신뢰할 프록시 없음) 세지 않고 받는다', () => {
+    for (let i = 0; i < 10; i++) expect(usage.takeBeaconBudget(null, usage.DWELL_MAX_MS, true, NOW)).toBe(true);
+  });
+
+  it('라우트: 한도를 넘긴 비콘은 204 로 받되 버퍼에 더하지 않는다', async () => {
+    const before = process.env.TRUSTED_PROXY_HOPS;
+    process.env.TRUSTED_PROXY_HOPS = '1';
+    try {
+      const send = () =>
+        views.POST(
+          new Request('http://localhost/api/usage/views', {
+            method: 'POST',
+            headers: { 'content-type': 'application/json', 'x-forwarded-for': IP },
+            body: JSON.stringify({ page: '/terms', ms: usage.DWELL_MAX_MS, view: true }),
+          }),
+        );
+      for (let i = 0; i < 20; i++) expect((await send()).status).toBe(204);
+      const acc = [...usage._usageBufferForTests().pages.values()][0];
+      expect(acc.views).toBe(3);
+      expect(acc.dwellMs).toBe(usage.BEACON_MAX_DWELL_MS);
+    } finally {
+      if (before === undefined) delete process.env.TRUSTED_PROXY_HOPS;
+      else process.env.TRUSTED_PROXY_HOPS = before;
+    }
+  });
+});

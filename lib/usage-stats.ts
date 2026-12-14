@@ -39,7 +39,52 @@ type PageAcc = { views: number; dwellMs: number };
 type ApiAcc = { calls: number; errors: number; totalMs: number };
 type Buffer = { pages: Map<string, PageAcc>; apis: Map<string, ApiAcc> };
 
-const g = globalThis as unknown as { __usageBuffer?: Buffer; __usageFlusher?: ReturnType<typeof setInterval> };
+/**
+ * 보내는 쪽(주소) 하나가 창 하나에 더할 수 있는 양 (2026-12-14 QA S5 · D3).
+ *
+ * 비콘은 로그인 없이 받으므로, 막지 않으면 같은 요청 20번으로 "약관을 10시간 봤다" 를 만들 수
+ * 있었습니다. 사람 한 명은 30분 동안 30분 넘게 머물 수 없습니다 — 탭 여러 개를 감안해 3배까지,
+ * 화면 열기는 2초에 하나꼴까지 받고 넘치면 조용히 버립니다(응답은 그대로 204).
+ *
+ * 메모리로 셉니다. DB 로 세면 비콘마다 쓰기가 생겨 이 경로를 메모리 버퍼로 둔 뜻이 없어집니다.
+ * 프로세스가 둘이면 한도가 2배로 새지만, 통계를 지키는 데는 그것으로 충분합니다.
+ */
+export const BEACON_WINDOW_MS = 30 * 60_000;
+export const BEACON_MAX_VIEWS = 900;
+export const BEACON_MAX_DWELL_MS = 3 * BEACON_WINDOW_MS;
+/** 동시에 기억할 주소 수의 상한 — 넘치면 낡은 창부터 치웁니다 */
+const BEACON_MAX_SENDERS = 20_000;
+
+type SenderAcc = { start: number; views: number; dwellMs: number };
+
+const g = globalThis as unknown as {
+  __usageBuffer?: Buffer;
+  __usageFlusher?: ReturnType<typeof setInterval>;
+  __usageSenders?: Map<string, SenderAcc>;
+};
+
+/**
+ * 이 비콘을 통계에 더해도 되는가. 된다면 그만큼을 보낸 쪽 몫에서 씁니다.
+ * key 가 null(신뢰할 프록시가 없어 주소를 모름 — 개발 환경)이면 세지 않고 받습니다.
+ */
+export function takeBeaconBudget(key: string | null, ms: number, view: boolean, now = Date.now()): boolean {
+  if (key === null) return true;
+  const senders = (g.__usageSenders ??= new Map());
+  let acc = senders.get(key);
+  if (!acc || now - acc.start >= BEACON_WINDOW_MS) {
+    if (!acc && senders.size >= BEACON_MAX_SENDERS) {
+      for (const [k, v] of senders) if (now - v.start >= BEACON_WINDOW_MS) senders.delete(k);
+      if (senders.size >= BEACON_MAX_SENDERS) return false;
+    }
+    acc = { start: now, views: 0, dwellMs: 0 };
+    senders.set(key, acc);
+  }
+  const dwell = Math.min(DWELL_MAX_MS, Math.max(0, Math.round(ms)));
+  if ((view && acc.views >= BEACON_MAX_VIEWS) || acc.dwellMs + dwell > BEACON_MAX_DWELL_MS) return false;
+  if (view) acc.views += 1;
+  acc.dwellMs += dwell;
+  return true;
+}
 
 function buffer(): Buffer {
   return (g.__usageBuffer ??= { pages: new Map(), apis: new Map() });
@@ -224,6 +269,7 @@ export async function getUsageStats(days: UsageRange, now = Date.now()): Promise
 /** 테스트용 — 버퍼를 비웁니다 */
 export function _resetUsageForTests(): void {
   g.__usageBuffer = undefined;
+  g.__usageSenders = undefined;
 }
 
 /** 테스트용 — 버퍼를 들여다봅니다 */

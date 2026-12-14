@@ -48,6 +48,10 @@ vi.mock('@/lib/moderation', async () => {
   return { ...mod, ReportError, SuspendError };
 });
 
+/** 관리자 조치 기록 (migrate-090) — 무엇이 남는지는 아래 '조치 기록' 에서 봅니다 */
+const audit = vi.fn(async (..._: unknown[]) => {});
+vi.mock('@/lib/admin-audit', () => ({ recordAdminAction: (...a: unknown[]) => audit(...a) }));
+
 const resolveInfoReport = vi.fn(async (_: unknown) => true);
 vi.mock('@/lib/arcade-info-reports', () => ({ resolveInfoReport: (a: unknown) => resolveInfoReport(a) }));
 const infoItem = await import('@/app/api/admin/info-reports/[id]/route');
@@ -88,6 +92,7 @@ beforeEach(() => {
   rows[USER] = { nickname: '발바닥', is_admin: false, token_epoch: 0, suspended_until: null };
   rows[ADMIN] = { nickname: '관리자', is_admin: true, token_epoch: 0, suspended_until: null };
   for (const f of Object.values(mod)) f.mockClear();
+  audit.mockClear();
 });
 
 describe('getSession — 정지된 계정', () => {
@@ -241,5 +246,38 @@ describe('PATCH /api/admin/info-reports/:id — 정보 고침 제보 처리', ()
     expect((await infoItem.PATCH(req('/x', { method: 'PATCH', as: ADMIN, body: { action: 'dismiss' } }), idCtx('abc'))).status).toBe(400);
     resolveInfoReport.mockResolvedValueOnce(false);
     expect((await infoItem.PATCH(req('/x', { method: 'PATCH', as: ADMIN, body: { action: 'apply' } }), idCtx('9'))).status).toBe(404);
+  });
+});
+
+describe('조치 기록 — 누가 무엇을 했는지 남는다 (2026-12-14 QA S2)', () => {
+  it('정지 · 해제는 관리자 · 대상 · 기간 · 사유를 남긴다 — 해제하면 정지 칸이 비므로 여기밖에 흔적이 없다', async () => {
+    await suspension.PUT(req('/x', { method: 'PUT', as: ADMIN, body: { days: 7, reason: '광고 도배' } }), ctx('7'));
+    await suspension.DELETE(req('/x', { method: 'DELETE', as: ADMIN }), ctx('7'));
+    expect(audit.mock.calls).toEqual([
+      [ADMIN, 'player.suspend', 7, { days: 7, reason: '광고 도배' }],
+      [ADMIN, 'player.unsuspend', 7],
+    ]);
+  });
+
+  it('신고 처리 · 추정 승인 · 버리기 · 정보 고침 처리도 남긴다', async () => {
+    await reportItem.PATCH(req('/x', { method: 'PATCH', as: ADMIN, body: { action: 'delete' } }), target('post', '30'));
+    await guesses.PATCH(req('/x', { method: 'PATCH', as: ADMIN, body: { action: 'approve' } }), guessKey('3', '5'));
+    await guesses.DELETE(req('/x', { method: 'DELETE', as: ADMIN }), guessKey('3', '6'));
+    await infoItem.PATCH(req('/x', { method: 'PATCH', as: ADMIN, body: { action: 'dismiss' } }), ctx('11'));
+    expect(audit.mock.calls.map((c) => c.slice(0, 3))).toEqual([
+      [ADMIN, 'content_report.resolve', 30],
+      [ADMIN, 'guess.approve', 3],
+      [ADMIN, 'guess.reject', 3],
+      [ADMIN, 'info_report.resolve', 11],
+    ]);
+  });
+
+  it('실패한 조치 · 막힌 요청은 남기지 않는다', async () => {
+    mod.approveGuess.mockResolvedValueOnce(false);
+    mod.unsuspendPlayer.mockResolvedValueOnce(false);
+    await guesses.PATCH(req('/x', { method: 'PATCH', as: ADMIN, body: { action: 'approve' } }), guessKey('1', '1'));
+    await suspension.DELETE(req('/x', { method: 'DELETE', as: ADMIN }), ctx('99'));
+    await suspension.PUT(req('/x', { method: 'PUT', as: USER, body: { days: 7, reason: '장난' } }), ctx('7'));
+    expect(audit).not.toHaveBeenCalled();
   });
 });
