@@ -6337,3 +6337,381 @@ a.row-title:hover {
   padding-left: 18px;
   columns: 2 280px;
 }
+
+
+/* ══ 폰 지도 우선 배치 — 지도 전체 + 아래에서 올리는 목록 판 ══════
+   검색칸 · 게임 칩은 지도 위에 떠 있고(.filters 를 fixed 로), 목록은 판(.sidebar)이 된다.
+   상세는 목록 판 대신 같은 자리의 더 큰 판으로 열린다. PC(861px~)는 그대로. */
+.sheet-grip {
+  display: none;
+}
+@media (max-width: 860px) {
+  .layout,
+  .layout.has-detail,
+  .layout.has-detail.sidebar-off {
+    /* 판은 어떤 경우에도 화면(지도 칸)의 40% 이하 — 키가 작은 폰에서도 카드 한 줄이 그 안에 든다 */
+    --peek-h: min(172px, 40%);
+    display: block;
+    position: relative;
+  }
+  .layout.sheet-peek {
+    --sheet-h: var(--peek-h);
+  }
+  .layout.sheet-half {
+    --sheet-h: 40%;
+  }
+  /* 지도는 화면 전체 — 아래는 판이 가장 낮을 때의 높이만큼 비워 내 위치 단추가 가리지 않게 */
+  .layout .map-pane,
+  .layout.has-detail .map-pane,
+  .layout.has-detail.sidebar-off .map-pane {
+    display: block;
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    /* 판 위까지만 — 내 위치 단추 · 선택 취소가 판에 가리지 않게 판과 함께 움직인다 */
+    bottom: var(--sheet-h);
+    transition: bottom 200ms ease;
+  }
+  .layout.has-detail .map-pane {
+    bottom: 40%;
+  }
+  /* 지도의 '내 위치' 단추가 같은 일을 한다 — 떠 있는 칸을 한 줄 줄인다 */
+  .layout .filters .near-me {
+    display: none;
+  }
+  .layout .sidebar-handle {
+    display: none !important;
+  }
+  .layout > .sidebar,
+  .layout.sidebar-off > .sidebar {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 20;
+    height: var(--sheet-h);
+    display: block;
+    overflow-y: auto;
+    visibility: visible;
+    border: 0;
+    border-radius: 16px 16px 0 0;
+    background: var(--panel);
+    box-shadow: 0 -6px 24px rgba(0, 0, 0, 0.28);
+    transition: height 200ms ease;
+  }
+  .sheet-grip {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    width: 100%;
+    padding: 8px 0 6px;
+    border: 0;
+    background: var(--panel);
+    color: var(--muted);
+    font-size: var(--t2);
+    cursor: pointer;
+  }
+  .sheet-grip-bar {
+    width: 40px;
+    height: 5px;
+    border-radius: var(--r-full);
+    background: var(--line-strong);
+  }
+  /* 검색칸 · 게임 칩은 지도 위에 */
+  .layout .filters {
+    position: fixed;
+    top: calc(var(--topnav-h) + 8px);
+    left: 12px;
+    right: 12px;
+    z-index: 30;
+    padding: 0;
+    gap: 8px;
+    border: 0;
+    background: transparent;
+  }
+  .layout .filters .search {
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.3);
+  }
+  .layout .filters .chip,
+  .layout .filters .btn {
+    box-shadow: 0 1px 6px rgba(0, 0, 0, 0.25);
+  }
+  /* 상세는 목록 판 자리에 더 크게 */
+  .layout.has-detail > .sidebar {
+    display: none;
+  }
+  .layout.has-detail .detail-pane,
+  .layout.has-detail.sidebar-off .detail-pane {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 25;
+    height: 40%;
+    border: 0;
+    border-radius: 16px 16px 0 0;
+    box-shadow: 0 -6px 24px rgba(0, 0, 0, 0.28);
+  }
+}
+
+/* '살짝' 판 = 오락실 카드 한 줄 (옆으로 넘김). 머리 줄 · 쪽 번호는 '반' 부터 */
+@media (max-width: 860px) {
+  .layout.sheet-peek > .sidebar {
+    overflow: hidden;
+  }
+  .layout.sheet-peek > .sidebar > :not(.sheet-grip):not(.filters):not(.arcade-list):not(.brand) {
+    display: none;
+  }
+  .layout.sheet-peek .arcade-list {
+    display: flex;
+    gap: 10px;
+    margin: 0;
+    padding: 2px 16px 12px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+  .layout.sheet-peek .arcade-list::-webkit-scrollbar {
+    display: none;
+  }
+  .layout.sheet-peek .arcade-list > li {
+    flex: 0 0 82%;
+    height: 112px;
+    overflow: hidden;
+    scroll-snap-align: center;
+    border: 1px solid var(--line);
+    border-radius: var(--r-md);
+    background: var(--panel-2);
+  }
+  .layout.sheet-peek .arcade-list > li .hours,
+  .layout.sheet-peek .arcade-list > li .wait-row,
+  .layout.sheet-peek .arcade-list > li .note {
+    display: none;
+  }
+  .layout.sheet-peek .arcade-list > li .address {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  /* 화면 아래 이동 막대 · 도우미 단추를 카드 위로 — 카드를 가리지 않게 */
+  body:has(.layout.sheet-peek:not(.has-detail)) .histbar {
+    bottom: calc(172px + 12px);
+  }
+  body:has(.layout.sheet-peek:not(.has-detail)) .chat-fab {
+    bottom: calc(172px + 12px);
+  }
+}
+
+/* 지도 위에 뜨는 칸은 검색칸과 게임 칩만 — 칩이 검색칸 바로 밑에 붙게.
+   지명 검색 안내 · 위치 줄 · '모두 있는 곳만' 안내는 지도 위에서 읽히지 않아 뺀다
+   (안내는 목록 판 머리에 따로 그린다). 지명 찾기 단추는 칩 아래로. */
+.sheet-notice {
+  display: none;
+}
+@media (max-width: 860px) {
+  .layout .filters > .search {
+    order: 0;
+  }
+  .layout .filters > .chips {
+    order: 1;
+  }
+  .layout .filters > .place-jump {
+    order: 2;
+    align-self: flex-start;
+    box-shadow: 0 1px 6px rgba(0, 0, 0, 0.25);
+  }
+  .layout .filters > .warn {
+    order: 3;
+    padding: 8px 12px;
+    border-radius: var(--r-sm);
+    background: var(--panel);
+  }
+  .layout .filters > .notice,
+  .layout .filters > .muted {
+    display: none;
+  }
+  .layout .sheet-notice {
+    display: block;
+    margin: 0 16px 8px;
+    padding: 8px 12px;
+  }
+  .layout.sheet-peek .sheet-notice {
+    display: none;
+  }
+}
+
+/* 폰 — 지도 단추 작게 · 상세 머리 정리 (2026-12-15 요청) */
+@media (max-width: 860px) {
+  /* 내 위치 · 거리 제한: 40px → 32px. 거리 칸은 글자가 16px 아래면 iOS 가 화면을 확대하므로
+     글자 크기는 두고 칸 전체를 줄인다 */
+  .layout .map-pane .locate-fab {
+    height: 32px;
+    bottom: 12px;
+    left: 12px;
+  }
+  .layout .map-pane .locate-fab.has-text {
+    padding: 0 12px 0 8px;
+    font-size: var(--t2);
+  }
+  .layout .map-pane .locate-fab svg {
+    width: 16px;
+    height: 16px;
+  }
+  .layout .map-pane .radius-fab {
+    left: 12px;
+    bottom: 52px;
+    height: 40px;
+    transform: scale(0.8);
+    transform-origin: left bottom;
+  }
+
+  /* 상세 머리: [지점명 ………… 링크 복사 · 닫기] 한 줄, 그 아래 주소 · 시간, 맨 아래 단추 한 줄 */
+  .layout .detail-head {
+    flex-wrap: wrap;
+    align-items: center;
+    row-gap: 4px;
+  }
+  .layout .detail-title {
+    display: contents;
+  }
+  .layout .detail-title-row {
+    order: 1;
+    flex: 1 1 0;
+  }
+  .layout .arcade-detail .detail-head > .detail-head-actions {
+    order: 2;
+  }
+  .layout .detail-title > :not(.detail-title-row) {
+    order: 3;
+    flex-basis: 100%;
+  }
+  .layout .detail-title-row h2 {
+    font-size: var(--t6);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    overflow-wrap: normal;
+  }
+  /* 상세 안의 작은 단추는 손가락 화면 기준(40px)보다 20% 작게 */
+  .layout .detail-pane .btn-sm {
+    min-height: 32px;
+    padding: 2px 10px;
+  }
+  .layout .place-links {
+    margin-top: 10px;
+  }
+}
+
+/* 폰 — 아래 판(목록 · 상세)의 스크롤바를 숨긴다. 스크롤은 그대로 된다 */
+@media (max-width: 860px) {
+  .layout > .sidebar,
+  .layout .detail-pane {
+    scrollbar-width: none;
+  }
+  .layout > .sidebar::-webkit-scrollbar,
+  .layout .detail-pane::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* 상세를 여는 동안 지도 위에 남는 거르기 요약 한 줄 — 폰에서만.
+   검색칸 · 칩 줄은 목록 판과 함께 숨으므로, 무엇으로 거르고 있는지만 켜진 칩 모양으로 보여 준다 */
+.filter-summary {
+  display: none;
+}
+@media (max-width: 860px) {
+  .layout.has-detail .filter-summary {
+    position: fixed;
+    top: calc(var(--topnav-h) + 8px);
+    left: 12px;
+    z-index: 30;
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    /* 오른쪽 위 '선택 취소' 단추 자리를 비운다 */
+    max-width: calc(100% - 150px);
+    min-height: 32px;
+    padding: 0 4px 0 12px;
+    border-radius: var(--r-full);
+    background: var(--text);
+    color: var(--bg);
+    font-size: var(--t3);
+    font-weight: 500;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.3);
+  }
+  .filter-summary-text {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+  .filter-summary-clear {
+    flex: none;
+    width: 28px;
+    height: 28px;
+    border: 0;
+    border-radius: var(--r-full);
+    background: transparent;
+    color: inherit;
+    font-size: var(--t3);
+    cursor: pointer;
+  }
+  /* 칩 줄 바탕은 투명 · 칩에만 그림자 — 줄 뒤의 지도 핀이 비쳐 보이게 */
+  .layout .filters .chips .chip {
+    box-shadow: 0 1px 6px rgba(0, 0, 0, 0.25);
+  }
+}
+
+/* 오락실 찾기 칩 줄의 화살표 — 바탕 띠(그라데이션) 없이 기호만, 뒤 색을 뒤집어 보이게
+   (2026-12-15 요청: 배경색에 따라 잘 보이게).
+   mix-blend-mode 로는 안 된다 — 검색칸 · 칩 칸(.filters)이 position:fixed 라 그 안에서만 섞여서,
+   지도 위에서는 흰 기호가 그대로 흰색으로 남아 사라진다(직접 확인). 그래서 같은 효과(흰색 + difference
+   = 뒤 색 뒤집기)를 backdrop-filter 로 낸다: 화살표 모양으로 잘라 낸 칸이 뒤에 보이는 것(지도 · 칩)을
+   흑백으로 뒤집고 대비를 올린다 → 밝은 지도 위에서는 검게, 어두운 칩 위에서는 하얗게. */
+.layout .filters .scroll-strip-arrow,
+.layout .filters .scroll-strip-arrow:hover {
+  width: 22px;
+  background: transparent;
+  color: transparent;
+  -webkit-backdrop-filter: grayscale(1) invert(1) contrast(4);
+  backdrop-filter: grayscale(1) invert(1) contrast(4);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 24'%3E%3Cpath d='M10 3 L3 12 L10 21' fill='none' stroke='%23000' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 12px 20px no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 24'%3E%3Cpath d='M10 3 L3 12 L10 21' fill='none' stroke='%23000' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 12px 20px no-repeat;
+}
+.layout .filters .scroll-strip-arrow.is-right {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 24'%3E%3Cpath d='M4 3 L11 12 L4 21' fill='none' stroke='%23000' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 24'%3E%3Cpath d='M4 3 L11 12 L4 21' fill='none' stroke='%23000' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+
+/* 화살표 밑에 걸친 칩은 잘라서 안 보이게 — 바탕을 칠하지 않고 줄(track) 자체를 가린다.
+   그래서 그 자리에는 뒤의 지도가 그대로 보인다. 화살표가 떠 있는 쪽만 가린다 (:has) */
+.layout .filters .scroll-strip {
+  --cut-l: 0px;
+  --cut-r: 0px;
+}
+.layout .filters .scroll-strip:has(> .scroll-strip-arrow.is-left) {
+  --cut-l: 24px;
+}
+.layout .filters .scroll-strip:has(> .scroll-strip-arrow.is-right) {
+  --cut-r: 24px;
+}
+.layout .filters .scroll-strip > .scroll-strip-track {
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent var(--cut-l),
+    #000 var(--cut-l),
+    #000 calc(100% - var(--cut-r)),
+    transparent calc(100% - var(--cut-r))
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent var(--cut-l),
+    #000 var(--cut-l),
+    #000 calc(100% - var(--cut-r)),
+    transparent calc(100% - var(--cut-r))
+  );
+}

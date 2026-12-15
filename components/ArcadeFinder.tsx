@@ -151,6 +151,12 @@ const VIEW_STORE_KEY = 'arcade-finder:view';
 /** 새로고침 전에 보던 지도의 가운데 · 줌. 지도가 멈출 때마다 적는다 (state 를 거치지 않는다) */
 const MAP_VIEW_STORE_KEY = 'arcade-finder:map';
 
+/**
+ * 고른 게임 기억하기 — 이건 "설정" 에 가까워서 localStorage 에 둔다
+ * (다음 날 다시 들어와도 같은 게임으로 시작). 새로고침 되살리기(VIEW_STORE_KEY)가 있으면 그쪽이 먼저다.
+ */
+const GAMES_STORE_KEY = 'arcade-finder:games';
+
 /** sessionStorage 에 남은 선택 (SELECTED_STORE_KEY) — 없거나 깨졌으면 null */
 function storedSelectedId(): number | null {
   try {
@@ -516,6 +522,16 @@ export default function ArcadeFinder() {
   const [sidebarOpen, setSidebarOpen] = useState(true);
   /** 손잡이로 펼치면 검색칸으로 초점을 보낸다 — 값이 바뀔 때마다 한 번 (아래 effect) */
   const [focusSearchNonce, setFocusSearchNonce] = useState(0);
+  /**
+   * 폰(860px 이하)의 아래 목록 판 높이 — 살짝(오락실 카드 한 줄) · 반(목록, 화면의 40%).
+   * 판은 어떤 경우에도 화면의 40% 를 넘지 않는다 (2026-12-15 결정) — 그래서 두 단계만 둔다.
+   * 처음에는 '살짝' 으로 시작해 지도가 화면 대부분을 차지하고, 지도를 만지면 다시 '살짝' 으로
+   * 내려간다. 검색(Enter)하면 결과를 보도록 '반' 으로 올린다. 손잡이를 누르면 둘을 오간다.
+   * 끌어 올리는 손짓은 아직 없다. PC 에서는 이 값이 화면에 영향을 주지 않는다.
+   */
+  const [sheet, setSheet] = useState<'peek' | 'half'>('peek');
+  const cycleSheet = () => setSheet((s) => (s === 'peek' ? 'half' : 'peek'));
+
   const toggleSidebar = useCallback(() => {
     if (!sidebarOpen) setFocusSearchNonce((n) => n + 1);
     setSidebarOpen(!sidebarOpen);
@@ -1169,6 +1185,7 @@ export default function ArcadeFinder() {
   const submitSearch = async (value: string) => {
     const raw = value.trim();
     if (!raw || placeBusy) return;
+    setSheet('half'); // 폰: 찾은 곳을 보도록 목록 판을 올린다
     setFavOnly(false);
     const reading = readSearch(raw, machines);
     if (reading.machineIds.length) setMachineIds(reading.machineIds);
@@ -1320,6 +1337,53 @@ export default function ArcadeFinder() {
     setMachineIds((prev) =>
       prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id],
     );
+
+  /** 켠 칩을 고른 순서대로 맨 앞에 — 줄을 넘겨도 무엇이 켜져 있는지 보인다 */
+  const orderedMachines = useMemo(() => {
+    const byId = new Map(machines.map((m) => [m.id, m]));
+    const on = machineIds.map((id) => byId.get(id)).filter((m): m is Machine => !!m);
+    return [...on, ...machines.filter((m) => !machineIds.includes(m.id))];
+  }, [machines, machineIds]);
+  const pickedMachineNames = orderedMachines
+    .filter((m) => machineIds.includes(m.id))
+    .map((m) => m.shortName);
+
+  // 고른 게임 기억하기 — 처음 들어올 때만(새로고침 되살리기 · 오락실 링크가 없을 때) 꺼낸다
+  const gamesRestoredRef = useRef(false);
+  // 되살릴 화면이 있었는지는 **마운트 때** 본다 — 아래 useSessionSnapshot 이 곧 지금 상태를 적어 버려서
+  // 게임 목록이 도착한 뒤에 보면 처음 온 창도 늘 '돌아온 창' 으로 보인다 (이 effect 가 그 훅보다 먼저 돈다)
+  const hadViewRef = useRef(false);
+  useEffect(() => {
+    try {
+      hadViewRef.current = !!sessionStorage.getItem(VIEW_STORE_KEY);
+    } catch {
+      hadViewRef.current = false;
+    }
+  }, []);
+  useEffect(() => {
+    if (gamesRestoredRef.current || !machinesLoaded) return;
+    gamesRestoredRef.current = true;
+    if (initialArcadeId !== null) return;
+    try {
+      if (hadViewRef.current) return;
+      const saved = JSON.parse(localStorage.getItem(GAMES_STORE_KEY) ?? 'null') as unknown;
+      if (!Array.isArray(saved)) return;
+      const known = new Set(machines.map((m) => m.id));
+      const ids = saved.filter((id): id is number => Number.isInteger(id) && known.has(id));
+      if (ids.length) setMachineIds(ids);
+    } catch {
+      // 저장소를 못 읽으면 처음처럼 시작한다
+    }
+  }, [machinesLoaded, machines, initialArcadeId]);
+  useEffect(() => {
+    if (!gamesRestoredRef.current) return;
+    try {
+      if (machineIds.length) localStorage.setItem(GAMES_STORE_KEY, JSON.stringify(machineIds));
+      else localStorage.removeItem(GAMES_STORE_KEY);
+    } catch {
+      // 저장이 막힌 브라우저(사생활 보호 모드 등)면 기억하지 않는다
+    }
+  }, [machineIds]);
 
   /**
    * 목록을 좁히는 조건(기종 필터 · 반경)을 한꺼번에 푼다 — 빈 목록의 '조건 모두 풀기'.
@@ -1650,6 +1714,7 @@ export default function ArcadeFinder() {
     'layout',
     selected ? 'has-detail' : '',
     sidebarOpen ? '' : 'sidebar-off',
+    `sheet-${sheet}`,
   ]
     .filter(Boolean)
     .join(' ');
@@ -1686,8 +1751,36 @@ export default function ArcadeFinder() {
         펼친 뒤 다음 Tab 이 목록이 아니라 화면 밖으로 간다. 자리는 CSS(position:absolute)가 잡는다.
       */}
       <SidebarHandle open={sidebarOpen} onToggle={toggleSidebar} controls="arcade-sidebar" />
+      {/* 폰에서 상세를 여는 동안 검색칸 · 칩 대신 지도 위에 남는 요약 한 줄 */}
+      {selected && (machineIds.length > 0 || favOnly) && (
+        <div className="filter-summary">
+          <span className="filter-summary-text">
+            {[favOnly ? '★ 즐겨찾기' : null, ...pickedMachineNames].filter(Boolean).join(' · ')}
+          </span>
+          <button
+            type="button"
+            className="filter-summary-clear"
+            onClick={() => {
+              setMachineIds([]);
+              setFavOnly(false);
+            }}
+            aria-label="게임 거르기 풀기"
+          >
+            ✕
+          </button>
+        </div>
+      )}
 
       <aside className="sidebar" id="arcade-sidebar" aria-label="오락실 찾기 · 목록">
+        {/* 폰 목록 판 손잡이 — 누를 때마다 살짝 ↔ 반. PC 에서는 CSS 로 숨긴다 */}
+        <button type="button" className="sheet-grip" onClick={cycleSheet}>
+          <span className="sheet-grip-bar" aria-hidden="true" />
+          <span className="sheet-grip-text">
+            {sheet === 'peek' ? `목록 보기 · ${ordered.length}곳` : '지도 크게 보기'}
+          </span>
+        </button>
+        {/* 검색 안내는 지도 위가 아니라 목록 판 머리에 — 폰에서만 보인다 */}
+        {placeNotice && <p className="notice sheet-notice">{placeNotice}</p>}
         <header className="brand">
           <h1>오락실 파인더</h1>
           <p>내 주변 오락실 · 있는 게임 · 영업시간</p>
@@ -1746,7 +1839,7 @@ export default function ArcadeFinder() {
                   revealKey 는 주지 않는다: 여기는 **여러 개를 켜는** 줄이라, 칩 하나를
                   켤 때마다 첫 번째 켜진 칩으로 끌려가면 방금 누른 자리를 잃는다.
                   맨 앞의 '★ 즐겨찾기' 는 담은 곳을 지도 범위와 상관없이 모아 본다 (F-20). */}
-              <ScrollStrip className="chips" remeasureKey={machines.length}>
+              <ScrollStrip className="chips" remeasureKey={machines.length} revealKey={machineIds.join(',')}>
                 {favorites.canFavorite && (
                   <button
                     type="button"
@@ -1758,7 +1851,7 @@ export default function ArcadeFinder() {
                     ★ 즐겨찾기
                   </button>
                 )}
-                {machines.map((m) => (
+                {orderedMachines.map((m) => (
                   <button
                     key={m.id}
                     type="button"
@@ -1841,7 +1934,13 @@ export default function ArcadeFinder() {
         )}
       </aside>
 
-      <main className="map-pane">
+      <main
+        className="map-pane"
+        // 폰에서 지도를 만지면 목록 판이 비켜 준다 (카드 한 줄로)
+        onPointerDown={() => {
+          if (stacked && sheet !== 'peek') setSheet('peek');
+        }}
+      >
         <MapPane
           arcades={mode.kind === 'list' ? visibleArcades : arcades}
           selectedId={selectedId}
