@@ -504,7 +504,8 @@ export default function NaverMap({
             view?.lng ?? center?.lng ?? DEFAULT_CENTER.lng,
           ),
           zoom: view?.zoom ?? 12,
-          zoomControl: true,
+          // 폰 지도 우선 배치에서는 확대 · 축소 단추가 떠 있는 검색칸 밑에 깔린다 — 폰은 두 손가락으로 줌
+          zoomControl: !window.matchMedia('(max-width: 860px)').matches,
           scaleControl: false,
           mapDataControl: false,
         });

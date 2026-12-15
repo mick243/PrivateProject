@@ -466,17 +466,10 @@ function ArcadeDetailPanel({
         <div className="detail-title">
           {/* 이름 오른쪽에 붙인다 — '이 지점' 을 가리키는 버튼이라 이름과 한 덩어리다 */}
           <div className="detail-title-row">
-            <h2 id={titleId} ref={titleRef} tabIndex={-1}>
+            {/* 지점명은 한 줄 — 길면 말줄임. 전체 이름은 title 로 */}
+            <h2 id={titleId} ref={titleRef} tabIndex={-1} title={arcade.name}>
               {arcade.name}
             </h2>
-            <button
-              type="button"
-              className="btn btn-sm locate-btn"
-              title="지도를 이 오락실로 옮겨요"
-              onClick={onLocate}
-            >
-              지도에서 보기
-            </button>
           </div>
           <p className="muted small">{arcade.address}</p>
           {/*
@@ -520,26 +513,17 @@ function ArcadeDetailPanel({
             그 칸이 거의 비어 있는데(926곳 중 영업시간 1곳 · 전화 0곳), 상세에 바깥으로 나가는
             길이 하나도 없어서 "영업시간 정보 없음" 에서 막혔다 (2026-10-22 첫 사용자 점검).
           */}
+          {/* 네이버 지도 · 카카오맵 검색 단추는 뺐다 (2026-12-15 요청) — 길찾기만 남긴다.
+              '지도에서 보기' 를 이름 옆에서 여기로 옮겨 단추 줄을 하나로 맞춘다. */}
           <p className="place-links">
-            <span className="muted small">영업시간 · 전화</span>
-            <a
+            <button
+              type="button"
               className="btn btn-sm"
-              href={links.naver}
-              target="_blank"
-              rel="noopener noreferrer"
-              title="네이버 지도에서 이 오락실을 검색합니다 (새 창)"
+              title="지도를 이 오락실로 옮겨요"
+              onClick={onLocate}
             >
-              네이버 지도
-            </a>
-            <a
-              className="btn btn-sm"
-              href={links.kakao}
-              target="_blank"
-              rel="noopener noreferrer"
-              title="카카오맵에서 이 오락실을 검색합니다 (새 창)"
-            >
-              카카오맵
-            </a>
+              지도에서 보기
+            </button>
             <a
               className="btn btn-sm"
               href={links.directions}
