@@ -12,7 +12,7 @@
  * 네트워크는 여기서 부르지 않는다 — 화면이 조회한 결과 수를 넘겨받아 무엇을 할지만 정한다.
  */
 
-import type { LatLngBox } from './geo';
+import { distanceKm, type Coord, type LatLngBox } from './geo';
 import { cleanPlaceQuery } from './chat-intent';
 import { machineTerms } from './machine-aliases';
 import { findPlaceQuery, isFillerToken } from './query-constraints';
@@ -129,6 +129,26 @@ export function chooseSearchAction({
   if (placeQuery) return { action: 'place', fallbackFit: textMatches === 1 };
   if (textMatches === 1) return { action: 'fit', fallbackFit: false };
   return { action: 'none', fallbackFit: false };
+}
+
+/** 지명에서 이 거리 안이면 '그 동네' 로 본다 */
+export const PLACE_NEAR_KM = 15;
+
+/**
+ * 이름 · 주소로 찾은 곳들이 한 동네를 넘어 흩어져 있나 — 사각형 대각선이 PLACE_NEAR_KM 의 두 배를 넘으면.
+ *
+ * '부천' 은 13곳이 다 부천 안이라 그대로 모두 맞추면 되지만, '강남' 은 서울 8곳에 익산 '강남오락실' 과
+ * 진주 '강남동' 이 섞여 지도는 전국으로 물러나고, 내 위치를 모르는 목록은 평점 · 이름순이라 익산과
+ * 진주가 1, 2위로 올라왔다 (2026-12-14 QA). 흩어져 있을 때만 지명을 물어 기준 위치로 삼는다 —
+ * 지역 검색은 하루 한도가 있어 모여 있는 결과에는 부르지 않는다.
+ */
+export function isSpread(box: LatLngBox, km: number = PLACE_NEAR_KM * 2): boolean {
+  return distanceKm({ lat: box.minLat, lng: box.minLng }, { lat: box.maxLat, lng: box.maxLng }) > km;
+}
+
+/** 찾은 곳 중 지명 근처(PLACE_NEAR_KM 안)에 있는 곳 */
+export function nearPlace<T extends Coord>(matches: readonly T[], place: Coord, km: number = PLACE_NEAR_KM): T[] {
+  return matches.filter((a) => distanceKm(place, a) <= km);
 }
 
 /** 점들을 감싸는 사각형. 점이 없으면 null */

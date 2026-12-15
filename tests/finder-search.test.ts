@@ -7,6 +7,7 @@ import {
   pickNamedMatch,
   readSearch,
 } from '@/lib/finder-search';
+import { isSpread, nearPlace } from '@/lib/finder-search';
 import type { Machine } from '@/lib/types';
 
 /**
@@ -162,5 +163,29 @@ describe('favoritesPool', () => {
 
   it('켜 둔 게임이 모두 있는 곳만', () => {
     expect(favoritesPool(all, new Set([1, 2, 3]), [1, 2]).map((a) => a.id)).toEqual([1]);
+  });
+});
+
+describe('isSpread · nearPlace — 같은 말이 다른 지역에도 든 검색 (2026-12-14 QA)', () => {
+  // '강남' 을 이름 · 주소로 찾은 곳 — 서울 셋 + 익산 · 진주
+  const gangnam = { lat: 37.4979, lng: 127.0276 };
+  const matches = [
+    { id: 43, name: '와와오락실', lat: 37.5, lng: 127.026 },
+    { id: 44, name: '짱오락실 강남대로점', lat: 37.501, lng: 127.026 },
+    { id: 959, name: '짱오락실 강남고속터미널점', lat: 37.505, lng: 127.004 },
+    { id: 908, name: '강남오락실', lat: 35.96, lng: 126.95 },
+    { id: 1704, name: '국가대표ID게임랜드 강남점', lat: 35.18, lng: 128.09 },
+  ];
+
+  it('서울과 익산 · 진주에 흩어져 있으면 흩어진 것', () => {
+    expect(isSpread(boxOf(matches)!)).toBe(true);
+  });
+
+  it('한 동네에 모여 있으면 흩어지지 않은 것 — 지역 검색을 부르지 않는다', () => {
+    expect(isSpread(boxOf(matches.slice(0, 3))!)).toBe(false);
+  });
+
+  it('지명 근처의 곳만 고른다', () => {
+    expect(nearPlace(matches, gangnam).map((a) => a.id)).toEqual([43, 44, 959]);
   });
 });

@@ -13,7 +13,9 @@ import {
 import { totalPagesOf } from '@/lib/board-types';
 import type { Arcade } from '@/lib/types';
 import { useBlockedIds } from '@/lib/use-blocks';
+import { newAccountMessage } from '@/lib/new-account-note';
 import { usePlayerId } from '@/lib/use-player';
+import { useNewAccountWaitMs } from '@/lib/use-session';
 import { useIsAdmin } from '@/lib/use-session';
 import EmoticonPicker from './EmoticonPicker';
 import EmoticonText from './EmoticonText';
@@ -31,6 +33,7 @@ const NETWORK_ERROR = '연결이 잠깐 끊겼어요. 다시 시도해 주세요
 
 export default function ArcadeReviews({ arcade, onArcadeChanged }: Props) {
   const playerId = usePlayerId();
+  const newAccountWait = useNewAccountWaitMs();
   const isAdmin = useIsAdmin();
 
   const [reviews, setReviews] = useState<ArcadeReview[]>([]);
@@ -234,6 +237,9 @@ export default function ArcadeReviews({ arcade, onArcadeChanged }: Props) {
         <p className="muted small">
           <Link href="/login?next=%2Ffinder">로그인</Link>하면 리뷰를 남길 수 있어요
         </p>
+      ) : !mine && newAccountWait > 0 ? (
+        // 다 쓰고 나서 막히지 않게, 쓰는 칸 대신 언제부터 되는지를 먼저 (2026-12-14 QA)
+        <p className="muted small">{newAccountMessage('리뷰를 남길', '평점이', newAccountWait)}</p>
       ) : (
         <div className="review-form">
           <div className="review-form-head">

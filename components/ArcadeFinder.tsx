@@ -41,6 +41,8 @@ import {
   boxCenter,
   boxOf,
   chooseSearchAction,
+  isSpread,
+  nearPlace,
   favoritesPool,
   pickNamedMatch,
   readSearch,
@@ -1244,6 +1246,27 @@ export default function ArcadeFinder() {
         return;
       }
       if (action === 'fit') {
+        // 같은 말이 다른 지역 이름 · 주소에도 들었으면('강남' → 익산 강남오락실 · 진주 강남동)
+        // 그 지명을 기준 위치로 삼아 가까운 순으로 — 먼 곳도 목록 아래에 남긴다 (2026-12-14 QA)
+        const box = boxOf(matches);
+        if (placeQuery && box && isSpread(box)) {
+          const pres = await fetch(`/api/places?q=${encodeURIComponent(placeQuery)}`);
+          const pdata = (await pres.json().catch(() => ({}))) as { place?: Place | null };
+          const place = pres.ok ? (pdata.place ?? null) : null;
+          const near = place ? nearPlace(matches, place) : [];
+          if (place && near.length > 0 && near.length < matches.length) {
+            setFollow(false);
+            live.stop();
+            setFixedCenter({ lat: place.lat, lng: place.lng });
+            setRadiusKm(RADIUS_NONE);
+            setSelectedId(null);
+            fitResults(raw, text, near);
+            setPlaceNotice(
+              `'${placeQuery}' 주변부터 가까운 순으로 보여 드려요. 다른 지역의 ${matches.length - near.length}곳은 목록 아래에 있어요`,
+            );
+            return;
+          }
+        }
         fitResults(raw, text, matches);
         return;
       }
