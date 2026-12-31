@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "deny": [
+      "Bash(npm *db:reset*)",
+      "Bash(npm *db:init*)",
+      "Bash(node *init-db.mjs*)",
+      "Bash(npx prisma migrate reset*)",
+      "Bash(npx prisma db push*--force-reset*)",
+      "PowerShell(npm *db:reset*)",
+      "PowerShell(npm *db:init*)",
+      "PowerShell(node *init-db.mjs*)",
+      "PowerShell(npx prisma migrate reset*)",
+      "PowerShell(npx prisma db push*--force-reset*)"
+    ],
+    "ask": [
+      "Bash(npm *db:migrate*)",
+      "Bash(npm *db:views*)",
+      "Bash(npm *db:prisma:baseline*)",
+      "Bash(npm *db:prune-players*--yes*)",
+      "Bash(npm *db:purge-demo*--apply*)",
+      "Bash(npm *arcades:*--write*)",
+      "Bash(npm *arcades:*--apply*)",
+      "Bash(npm *charts:import*--write*)",
+      "Bash(npm *data:release*--write*)",
+      "Bash(node *scripts/*--write*)",
+      "Bash(node *scripts/*--apply*)",
+      "Bash(node *scripts/*--yes*)",
+      "Bash(node *scripts/migrate.mjs*)",
+      "Bash(npx prisma migrate deploy*)",
+      "Bash(npx prisma db push*)",
+      "Bash(npx prisma db execute*)",
+      "PowerShell(npm *db:migrate*)",
+      "PowerShell(npm *db:views*)",
+      "PowerShell(npm *db:prisma:baseline*)",
+      "PowerShell(npm *db:prune-players*--yes*)",
+      "PowerShell(npm *db:purge-demo*--apply*)",
+      "PowerShell(npm *arcades:*--write*)",
+      "PowerShell(npm *arcades:*--apply*)",
+      "PowerShell(npm *charts:import*--write*)",
+      "PowerShell(npm *data:release*--write*)",
+      "PowerShell(node *scripts/*--write*)",
+      "PowerShell(node *scripts/*--apply*)",
+      "PowerShell(node *scripts/*--yes*)",
+      "PowerShell(node *scripts/migrate.mjs*)",
+      "PowerShell(npx prisma migrate deploy*)",
+      "PowerShell(npx prisma db push*)",
+      "PowerShell(npx prisma db execute*)"
+    ]
+  }
+}
